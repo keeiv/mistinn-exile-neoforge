@@ -117,6 +117,8 @@ final class Smoke {
 						ServerPlayer player = player(server);
 						player.setAttached(ApostleService.APOSTLE, true);
 						before = BodyService.get(player).total();
+						// a hunter just come into the world cannot be hurt for a moment; on a slow machine that moment outlasts the wait
+						player.setInvulnerableTime(0);
 						player.hurtServer((ServerLevel) player.level(), player.level().damageSources().generic(), 4.0F);
 						return features(server);
 					});
