@@ -11,13 +11,16 @@ touched: the platform layer, the NeoForge glue (life.shizune.mistinn.neoforge), 
 
 It also lists the classes that register something as they load (data kept on things, messages, registry entries), so
 the NeoForge side can load them while registries are open: Fabric lets a registration come late, NeoForge does not.
-A copied file is listed in .synced, so a file the Fabric side deletes is deleted here on the next sync.
+A copied file is listed in .synced, so a file the Fabric side deletes is deleted here on the next sync. The Fabric commit
+the sync was made from is kept in fabric.ref: CI syncs from that same commit, so the check gives the same answer every
+time, and a scheduled check says when the Fabric side has moved on.
 """
 
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,6 +169,15 @@ def main():
     lines = ["version=" + version if line.startswith("version=") and version else line for line in lines]
     with open(properties, "w", encoding="utf-8", newline="\n") as write:
         write.write("\n".join(lines) + "\n")
+
+    # the Fabric commit this came from, for CI to sync from the same one
+    head = subprocess.run(["git", "-C", FABRIC, "rev-parse", "HEAD"], capture_output=True, text=True)
+    dirty = subprocess.run(["git", "-C", FABRIC, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True)
+    if head.returncode == 0:
+        with open(os.path.join(HERE, "fabric.ref"), "w", encoding="utf-8", newline="\n") as write:
+            write.write(head.stdout.strip() + "\n")
+        if dirty.stdout.strip():
+            print("note: the Fabric checkout has uncommitted changes; fabric.ref names its last commit, which CI will sync from without them")
 
     print("synced %d files from %s (version %s); %d removed; %d common and %d client classes register as they load"
         % (len(copied), FABRIC, version, len(gone), len(preload["common"]), len(preload["client"])))

@@ -15,17 +15,22 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      # the mod itself lives in the Fabric repository; this one must be exactly what the sync makes of it
+      # the mod itself lives in the Fabric repository; this one must be exactly what the sync makes of the commit it
+      # names in fabric.ref (fabric-moved.yml says when the Fabric side's main has moved past it)
+      - name: Which Fabric commit
+        id: fabric
+        run: echo "ref=$(cat fabric.ref)" >> "$GITHUB_OUTPUT"
       - name: Fabric side
         uses: actions/checkout@v5
         with:
           repository: keeiv/mistinn-exile
+          ref: ${{ steps.fabric.outputs.ref }}
           path: fabric
       - name: In step with the Fabric side
         run: |
           python3 scripts/sync_from_fabric.py fabric
-          if ! git diff --quiet -- src .synced gradle.properties; then
-            echo "::error::src/ is not what scripts/sync_from_fabric.py makes of the Fabric side's main. Either the Fabric side moved on (run the sync and commit), or a synced file was edited here by hand (that belongs in the Fabric repository, or in the sync's PATCHES with its reason)."
+          if ! git diff --quiet -- src .synced gradle.properties fabric.ref; then
+            echo "::error::src/ is not what scripts/sync_from_fabric.py makes of the Fabric commit in fabric.ref. A synced file was edited here by hand (that belongs in the Fabric repository, or in the sync's PATCHES with its reason), or the sync script changed and was not run."
             git diff --stat -- src .synced gradle.properties | tail -20
             exit 1
           fi
