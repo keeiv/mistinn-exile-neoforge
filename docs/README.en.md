@@ -43,7 +43,7 @@ The mod does not. What the loader changes:
 | Mistinn launcher | Supported | Not supported; install it yourself |
 | Worlds | — | Not shared between the two: the mod keeps its data differently |
 | Playing together | With Fabric servers and players | With NeoForge ones only: players of the two versions cannot join each other |
-| Shaders (Iris, Complementary) | Supported | The compatibility layer is there too, but not yet tried on NeoForge |
+| Shaders (Iris, Complementary) | Supported | The compatibility layer is there too; but 26.3's Iris 1.11.7 for NeoForge takes only Sodium 0.9.2, which does not start on NeoForge 26.3.0.118, so it waits for a newer Iris. Sodium 0.9.3 on its own works |
 | The full game test suite | Run on the Fabric version | Here: the server boots, and a stretch of play: hurt, death, respawn, saved and opened again (see the contributing guide) |
 
 ## How it works
