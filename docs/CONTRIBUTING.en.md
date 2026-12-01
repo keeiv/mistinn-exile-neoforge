@@ -74,7 +74,7 @@ Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folde
 `runClient` takes:
 
 - `-PquickPlay=<world>`: straight into a saved world.
-- `-Psmoke`: a new flat world made from the title screen, a moment of play in it, then the game closes itself and logs `smoke: ok`. The content warning waits for a click: write `warned_version=<version>` to `config/mistinn-client.properties` in the run folder first.
+- `-Psmoke`: a new flat world made from the title screen, a moment of play in it, then the game closes itself and logs `smoke: ok`. A first start asks about accessibility and the content warning waits for a click: write `onboardAccessibility:false` to `options.txt` and `warned_version=<version>` to `config/mistinn-client.properties` in the run folder first.
 - `-PtraceScreens`: every screen the game opens is logged, for runs nobody watches.
 
 ## Testing

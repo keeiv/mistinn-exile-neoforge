@@ -54,8 +54,10 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           ALSOFT_DRIVERS: "null"
         run: |
-          # the content warning waits for a click; this machine has read it
+          # a first start asks about accessibility, and the content warning waits for a click: this machine has answered both
           mkdir -p run/client/config
+          echo "onboardAccessibility:false" > run/client/options.txt
+          echo "soundCategory_master:0.0" >> run/client/options.txt
           version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
           echo "warned_version=$version" > run/client/config/mistinn-client.properties
           ./gradlew runClient -Psmoke -PtraceScreens --no-daemon > client.log 2>&1 || true

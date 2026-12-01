@@ -74,7 +74,7 @@ python scripts/check_mixin_targets.py <原版 JAR> <NeoForge 修補後的 JAR>
 `runClient` 的開關：
 
 - `-PquickPlay=<世界>`：直接進入一個已經存在的世界。
-- `-Psmoke`：在標題畫面自己建一個新的超平坦世界，玩一小段後自行關閉，並記下 `smoke: ok`。內容警告要點一下才會過，請先在執行資料夾的 `config/mistinn-client.properties` 寫上 `warned_version=<版本>`。
+- `-Psmoke`：在標題畫面自己建一個新的超平坦世界，玩一小段後自行關閉，並記下 `smoke: ok`。新安裝的遊戲第一次會問無障礙設定，內容警告也要點一下才會過：請先在執行資料夾的 `options.txt` 寫上 `onboardAccessibility:false`，並在 `config/mistinn-client.properties` 寫上 `warned_version=<版本>`。
 - `-PtraceScreens`：把每一個打開的畫面寫進記錄，適合沒有人看著的執行。
 
 ## 測試
