@@ -42,8 +42,9 @@ The mod does not. What the loader changes:
 | Loader | Fabric Loader 0.20.1 + Fabric API | NeoForge 26.3.0.118 |
 | Mistinn launcher | Supported | Not supported; install it yourself |
 | Worlds | — | Not shared between the two: the mod keeps its data differently |
-| Shaders (Iris, Complementary) | Supported | Supported where Iris has a NeoForge build |
-| The full game test suite | Run on the Fabric version | Only the server and client boot test here (see below) |
+| Playing together | With Fabric servers and players | With NeoForge ones only: players of the two versions cannot join each other |
+| Shaders (Iris, Complementary) | Supported | The compatibility layer is there too, but not yet tried on NeoForge |
+| The full game test suite | Run on the Fabric version | Here: the server boots, and a stretch of play: hurt, death, respawn, saved and opened again (see the contributing guide) |
 
 ## How it works
 

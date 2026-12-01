@@ -74,7 +74,7 @@ python scripts/check_mixin_targets.py <原版 JAR> <NeoForge 修補後的 JAR>
 `runClient` 的開關：
 
 - `-PquickPlay=<世界>`：直接進入一個已經存在的世界。
-- `-Psmoke`：在標題畫面自己建一個新的超平坦世界，玩一小段後自行關閉，並記下 `smoke: ok`。新安裝的遊戲第一次會問無障礙設定，內容警告也要點一下才會過：請先在執行資料夾的 `options.txt` 寫上 `onboardAccessibility:false`，並在 `config/mistinn-client.properties` 寫上 `warned_version=<版本>`。
+- `-Psmoke`：在標題畫面自己建一個新的自由探索世界，進去之後依序檢查：platform 層暫存的東西（按鍵、HUD、渲染器、模型、色調、選單畫面、訊息、生物屬性）都已交給 NeoForge，而且是在模組初始化之後；海灘有模組的地物；受傷時四肢扣血；死亡留下殘香、死後保留的資料跟到新身體；存檔離開再打開同一個世界，資料還在、也不會問要不要備份。全部通過記下 `smoke: ok` 並關閉遊戲，否則記下 `smoke: FAILED` 與每一項沒過的原因。新安裝的遊戲第一次會問無障礙設定，內容警告也要點一下才會過：請先在執行資料夾的 `options.txt` 寫上 `onboardAccessibility:false`，並在 `config/mistinn-client.properties` 寫上 `warned_version=<版本>`。
 - `-PtraceScreens`：把每一個打開的畫面寫進記錄，適合沒有人看著的執行。
 
 ## 測試
@@ -82,7 +82,7 @@ python scripts/check_mixin_targets.py <原版 JAR> <NeoForge 修補後的 JAR>
 完整的遊戲測試在 Fabric 倉庫執行。模組的行為兩邊相同，所以這裡只驗證 NeoForge 這一層有沒有接好：
 
 - **建置**：同步結果與 Fabric 版一致、程式碼風格、編譯。
-- **啟動**：專用伺服器帶著模組開起來；客戶端在沒有螢幕的機器上自己建一個新世界、在裡面玩一小段，記下 `smoke: ok`。客戶端的 mixin 大多要進了世界才會套用，所以一定要進世界。
+- **啟動**：專用伺服器帶著模組開起來；客戶端在沒有螢幕的機器上跑上面的 `-Psmoke`，記下 `smoke: ok`。客戶端的 mixin 大多要進了世界才會套用，所以一定要進世界。
 
 修改 platform 層或橋接層之後，在本機至少跑一次伺服器與客戶端的啟動。
 

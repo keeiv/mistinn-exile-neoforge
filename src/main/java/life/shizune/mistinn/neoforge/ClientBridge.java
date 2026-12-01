@@ -27,7 +27,6 @@ import life.shizune.mistinn.platform.PacketSender;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -42,12 +41,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.PlayerModelType;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -71,10 +65,9 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * layers, its pieces of the screen, its keys and its tints. Loaded on the client only.
  */
 public final class ClientBridge {
-	/** How long the smoke run plays in its world before closing, in ticks. */
-	private static final int SMOKE_TICKS = 200;
-	/** How often the smoke run says where it is while it is not yet in its world, in ticks. */
-	private static final int SMOKE_WAIT = 200;
+	/** How many of each list were handed to NeoForge, and which were handed before the mod had set itself up. */
+	private static final java.util.Map<String, Integer> HANDED = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final java.util.Set<String> LATE = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
 	private ClientBridge() {
 	}
@@ -108,32 +101,7 @@ public final class ClientBridge {
 				event.getNewScreen() == null ? "none" : event.getNewScreen().getClass().getName()));
 		}
 		if (Boolean.getBoolean("mistinn.neoforge.smoke")) {
-			// -Psmoke: a new flat world as soon as the title screen shows, a moment of play in it, then the game closes
-			// itself and says it got there
-			boolean[] started = new boolean[1];
-			game.addListener((ScreenEvent.Opening event) -> {
-				if (event.getNewScreen() instanceof TitleScreen title && !started[0]) {
-					started[0] = true;
-					Minecraft mc = Minecraft.getInstance();
-					mc.execute(() -> mc.createWorldOpenFlows().createFreshLevel("smoke-" + System.currentTimeMillis(),
-						new LevelSettings("Smoke", GameType.CREATIVE, LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT),
-						WorldOptions.testWorldWithRandomSeed(), WorldPresets::createTestWorldDimensions, title));
-				}
-			});
-			int[] played = new int[1];
-			int[] waited = new int[1];
-			game.addListener((ClientTickEvent.Post event) -> {
-				Minecraft mc = Minecraft.getInstance();
-				if ((mc.level == null || mc.player == null) && ++waited[0] % SMOKE_WAIT == 0) {
-					// not in the world yet: say where the game is, so a run that never gets there shows why
-					Mistinn.LOGGER.info("[mistinn neoforge] smoke: still waiting after {} ticks, on {}", waited[0],
-						mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getName());
-				}
-				if (mc.level != null && mc.player != null && ++played[0] == SMOKE_TICKS) {
-					Mistinn.LOGGER.info("[mistinn neoforge] smoke: ok, {} ticks in {}", SMOKE_TICKS, mc.level.dimension().identifier());
-					mc.stop();
-				}
-			});
+			Smoke.register(game);
 		}
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
@@ -210,12 +178,14 @@ public final class ClientBridge {
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void renderers(final EntityRenderersEvent.RegisterRenderers event) {
+		hand("renderers", EntityRendererRegistry.entries().size());
 		for (EntityRendererRegistry.Entry entry : EntityRendererRegistry.entries()) {
 			event.registerEntityRenderer((EntityType<? extends Entity>) entry.type(), (EntityRendererProvider<Entity>) entry.provider());
 		}
 	}
 
 	private static void layerDefinitions(final EntityRenderersEvent.RegisterLayerDefinitions event) {
+		hand("models", ModelLayerRegistry.layers().size());
 		ModelLayerRegistry.layers().forEach((layer, provider) -> event.registerLayerDefinition(layer, provider::createLayerDefinition));
 	}
 
@@ -254,6 +224,7 @@ public final class ClientBridge {
 	}
 
 	private static void guiLayers(final RegisterGuiLayersEvent event) {
+		hand("hud", HudElementRegistry.entries().size());
 		for (HudElementRegistry.Entry entry : HudElementRegistry.entries()) {
 			switch (entry.place()) {
 				case FIRST -> event.registerBelowAll(entry.id(), layer(entry.element()));
@@ -271,19 +242,40 @@ public final class ClientBridge {
 	}
 
 	private static void keys(final RegisterKeyMappingsEvent event) {
+		hand("keys", KeyMappingHelper.keys().size());
 		KeyMappingHelper.keys().forEach(event::register);
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void menuScreens(final RegisterMenuScreensEvent event) {
+		hand("menus", life.shizune.mistinn.client.platform.MenuScreens.entries().size());
 		for (life.shizune.mistinn.client.platform.MenuScreens.Entry entry : life.shizune.mistinn.client.platform.MenuScreens.entries()) {
 			event.register(entry.type(), entry.screen());
 		}
 	}
 
 	private static void tints(final RegisterColorHandlersEvent.BlockTintSources event) {
+		hand("tints", BlockColorRegistry.entries().size());
 		for (BlockColorRegistry.Entry entry : BlockColorRegistry.entries()) {
 			event.register(entry.sources(), entry.blocks().toArray(net.minecraft.world.level.block.Block[]::new));
 		}
+	}
+
+	/** Notes a list handed to NeoForge, and whether the mod had set itself up by then. */
+	private static void hand(final String what, final int count) {
+		HANDED.merge(what, count, Integer::sum);
+		if (!MistinnNeoForge.isSet()) {
+			LATE.add(what);
+		}
+	}
+
+	/** How many of a list were handed to NeoForge (for the smoke run). */
+	static int handed(final String what) {
+		return HANDED.getOrDefault(what, 0);
+	}
+
+	/** The lists handed to NeoForge before the mod had set itself up, which were then empty (for the smoke run). */
+	static java.util.Set<String> late() {
+		return java.util.Set.copyOf(LATE);
 	}
 }

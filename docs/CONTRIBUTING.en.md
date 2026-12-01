@@ -74,7 +74,7 @@ Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folde
 `runClient` takes:
 
 - `-PquickPlay=<world>`: straight into a saved world.
-- `-Psmoke`: a new flat world made from the title screen, a moment of play in it, then the game closes itself and logs `smoke: ok`. A first start asks about accessibility and the content warning waits for a click: write `onboardAccessibility:false` to `options.txt` and `warned_version=<version>` to `config/mistinn-client.properties` in the run folder first.
+- `-Psmoke`: a new free-roaming world made from the title screen, and in it, in turn: what the platform notes and hands NeoForge late (keys, the screen's pieces, renderers, models, tints, menu screens, messages, creature attributes) was handed over, after the mod set itself up; a beach carries the mod's features; a blow hurts the hunter's limbs; death leaves residue and what death keeps comes back with the hunter; the world saved, left and opened again still holds what was saved, without asking about a backup. All passing, it logs `smoke: ok` and closes the game; otherwise `smoke: FAILED` with every check that failed. A first start asks about accessibility and the content warning waits for a click: write `onboardAccessibility:false` to `options.txt` and `warned_version=<version>` to `config/mistinn-client.properties` in the run folder first.
 - `-PtraceScreens`: every screen the game opens is logged, for runs nobody watches.
 
 ## Testing
@@ -82,7 +82,7 @@ Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folde
 The full game test suite runs in the Fabric repository. The mod behaves the same on both, so here only the NeoForge layer is checked:
 
 - **Build**: the sync is in step with the Fabric side, code style, compiling.
-- **Boot**: a dedicated server comes up with the mod; the client, on a machine with no screen, makes a new world, plays a moment in it, and logs `smoke: ok`. Most client mixins only apply once in a world, so it has to get there.
+- **Boot**: a dedicated server comes up with the mod; the client, on a machine with no screen, runs `-Psmoke` above and logs `smoke: ok`. Most client mixins only apply once in a world, so it has to get there.
 
 After changing the platform layer or the bridges, boot both the server and the client locally at least once.
 
