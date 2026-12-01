@@ -53,7 +53,7 @@ public abstract class LoginQueriesMixin {
 	@Unique
 	private final List<Future<?>> mistinn$waiting = new CopyOnWriteArrayList<>();
 	@Unique
-	private final AtomicInteger mistinn$next = new AtomicInteger(0x4D49);
+	private final AtomicInteger mistinn$next = new AtomicInteger(RawLoginData.FIRST_ID);
 	@Unique
 	private boolean mistinn$started;
 	@Unique

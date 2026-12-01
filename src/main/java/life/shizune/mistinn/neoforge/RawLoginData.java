@@ -15,7 +15,17 @@ import net.minecraft.server.network.ServerLoginPacketListenerImpl;
  * only for the channels it knows and drops the rest; these keep the mod's (see the login mixins).
  */
 public final class RawLoginData {
+	/** The mod's questions are numbered from here, so their answers can be told from anyone else's. */
+	public static final int FIRST_ID = 0x4D49;
+	/** How many numbers the mod's questions may take. */
+	public static final int IDS = 1024;
+
 	private RawLoginData() {
+	}
+
+	/** Whether a question's number is one of the mod's. */
+	public static boolean ours(final int transactionId) {
+		return transactionId >= FIRST_ID && transactionId < FIRST_ID + IDS;
 	}
 
 	/** A question on a channel. */

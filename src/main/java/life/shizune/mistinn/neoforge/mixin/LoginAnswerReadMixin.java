@@ -9,11 +9,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A client's answer to a login question keeps its bytes, which the game would drop, for the mod's question to read. */
+/**
+ * A client's answer to one of the mod's login questions keeps its bytes, which the game would drop, for the mod to read.
+ * Answers to anyone else's questions are left to the game.
+ */
 @Mixin(ServerboundCustomQueryAnswerPacket.class)
 public abstract class LoginAnswerReadMixin {
 	@Inject(method = "readPayload", at = @At("HEAD"), cancellable = true)
 	private static void mistinn$keep(final int transactionId, final FriendlyByteBuf buf, final CallbackInfoReturnable<CustomQueryAnswerPayload> cir) {
-		cir.setReturnValue(new RawLoginData.Answer(RawLoginData.rest(buf)));
+		if (RawLoginData.ours(transactionId)) {
+			cir.setReturnValue(new RawLoginData.Answer(RawLoginData.rest(buf)));
+		}
 	}
 }

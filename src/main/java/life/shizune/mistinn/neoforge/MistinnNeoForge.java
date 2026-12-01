@@ -28,6 +28,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
  */
 @Mod(Mistinn.MOD_ID)
 public final class MistinnNeoForge {
+	/** Whether the mod has set itself up, for the bridges to tell a hand-over that came too early. */
+	private static volatile boolean setUp;
 	private boolean set;
 
 	public MistinnNeoForge(final IEventBus modBus, final Dist dist) {
@@ -55,6 +57,12 @@ public final class MistinnNeoForge {
 			ClientBridge.initialize();
 			load(preload.getAsJsonArray("client"));
 		}
+		setUp = true;
+	}
+
+	/** Whether the mod has set itself up yet. */
+	static boolean isSet() {
+		return setUp;
 	}
 
 	/** The registry NeoForge fires its register event for last. */

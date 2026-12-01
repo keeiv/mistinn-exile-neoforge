@@ -74,6 +74,10 @@ import org.jspecify.annotations.Nullable;
  * what the mod noted at its setting up (creature attributes, packs, blocks for block entity types, messages).
  */
 public final class CommonBridge {
+	/** How many of each list were handed to NeoForge, and which were handed before the mod had set itself up. */
+	private static final java.util.Map<String, Integer> HANDED = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final java.util.Set<String> LATE = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
 	/** The client's handler for messages from the server, set on the client only. */
 	static volatile @Nullable BiConsumer<CustomPacketPayload, IPayloadContext> clientReceiver;
 	/** Each player's old body, from the moment it is copied until the new one is back in the world. */
@@ -97,6 +101,12 @@ public final class CommonBridge {
 			}
 		});
 		game.addListener((ServerStartedEvent event) -> ServerLifecycleEvents.SERVER_STARTED.listeners().forEach(l -> l.onServerStarted(event.getServer())));
+		if (Boolean.getBoolean("mistinn.neoforge.files")) {
+			// -Dmistinn.neoforge.files=true: whether the mod finds its own files where it is installed (inside its jar, say)
+			game.addListener((ServerStartedEvent event) -> Mistinn.LOGGER.info("[mistinn neoforge] files: the recipes are {}",
+				life.shizune.mistinn.platform.FabricLoader.getInstance().getModContainer(Mistinn.MOD_ID)
+					.flatMap(mod -> mod.findPath("data/" + Mistinn.MOD_ID + "/recipe")).map(Object::toString).orElse("NOT FOUND")));
+		}
 		game.addListener((ServerStoppingEvent event) -> ServerLifecycleEvents.SERVER_STOPPING.listeners().forEach(l -> l.onServerStopping(event.getServer())));
 		game.addListener((ServerStoppedEvent event) -> ServerLifecycleEvents.SERVER_STOPPED.listeners().forEach(l -> l.onServerStopped(event.getServer())));
 
@@ -271,6 +281,7 @@ public final class CommonBridge {
 	/** Every message the mod noted, with handlers that hand each to the receiver the mod set for it. */
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void payloads(final RegisterPayloadHandlersEvent event) {
+		hand("payloads", PayloadTypeRegistry.clientboundPlay().entries().size() + PayloadTypeRegistry.serverboundPlay().entries().size());
 		PayloadRegistrar registrar = event.registrar("1");
 		List<PayloadTypeRegistry.Entry<?, ?>> toClient = (List) PayloadTypeRegistry.clientboundPlay().entries();
 		List<PayloadTypeRegistry.Entry<?, ?>> toServer = (List) PayloadTypeRegistry.serverboundPlay().entries();
@@ -305,6 +316,7 @@ public final class CommonBridge {
 	}
 
 	private static void attributes(final EntityAttributeCreationEvent event) {
+		hand("attributes", FabricDefaultAttributeRegistry.all().size());
 		FabricDefaultAttributeRegistry.all().forEach(event::put);
 	}
 
@@ -329,5 +341,23 @@ public final class CommonBridge {
 	private static void serializers(final RegisterEvent event) {
 		event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Mistinn.id("drops"), () -> DropsModifier.CODEC);
 		event.register(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Mistinn.id("features"), () -> FeaturesModifier.CODEC);
+	}
+
+	/** Notes a list handed to NeoForge, and whether the mod had set itself up by then. */
+	private static void hand(final String what, final int count) {
+		HANDED.merge(what, count, Integer::sum);
+		if (!MistinnNeoForge.isSet()) {
+			LATE.add(what);
+		}
+	}
+
+	/** How many of a list were handed to NeoForge (for the smoke run). */
+	static int handed(final String what) {
+		return HANDED.getOrDefault(what, 0);
+	}
+
+	/** The lists handed to NeoForge before the mod had set itself up, which were then empty (for the smoke run). */
+	static java.util.Set<String> late() {
+		return java.util.Set.copyOf(LATE);
 	}
 }
