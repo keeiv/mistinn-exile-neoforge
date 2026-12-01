@@ -58,10 +58,10 @@ jobs:
           mkdir -p run/client/config
           version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
           echo "warned_version=$version" > run/client/config/mistinn-client.properties
-          ./gradlew runClient -Psmoke --no-daemon > client.log 2>&1 || true
+          ./gradlew runClient -Psmoke -PtraceScreens --no-daemon > client.log 2>&1 || true
           if ! grep -q "smoke: ok" client.log; then
             echo "::error::The client did not get into the world and play a moment with the mod on it. The log says why; a mixin that no longer applies to NeoForge's game shows as 'Critical injection failure'."
-            grep -E "ERROR|FATAL|Caused by|Critical injection" client.log | head -30
+            grep -E "ERROR|FATAL|Caused by|Critical injection|mistinn neoforge" client.log | head -40
             exit 1
           fi
       - if: always()
