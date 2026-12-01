@@ -1,10 +1,14 @@
 package life.shizune.mistinn.neoforge;
 
 import io.netty.buffer.Unpooled;
+import life.shizune.mistinn.platform.PacketSender;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload;
 import net.minecraft.network.protocol.login.custom.CustomQueryPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.network.ServerLoginPacketListenerImpl;
 
 /**
  * A question put to a client while it logs in, and its answer, as plain bytes on a channel. The game reads such data
@@ -35,6 +39,21 @@ public final class RawLoginData {
 		byte[] bytes = new byte[buf.readableBytes()];
 		buf.readBytes(bytes);
 		return bytes;
+	}
+
+	/** The way back to a client logging in: it can be turned away, not sent play messages. */
+	public static PacketSender sender(final ServerLoginPacketListenerImpl login) {
+		return new PacketSender() {
+			@Override
+			public void sendPacket(final CustomPacketPayload payload) {
+				throw new UnsupportedOperationException("a client logging in can be asked, not sent play messages");
+			}
+
+			@Override
+			public void disconnect(final Component reason) {
+				login.disconnect(reason);
+			}
+		};
 	}
 
 	/** Bytes as a buffer to read. */
