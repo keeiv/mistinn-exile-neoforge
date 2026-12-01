@@ -64,7 +64,10 @@ final class Smoke {
 	private static int waited;
 	private static @Nullable String world;
 	private static @Nullable CompletableFuture<String> pending;
-	private static float before;
+	/** The last blow struck, whether it hurt; how many have been struck; and how many at most. */
+	private static @Nullable CompletableFuture<Boolean> hurt;
+	private static int blows;
+	private static final int BLOWS = 10;
 	private static boolean finished;
 	private static final List<String> FAILED = new ArrayList<>();
 
@@ -114,24 +117,37 @@ final class Smoke {
 				if (ticks == SETTLE) {
 					handedOver(mc);
 					ask(server -> {
-						ServerPlayer player = player(server);
-						player.setAttached(ApostleService.APOSTLE, true);
-						before = BodyService.get(player).total();
-						// a hunter just come into the world cannot be hurt for a moment; on a slow machine that moment outlasts the wait
-						player.setInvulnerableTime(0);
-						player.hurtServer((ServerLevel) player.level(), player.level().damageSources().generic(), 4.0F);
+						player(server).setAttached(ApostleService.APOSTLE, true);
 						return features(server);
 					});
 					next(Step.HURT);
 				}
 			}
 			case HURT -> {
-				if (ticks == SETTLE && check()) {
-					ask(server -> {
-						float after = BodyService.get(player(server)).total();
-						return after < before ? null : "a blow left the hunter's limbs as they were: " + before + " -> " + after;
-					});
-					next(Step.KILL);
+				// a hunter just come into the world is spared for a while (the game's moment, the mod's landing); on a slow
+				// machine that outlasts any fixed wait, so the blow is struck again until it lands, a few times at most
+				if (ticks % SETTLE == 0 && check()) {
+					if (hurt != null && hurt.isDone()) {
+						if (Boolean.TRUE.equals(hurt.join())) {
+							next(Step.KILL);
+							return;
+						}
+						if (++blows >= BLOWS) {
+							fail("a blow left the hunter's limbs as they were, " + BLOWS + " times over");
+							next(Step.KILL);
+							return;
+						}
+					}
+					MinecraftServer server = mc.getSingleplayerServer();
+					if (server != null) {
+						hurt = CompletableFuture.supplyAsync(() -> {
+							ServerPlayer player = player(server);
+							float before = BodyService.get(player).total();
+							player.setInvulnerableTime(0);
+							player.hurtServer((ServerLevel) player.level(), player.level().damageSources().generic(), 4.0F);
+							return BodyService.get(player).total() < before;
+						}, server);
+					}
 				}
 			}
 			case KILL -> {
