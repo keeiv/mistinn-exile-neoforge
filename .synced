@@ -251,6 +251,7 @@ src/main/java/life/shizune/mistinn/client/sound/Deafness.java
 src/main/java/life/shizune/mistinn/client/sound/Efx.java
 src/main/java/life/shizune/mistinn/client/sound/Muffle.java
 src/main/java/life/shizune/mistinn/client/sound/Reverb.java
+src/main/java/life/shizune/mistinn/client/sound/Wind.java
 src/main/java/life/shizune/mistinn/client/station/StationHandRenderer.java
 src/main/java/life/shizune/mistinn/client/station/StationTalkScreen.java
 src/main/java/life/shizune/mistinn/client/story/JournalScreen.java
@@ -1634,6 +1635,7 @@ src/main/resources/assets/mistinn/sounds/ambient/terra_chime_2.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_chime_3.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_chime_4.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_loop.ogg
+src/main/resources/assets/mistinn/sounds/ambient/wind.ogg
 src/main/resources/assets/mistinn/sounds/block/golden_bell/rest_1.ogg
 src/main/resources/assets/mistinn/sounds/block/golden_bell/rest_2.ogg
 src/main/resources/assets/mistinn/sounds/block/ore_bell/break_1.ogg
