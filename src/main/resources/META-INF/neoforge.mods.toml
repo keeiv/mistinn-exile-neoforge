@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "AGPL-3.0-only"
+
+[[mods]]
+modId = "mistinn"
+version = "${version}"
+displayName = "霧宿：追放"
+authors = "森之宿茶室 MoriTeahouse"
+displayURL = "https://moriteahouse.shizune.life/"
+iconFile = "assets/mistinn/icon.png"
+description = "Mistinn: Exile. A hunter from Rust Anchor Station enters the forbidden zone at the edge of the world."
+
+[[dependencies.mistinn]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mistinn]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "mistinn.neoforge.mixins.json"
+
+[[mixins]]
+config = "mistinn.mixins.json"
+
+[[mixins]]
+config = "mistinn.client.mixins.json"
+
+[[mixins]]
+config = "mistinn.iris.mixins.json"

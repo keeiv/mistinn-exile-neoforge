@@ -1,0 +1,90 @@
+plugins {
+	id "java-library"
+	id "net.neoforged.moddev" version "${moddev_version}"
+	id "checkstyle"
+}
+
+// build.ps1 passes -PexternalBuild and -PexternalDir: the sources sit in a synced (OneDrive) folder, so build output and
+// the game's run folders live outside it. Elsewhere (and in CI) the usual build/ and run/ folders are used.
+def external = project.hasProperty("externalBuild")
+def outside = external ? new File(project.findProperty("externalDir") ?: new File(gradle.gradleUserHomeDir, "mistinn-neoforge").path) : null
+if (external) {
+	layout.buildDirectory = new File(outside, "build")
+}
+
+base {
+	archivesName = "mistinn-neoforge"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(25)
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+neoForge {
+	version = project.neo_version
+
+	// the platform layer's interfaces on the game's classes, as Fabric API adds its own (see interfaces.json)
+	interfaceInjectionData {
+		from(file("interfaces.json"))
+		publish(file("interfaces.json"))
+	}
+
+	runs {
+		client {
+			client()
+			gameDirectory = external ? new File(outside, "run/client") : file("run/client")
+			programArguments.addAll("--username", "Hunter")
+			// -PquickPlay=<world>: straight into a saved world, to see the mod in play without clicking through the menus
+			// -PtraceScreens: every screen the game opens is logged, for runs nobody watches
+			if (project.hasProperty("traceScreens")) {
+				jvmArgument("-Dmistinn.neoforge.trace=true")
+			}
+			// -Psmoke: a new flat world from the title screen, a moment of play in it, then the game closes and logs "smoke: ok"
+			if (project.hasProperty("smoke")) {
+				jvmArgument("-Dmistinn.neoforge.smoke=true")
+			}
+			if (project.hasProperty("quickPlay")) {
+				programArguments.addAll("--quickPlaySingleplayer", project.quickPlay.toString())
+			}
+		}
+		server {
+			server()
+			gameDirectory = external ? new File(outside, "run/server") : file("run/server")
+			programArgument "--nogui"
+		}
+	}
+
+	mods {
+		mistinn {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("META-INF/neoforge.mods.toml") {
+		expand "version": version
+	}
+}
+
+// Code and comment style (config/checkstyle/checkstyle.xml, the same rules as the Fabric repository): every rule is an
+// error, and `build` runs it. The synced code already passes them there; here they hold the platform layer and the glue.
+checkstyle {
+	toolVersion = "10.26.1"
+	configFile = file("config/checkstyle/checkstyle.xml")
+	maxWarnings = 0
+}
+tasks.withType(Checkstyle).configureEach {
+	reports {
+		xml.required = true
+		html.required = false
+	}
+}

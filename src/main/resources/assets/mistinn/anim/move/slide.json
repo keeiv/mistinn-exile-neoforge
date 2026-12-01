@@ -1,0 +1,205 @@
+{
+	"_comment": "滑鏟 SLIDE: a quick drop into it, leaning back about 40 degrees with the head up and looking ahead, the lead leg straight out in front and the other folded under it, the hand on the low side trailing to the floor beside the hip and the other out in front for balance; the body rolls onto the low side and turns a little side-on. Then the hand pushes off and the body comes up over the folded leg. Played over SlideService.ANIM_TICKS. Written by a script; the drop at each key is the most the model allows.",
+	"keys": [
+		0.0,
+		0.06,
+		0.14,
+		0.26,
+		0.55,
+		0.68,
+		0.8,
+		0.9,
+		1.0
+	],
+	"eases": [
+		"out_quad",
+		"out_cubic",
+		"out_quad",
+		"linear",
+		"in_out_sine",
+		"in_out_sine",
+		"in_out_sine",
+		"in_out_sine"
+	],
+	"pivot": 0.75,
+	"root": {
+		"pitch": [
+			0,
+			-8,
+			-30,
+			-40,
+			-40,
+			-30,
+			-16,
+			-4,
+			0
+		],
+		"roll": [
+			0,
+			3,
+			10,
+			13,
+			13,
+			9,
+			4,
+			1,
+			0
+		],
+		"yaw": [
+			0,
+			6,
+			16,
+			20,
+			20,
+			15,
+			8,
+			2,
+			0
+		],
+		"y": [
+			0.0,
+			0.04,
+			-0.225,
+			-0.408,
+			-0.408,
+			-0.189,
+			0.017,
+			0.041,
+			0.0
+		]
+	},
+	"limbs": {
+		"head_x": [
+			0,
+			6,
+			22,
+			32,
+			32,
+			24,
+			12,
+			3,
+			0
+		],
+		"head_y": [
+			0,
+			-6,
+			-16,
+			-20,
+			-20,
+			-15,
+			-8,
+			-2,
+			0
+		],
+		"head_z": [
+			0,
+			-2,
+			-7,
+			-10,
+			-10,
+			-7,
+			-3,
+			-1,
+			0
+		],
+		"left_leg_x": [
+			0,
+			-24,
+			-50,
+			-54,
+			-54,
+			-46,
+			-30,
+			-12,
+			0
+		],
+		"left_leg_z": [
+			0,
+			-1,
+			-3,
+			-4,
+			-4,
+			-3,
+			-2,
+			0,
+			0
+		],
+		"right_leg_x": [
+			0,
+			-12,
+			-32,
+			-38,
+			-38,
+			-28,
+			-12,
+			0,
+			0
+		],
+		"right_leg_z": [
+			0,
+			-2,
+			-10,
+			-14,
+			-14,
+			-10,
+			-4,
+			-1,
+			0
+		],
+		"right_arm_x": [
+			0,
+			20,
+			50,
+			66,
+			66,
+			56,
+			34,
+			10,
+			0
+		],
+		"right_arm_z": [
+			0,
+			8,
+			20,
+			26,
+			26,
+			20,
+			12,
+			4,
+			0
+		],
+		"left_arm_x": [
+			0,
+			-30,
+			-52,
+			-58,
+			-58,
+			-50,
+			-34,
+			-12,
+			0
+		],
+		"left_arm_y": [
+			0,
+			6,
+			14,
+			18,
+			18,
+			14,
+			8,
+			2,
+			0
+		],
+		"left_arm_z": [
+			0,
+			-4,
+			-10,
+			-12,
+			-12,
+			-10,
+			-6,
+			-2,
+			0
+		]
+	}
+}

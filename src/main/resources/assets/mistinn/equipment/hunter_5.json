@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mistinn:hunter_5"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mistinn:hunter_5"
+      }
+    ]
+  }
+}

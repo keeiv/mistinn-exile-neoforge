@@ -1,0 +1,9 @@
+{
+	"net/minecraft/world/entity/Entity": ["life/shizune/mistinn/platform/AttachmentTarget"],
+	"net/minecraft/world/level/Level": ["life/shizune/mistinn/platform/AttachmentTarget"],
+	"net/minecraft/world/level/chunk/ChunkAccess": ["life/shizune/mistinn/platform/AttachmentTarget"],
+	"net/minecraft/world/level/block/entity/BlockEntity": ["life/shizune/mistinn/platform/AttachmentTarget"],
+	"net/minecraft/world/level/block/entity/BlockEntityType": ["life/shizune/mistinn/platform/FabricBlockEntityType"],
+	"net/minecraft/client/renderer/entity/state/EntityRenderState": ["life/shizune/mistinn/client/platform/FabricRenderState"],
+	"net/minecraft/client/renderer/state/level/LevelRenderState": ["life/shizune/mistinn/client/platform/FabricRenderState"]
+}

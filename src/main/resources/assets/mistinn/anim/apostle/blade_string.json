@@ -1,0 +1,21 @@
+{"_comment":"直刃三連: chambered low on the left (0-4); a rising cut through to the high right (lands 8); the wrist set (8-13); a flat cut back across at the shoulder (lands 16); the sword taken up along the arm (16-22); a stepping cut down through to the left, the hips dropped with the lunge (lands 27); held (27-30); back into the stance (30-36).",
+"keys":[0.0,0.105263,0.210526,0.263158,0.342105,0.421053,0.473684,0.578947,0.710526,0.789474,0.947368,1.0],
+"eases":["out_quad","out_quart","linear","in_cubic","out_quart","linear","in_cubic","out_quart","linear","in_out_sine","linear"],
+"length":38,"own":true,"hands":1,"two_handed":false,"pitch_follow":0.0,"third_person":{
+"arm_x":[-52,-34,-116,-120,-100,-92,-90,-144,-46,-44,-52,-52],
+"arm_y":[4,-38,24,26,16,-32,-34,18,-24,-24,4,4],
+"arm_z":[4,-6,6,6,4,-2,-2,4,-4,-4,4,4],
+"back_leg":[12,10,16,16,16,14,14,12,24,24,12,12],
+"body_x":[4,6,2,2,4,5,5,-2,16,16,4,4],
+"body_y":[12,-14,10,10,6,-12,-12,14,-10,-10,12,12],
+"front_leg":[-12,-12,-22,-22,-22,-18,-18,-10,-36,-36,-12,-12],
+"item_x":[-28,-90,-90,-90,-96,-92,-90,-90,-92,-92,-28,-28],
+"other_x":[-40,-38,-14,-14,-14,-36,-36,-60,6,6,-40,-40],
+"other_y":[18,14,-16,-16,-16,8,8,16,-20,-20,18,18],
+"other_z":[-6,-4,-8,-8,-8,-6,-6,-4,-10,-10,-6,-6],
+"item_roll":[0,50,50,50,80,80,80,30,30,30,0,0]},
+"limbs":{
+"head_x":[2,4,-4,-4,0,0,0,-6,6,6,2,2],
+"head_y":[0,-8,8,8,4,-6,-6,6,-4,-4,0,0]},
+"root":{
+"y":[0,0,0,0,0,0,0,0,-0.12,-0.12,0,0]}}

@@ -1,0 +1,74 @@
+package life.shizune.mistinn.story;
+
+import com.mojang.serialization.Codec;
+import life.shizune.mistinn.Mistinn;
+import life.shizune.mistinn.training.TrainingGround;
+import life.shizune.mistinn.platform.AttachmentRegistry;
+import life.shizune.mistinn.platform.AttachmentType;
+import life.shizune.mistinn.platform.ServerLifecycleEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * How a world is played. Training gives way to the story or free exploration in the same save. The story has three
+ * roads: the road of rust (STORY), the path of longing (PATH) and the epic (EPIC), each a world of its own.
+ */
+public enum WorldMode {
+	STORY("story"),
+	FREE("free"),
+	TRAINING("training"),
+	PATH("path"),
+	EPIC("epic");
+
+	public final String id;
+
+	WorldMode(final String id) {
+		this.id = id;
+	}
+
+	public static final Codec<WorldMode> CODEC = Codec.STRING.xmap(WorldMode::byId, mode -> mode.id);
+
+	/** Kept on the overworld. A world from before the choice existed has none: it is free. */
+	public static final AttachmentType<WorldMode> ATTACHMENT = AttachmentRegistry.<WorldMode>builder()
+		.persistent(CODEC)
+		.buildAndRegister(Mistinn.id("world_mode"));
+
+	/**
+	 * The choice made on the client for the world being created now. The integrated server of
+	 * that world reads it once when it first starts; a dedicated server never has one.
+	 */
+	private static volatile @Nullable WorldMode pending;
+
+	public static WorldMode byId(final String id) {
+		return switch (id) {
+			case "story" -> STORY;
+			case "training" -> TRAINING;
+			case "path" -> PATH;
+			case "epic" -> EPIC;
+			default -> FREE;
+		};
+	}
+
+	public static void choose(final @Nullable WorldMode mode) {
+		pending = mode;
+	}
+
+	public static WorldMode of(final MinecraftServer server) {
+		return server.overworld().getAttachedOrElse(ATTACHMENT, FREE);
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			ServerLevel overworld = server.overworld();
+			boolean fresh = !overworld.hasAttached(ATTACHMENT);
+			life.shizune.mistinn.hardship.Hardship.settle(server, fresh);
+			if (fresh) {
+				WorldMode chosen = server.getLevel(TrainingGround.KEY) == null ? pending : TRAINING;
+				overworld.setAttached(ATTACHMENT, chosen == null ? FREE : chosen);
+				Mistinn.LOGGER.info("New world, mode {}", overworld.getAttachedOrElse(ATTACHMENT, FREE).id);
+			}
+			pending = null;
+		});
+	}
+}

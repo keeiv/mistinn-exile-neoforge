@@ -1,0 +1,229 @@
+package life.shizune.mistinn;
+
+import life.shizune.mistinn.bell.BellService;
+import life.shizune.mistinn.grid.GridActionPayload;
+import life.shizune.mistinn.grid.GridService;
+import life.shizune.mistinn.body.BodyService;
+import life.shizune.mistinn.enemy.ExecutionService;
+import life.shizune.mistinn.registry.MistinnAttachments;
+import life.shizune.mistinn.registry.MistinnBlockEntities;
+import life.shizune.mistinn.registry.MistinnBlocks;
+import life.shizune.mistinn.registry.MistinnComponents;
+import life.shizune.mistinn.registry.MistinnItems;
+import life.shizune.mistinn.registry.MistinnSounds;
+import life.shizune.mistinn.registry.VanillaCreatureSounds;
+import life.shizune.mistinn.registry.MistinnTab;
+import life.shizune.mistinn.residue.ResidueService;
+import life.shizune.mistinn.salt.SaltService;
+import life.shizune.mistinn.training.TrainingService;
+import life.shizune.mistinn.weapon.Weapons;
+import life.shizune.mistinn.world.MistinnWorld;
+import life.shizune.mistinn.platform.ModInitializer;
+import life.shizune.mistinn.platform.ServerTickEvents;
+import life.shizune.mistinn.platform.ServerLivingEntityEvents;
+import life.shizune.mistinn.platform.ServerPlayerEvents;
+import life.shizune.mistinn.platform.AttackEntityCallback;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** 霧宿：追放 (Mistinn: Exile). */
+public class Mistinn implements ModInitializer {
+	public static final String MOD_ID = "mistinn";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitialize() {
+		MistinnSounds.init();
+		VanillaCreatureSounds.init();
+		MistinnComponents.init();
+		MistinnBlocks.init();
+		MistinnItems.init();
+		MistinnBlockEntities.init();
+		MistinnAttachments.init();
+		MistinnTab.init();
+		GridActionPayload.register();
+		life.shizune.mistinn.stamina.RollService.register();
+		life.shizune.mistinn.medical.TreatmentService.register();
+		life.shizune.mistinn.skill.SkillService.register();
+		life.shizune.mistinn.skill.Masteries.register();
+		life.shizune.mistinn.terra.TerraFauna.register();
+		life.shizune.mistinn.gear.Detector.register();
+		life.shizune.mistinn.gear.NightVision.register();
+		life.shizune.mistinn.achievement.ApostleService.register();
+		life.shizune.mistinn.gear.FlashBlind.register();
+		life.shizune.mistinn.gear.Flashbang.register();
+		life.shizune.mistinn.weapon.SkeletonAmmo.register();
+		life.shizune.mistinn.weapon.ElementArrow.register();
+		// the mist pine's signs keep their words as any sign does
+		life.shizune.mistinn.registry.MistinnBlocks.signs();
+		life.shizune.mistinn.skill.SlideService.register();
+		life.shizune.mistinn.voice.Voice.register();
+		life.shizune.mistinn.weapon.HeavyService.register();
+		life.shizune.mistinn.weapon.ParryService.register();
+		life.shizune.mistinn.enemy.NoiseService.register();
+		life.shizune.mistinn.enemy.PackService.register();
+		life.shizune.mistinn.enemy.StalkGoal.register();
+		life.shizune.mistinn.enemy.RetreatGoal.register();
+		ExecutionService.init();
+		life.shizune.mistinn.enemy.WindupService.init();
+		life.shizune.mistinn.enemy.StaggerService.init();
+		life.shizune.mistinn.registry.MistinnEntities.init();
+		MistinnWorld.init();
+		life.shizune.mistinn.udasru.Udasru.register();
+		life.shizune.mistinn.story.WorldMode.init();
+		life.shizune.mistinn.hardship.Hardship.init();
+		life.shizune.mistinn.food.HungerCap.init();
+		life.shizune.mistinn.food.RustAnchorFood.init();
+		life.shizune.mistinn.hardship.RustAnchorWeapons.init();
+		life.shizune.mistinn.body.LostLimbs.init();
+		life.shizune.mistinn.story.StoryService.init();
+		life.shizune.mistinn.epic.EpicService.register();
+		TrainingService.init();
+		life.shizune.mistinn.station.StationTalk.init();
+		life.shizune.mistinn.station.StationBroadcast.init();
+
+		life.shizune.mistinn.team.UpdateNotice.register();
+		life.shizune.mistinn.team.TeamService.register();
+		life.shizune.mistinn.team.DownService.register();
+		life.shizune.mistinn.team.MarkerService.register();
+		life.shizune.mistinn.team.PingService.register();
+		life.shizune.mistinn.grid.QuickUse.register();
+		life.shizune.mistinn.medical.StarterKit.register();
+		life.shizune.mistinn.naval.NavalService.register();
+		life.shizune.mistinn.naval.RaidService.register();
+		life.shizune.mistinn.elite.EliteService.register();
+		life.shizune.mistinn.tide.TideService.register();
+		life.shizune.mistinn.tool.ThrowService.register();
+		life.shizune.mistinn.bounty.BountyService.register();
+		life.shizune.mistinn.supply.SupplyService.register();
+		life.shizune.mistinn.domain.DomainService.register();
+		life.shizune.mistinn.rift.RiftService.register();
+		life.shizune.mistinn.terra.TerraService.register();
+		life.shizune.mistinn.terra.Settlements.register();
+		life.shizune.mistinn.terra.HomesteadTravel.register();
+		life.shizune.mistinn.terra.Elders.register();
+		life.shizune.mistinn.terra.Squall.register();
+		life.shizune.mistinn.terra.Siege.register();
+		life.shizune.mistinn.terra.HomesteadUpgrades.register();
+		life.shizune.mistinn.terra.HomesteadWorks.register();
+		life.shizune.mistinn.terra.HomesteadDefence.register();
+		life.shizune.mistinn.domain.FindCommands.register();
+		life.shizune.mistinn.path.PathService.register();
+		life.shizune.mistinn.path.Thirteenth.register();
+		life.shizune.mistinn.ledger.LedgerService.register();
+		life.shizune.mistinn.bestiary.BestiaryService.register();
+		life.shizune.mistinn.terra.TerraShaper.watchRuins();
+		life.shizune.mistinn.achievement.AchievementService.register();
+		life.shizune.mistinn.terra.Commissions.register();
+		life.shizune.mistinn.expedition.Expedition.register();
+
+		// a fallen hunter leaves their salt as residue; a defeated creature gives salt
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer player) {
+				GridService.onDeath(player);
+				ResidueService.onDeath(player);
+			} else if ((source.getEntity() instanceof ServerPlayer ? source.getEntity() : entity.getLastHurtByPlayer()) instanceof ServerPlayer killer) {
+				// a creature that dies of what a hunter's blow left it (the lantern's fire, a fall) is still their kill
+				SaltService.reward(killer, entity);
+				life.shizune.mistinn.bestiary.BestiaryService.killed(killer, entity);
+				life.shizune.mistinn.terra.Commissions.killed(killer, entity);
+				if (entity instanceof life.shizune.mistinn.naval.Pirate && source.is(life.shizune.mistinn.naval.GunShot.GUNSHOT)) {
+					life.shizune.mistinn.achievement.AchievementService.grant(killer, life.shizune.mistinn.achievement.AchievementService.SHARPSHOOTER);
+				}
+				life.shizune.mistinn.achievement.AchievementService.killed(killer, entity instanceof net.minecraft.world.entity.monster.Enemy);
+			}
+		});
+
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+			if (!alive) {
+				BellService.queueRespawn(newPlayer);
+				// a Rust Anchor world sends the fallen back weak and hungry; the station's course does not
+				if (life.shizune.mistinn.hardship.Hardship.rustAnchorAfield(oldPlayer) && BodyService.applies(newPlayer)) {
+					life.shizune.mistinn.hardship.RustAnchorDeath.respawned(newPlayer);
+				}
+			}
+			GridService.applyWeight(newPlayer);
+			life.shizune.mistinn.medical.TreatmentService.reset(newPlayer);
+			BodyService.applyPenalties(newPlayer, BodyService.get(newPlayer));
+		});
+		ServerPlayerEvents.JOIN.register(player -> {
+			life.shizune.mistinn.achievement.AchievementService.joined(player);
+			GridService.applyWeight(player);
+			// the worn mask, backpack and rig tiers are not saved on their own: show them again from the grid
+			GridService.showWorn(player, GridService.get(player));
+			// no bag in a bag: an old save's are taken out
+			GridService.unnest(player);
+			// a jaw piece from before the face had two halves goes to the mouth's place
+			GridService.settleFace(player);
+			// what grew in size since the save was made finds a place it fits
+			GridService.refit(player);
+			// part penalties are transient attribute modifiers: put them back on every join
+			BodyService.applyPenalties(player, BodyService.get(player));
+			if (life.shizune.mistinn.hardship.Hardship.rustAnchor(player)) {
+				life.shizune.mistinn.hardship.RustAnchorDeath.joined(player);
+			}
+			// every hunter arrives with the guide, once
+			if (!player.getAttachedOrElse(MistinnAttachments.GUIDE_GIVEN, false)) {
+				player.setAttached(MistinnAttachments.GUIDE_GIVEN, true);
+				ItemStack guide = new ItemStack(MistinnItems.HUNTER_GUIDE);
+				// on the hotbar where it is seen at once, else wherever it fits
+				int slot = -1;
+				for (int i = 0; i < net.minecraft.world.entity.player.Inventory.getSelectionSize() && slot < 0; i++) {
+					if (player.getInventory().getItem(i).isEmpty()) {
+						slot = i;
+					}
+				}
+				if (slot >= 0) {
+					player.getInventory().setItem(slot, guide);
+				} else if (!player.getInventory().add(guide)) {
+					player.drop(guide, false, net.minecraft.util.Prediction.SERVER_ONLY);
+				}
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(BellService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(BodyService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.body.WoundService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.residue.ResidueService::tick);
+		life.shizune.mistinn.residue.ResidueService.register();
+		life.shizune.mistinn.platform.ServerLifecycleEvents.SERVER_STOPPING.register(server -> life.shizune.mistinn.residue.ResidueService.placeNow());
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.stamina.StaminaService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.stamina.RollService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.skill.SlideService::tick);
+		ServerTickEvents.END_SERVER_TICK.register(life.shizune.mistinn.medical.TreatmentService::tick);
+		// nothing may live in the hidden vanilla storage slots, however it got there
+		ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(GridService::sweepHiddenSlots));
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 20 == 0) {
+				server.getPlayerList().getPlayers().forEach(GridService::tidy);
+			}
+		});
+
+		// each weapon branch has its own impact sound
+		AttackEntityCallback.EVENT.register((player, level, hand, target, hitResult) -> {
+			// striking breaks off a treatment in progress
+			if (player instanceof ServerPlayer striker) {
+				life.shizune.mistinn.medical.TreatmentService.interrupt(striker);
+			}
+			Weapons.Profile weapon = Weapons.profile(player.getItemInHand(hand));
+			if (weapon != null && !level.isClientSide()) {
+				float pitch = weapon.pitch() * (0.92F + level.getRandom().nextFloat() * 0.16F);
+				level.playSound(null, target.getX(), target.getY(0.5), target.getZ(), weapon.hit(), SoundSource.PLAYERS, 1.0F, pitch);
+			}
+			return InteractionResult.PASS;
+		});
+
+		life.shizune.mistinn.skin.SkinSync.register();
+		life.shizune.mistinn.hardship.Ferocity.register();
+
+		LOGGER.info("Mistinn: Exile loaded");
+	}
+
+	public static Identifier id(final String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+}

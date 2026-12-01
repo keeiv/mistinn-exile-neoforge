@@ -1,0 +1,79 @@
+name: Release
+
+# Pushing a tag vX.Y.Z builds that commit and publishes a GitHub Release with the NeoForge JAR, but only once the commit
+# has passed what a pull request must pass: the build, and the game started both as a dedicated server and as a client
+# (boot.yml). The tag must match `version` in gradle.properties (the Fabric side's, which the sync brings over), and the
+# JAR must say the same version inside. If anything fails, nothing is published.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the tag against the version
+        id: version
+        run: |
+          version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but gradle.properties says version=$version. One of them is wrong, and the release will not guess which: sync the Fabric side's version through a pull request, or push the tag v$version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - name: Build
+        run: ./gradlew build --no-daemon
+      - name: Check the version inside the JAR
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          jar="build/libs/mistinn-neoforge-$VERSION.jar"
+          inside="$(unzip -p "$jar" META-INF/neoforge.mods.toml | sed -n 's/^version *= *"\(.*\)"/\1/p' | head -1)"
+          if [ "$inside" != "$VERSION" ]; then
+            echo "::error::$jar says version $inside inside its neoforge.mods.toml, not $VERSION. A JAR that does not know its own version is not shipping."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release-jar
+          path: build/libs/mistinn-neoforge-${{ steps.version.outputs.version }}.jar
+          if-no-files-found: error
+
+  boot:
+    name: Boot
+    uses: ./.github/workflows/boot.yml
+
+  publish:
+    name: Publish
+    needs: [build, boot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: release-jar
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "mistinn-neoforge-$VERSION.jar" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Mistinn: Exile $VERSION (NeoForge)" \
+            --generate-notes \
+            --verify-tag

@@ -1,0 +1,171 @@
+"""Brings the mod's code and resources over from the Fabric repository, ready for NeoForge.
+
+    python scripts/sync_from_fabric.py [path to the Fabric checkout]   (default: ../MistinnExile)
+
+The two versions share every line of the mod itself. What differs is only where the loader's API comes from: the
+Fabric version imports Fabric API, and this one imports the platform layer kept here (life.shizune.mistinn.platform and
+life.shizune.mistinn.client.platform), which offers the same shapes on NeoForge. So the sync copies the Fabric
+version's main and client sources into src/main/java, rewriting each Fabric import (and each fully written Fabric
+name) to the platform's, and copies its resources into src/main/resources. What is this repository's own is never
+touched: the platform layer, the NeoForge glue (life.shizune.mistinn.neoforge), and the resources listed in OWN.
+
+It also lists the classes that register something as they load (data kept on things, messages, registry entries), so
+the NeoForge side can load them while registries are open: Fabric lets a registration come late, NeoForge does not.
+A copied file is listed in .synced, so a file the Fabric side deletes is deleted here on the next sync.
+"""
+
+import json
+import os
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FABRIC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "MistinnExile"))
+JAVA = os.path.join(HERE, "src", "main", "java")
+RESOURCES = os.path.join(HERE, "src", "main", "resources")
+MANIFEST = os.path.join(HERE, ".synced")
+PACKAGE = os.path.join("life", "shizune", "mistinn")
+
+# this repository's own: never copied over or deleted
+OWN_JAVA = [os.path.join(PACKAGE, "platform"), os.path.join(PACKAGE, "client", "platform"), os.path.join(PACKAGE, "neoforge")]
+OWN = ["META-INF", "mistinn.neoforge.mixins.json", "mistinn-neoforge", os.path.join("data", "neoforge"), os.path.join("data", "mistinn", "neoforge"),
+    os.path.join("data", "mistinn", "loot_modifiers")]
+# the Fabric side's own: never copied here
+SKIP = ["fabric.mod.json"]
+
+FABRIC_NAME = re.compile(r"\bnet\.fabricmc\.(?:fabric\.api\.|loader\.api\.|api\.)((?:[a-z0-9_]+\.)*)([A-Z]\w*)")
+# the game's own methods that Fabric API's access wideners open to mods, and the platform's stand-ins for them
+VANILLA = [("net.minecraft.client.gui.screens.MenuScreens.register(", "life.shizune.mistinn.client.platform.MenuScreens.register(")]
+# where NeoForge's patched game differs from the one Fabric runs, the few lines of the mod that must differ with it:
+# (file, what the Fabric side has, what it becomes here, why). A line the Fabric side no longer has stops the sync,
+# so a patch never silently stops applying.
+PATCHES = [
+    ("life/shizune/mistinn/mixin/SkeletonDrawMixin.java", "import net.minecraft.world.entity.monster.Monster;", "import net.minecraft.world.entity.Mob;",
+     "NeoForge widens RangedBowAttackGoal's mob from a Monster to any Mob"),
+    ("life/shizune/mistinn/mixin/SkeletonDrawMixin.java", "private Monster mob;", "private Mob mob;", "the same"),
+    ("life/shizune/mistinn/client/mixin/AcousticsMixin.java", "@Inject(method = \"play\", at = @At(value = \"INVOKE\",",
+     "@Inject(method = \"playWithoutEvent\", at = @At(value = \"INVOKE\",", "NeoForge moves SoundEngine.play's body into playWithoutEvent, after its sound event"),
+    ("life/shizune/mistinn/mixin/ItemWearMixin.java",
+     "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V",
+     "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
+     "NeoForge widens hurtAndBreak to any holder, and wear from a hand or slot goes that way, past the player's one"),
+    ("life/shizune/mistinn/mixin/ItemWearMixin.java", "final @Nullable ServerPlayer player) {", "final @Nullable LivingEntity holder) {", "the same"),
+    ("life/shizune/mistinn/mixin/ItemWearMixin.java", "if (player == null || !Hardship.rustAnchor(player)) {",
+     "if (!(holder instanceof ServerPlayer player) || !Hardship.rustAnchor(player)) {", "the same"),
+    ("life/shizune/mistinn/mixin/ItemWearMixin.java", "import net.minecraft.server.level.ServerPlayer;\n",
+     "import net.minecraft.server.level.ServerPlayer;\nimport net.minecraft.world.entity.LivingEntity;\n", "the same"),
+    ("life/shizune/mistinn/client/mixin/HeldNameMixin.java", "import net.minecraft.client.gui.GuiGraphicsExtractor;\n", "",
+     "the quiet hook no longer takes the graphics it never used"),
+    ("life/shizune/mistinn/client/mixin/HeldNameMixin.java", "@Inject(method = \"extractSelectedItemName\", at = @At(\"HEAD\"), cancellable = true)",
+     "@Inject(method = \"extractSelectedItemName(Lnet/minecraft/client/gui/GuiGraphicsExtractor;I)V\", at = @At(\"HEAD\"), cancellable = true)",
+     "NeoForge draws the held item's name in an overload that takes how high it sits"),
+    ("life/shizune/mistinn/client/mixin/HeldNameMixin.java", "mistinn$quietDuringUse(final GuiGraphicsExtractor graphics, final CallbackInfo ci)",
+     "mistinn$quietDuringUse(final CallbackInfo ci)", "the same"),
+    ("life/shizune/mistinn/client/mixin/HeldNameMixin.java", "@ModifyVariable(method = \"extractSelectedItemName\", at = @At(\"STORE\"), ordinal = 0)",
+     "@ModifyVariable(method = \"extractSelectedItemName(Lnet/minecraft/client/gui/GuiGraphicsExtractor;I)V\", at = @At(\"STORE\"), ordinal = 0)", "the same"),
+]
+REGISTERS = re.compile(r"\b(AttachmentRegistry\.|Registry\.register(?:ForHolder)?\(|PayloadTypeRegistry\.)")
+
+
+def rewrite(text):
+    """Points every Fabric name at the platform layer's class of the same name."""
+    def to_platform(match):
+        client = match.group(1).startswith("client.") or match.group(2) == "ClientModInitializer"
+        return ("life.shizune.mistinn.client.platform." if client else "life.shizune.mistinn.platform.") + match.group(2)
+    text = FABRIC_NAME.sub(to_platform, text)
+    for vanilla, stand_in in VANILLA:
+        text = text.replace(vanilla, stand_in)
+    return text
+
+
+def own(relative, roots):
+    return any(relative == root or relative.startswith(root + os.sep) for root in roots)
+
+
+def copy_tree(source, target, roots, rename):
+    copied = []
+    for folder, _, files in os.walk(source):
+        for name in files:
+            if name in SKIP:
+                continue
+            path = os.path.join(folder, name)
+            relative = os.path.relpath(path, source)
+            if own(relative, roots):
+                continue
+            destination = os.path.join(target, relative)
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            if rename and name.endswith(".java"):
+                with open(path, encoding="utf-8") as read:
+                    text = rewrite(read.read())
+                with open(destination, "w", encoding="utf-8", newline="\n") as write:
+                    write.write(text)
+            else:
+                shutil.copyfile(path, destination)
+            copied.append(os.path.relpath(destination, HERE))
+    return copied
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    if not os.path.isdir(os.path.join(FABRIC, "src", "main", "java")):
+        sys.exit("No Fabric checkout at %s. Pass its path: python scripts/sync_from_fabric.py <path>" % FABRIC)
+    before = []
+    if os.path.exists(MANIFEST):
+        with open(MANIFEST, encoding="utf-8") as read:
+            before = [line.strip() for line in read if line.strip()]
+    copied = []
+    for side in ("main", "client"):
+        copied += copy_tree(os.path.join(FABRIC, "src", side, "java"), JAVA, OWN_JAVA, True)
+        copied += copy_tree(os.path.join(FABRIC, "src", side, "resources"), RESOURCES, OWN, False)
+    for relative, old, new, why in PATCHES:
+        path = os.path.join(JAVA, *relative.split("/"))
+        with open(path, encoding="utf-8") as read:
+            text = read.read()
+        if old not in text:
+            sys.exit("The NeoForge patch for %s (%s) no longer applies: %r is not there. Look at the Fabric side's change." % (relative, why, old))
+        with open(path, "w", encoding="utf-8", newline="\n") as write:
+            write.write(text.replace(old, new))
+    gone = sorted(set(before) - set(copied))
+    for relative in gone:
+        path = os.path.join(HERE, relative)
+        if os.path.exists(path):
+            os.remove(path)
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as write:
+        write.write("\n".join(sorted(copied)) + "\n")
+
+    # the classes that register as they load, for each side
+    preload = {"common": [], "client": []}
+    for relative in sorted(copied):
+        if not relative.endswith(".java"):
+            continue
+        with open(os.path.join(HERE, relative), encoding="utf-8") as read:
+            if not REGISTERS.search(read.read()):
+                continue
+        name = os.path.relpath(os.path.join(HERE, relative), JAVA)[:-len(".java")].replace(os.sep, ".")
+        preload["client" if ".client." in name else "common"].append(name)
+    target = os.path.join(RESOURCES, "mistinn-neoforge")
+    os.makedirs(target, exist_ok=True)
+    with open(os.path.join(target, "preload.json"), "w", encoding="utf-8", newline="\n") as write:
+        json.dump(preload, write, indent=2)
+        write.write("\n")
+
+    # the mod's version follows the Fabric side's
+    version = None
+    with open(os.path.join(FABRIC, "gradle.properties"), encoding="utf-8") as read:
+        for line in read:
+            if line.startswith("version="):
+                version = line.strip().split("=", 1)[1]
+    properties = os.path.join(HERE, "gradle.properties")
+    with open(properties, encoding="utf-8") as read:
+        lines = read.read().splitlines()
+    lines = ["version=" + version if line.startswith("version=") and version else line for line in lines]
+    with open(properties, "w", encoding="utf-8", newline="\n") as write:
+        write.write("\n".join(lines) + "\n")
+
+    print("synced %d files from %s (version %s); %d removed; %d common and %d client classes register as they load"
+        % (len(copied), FABRIC, version, len(gone), len(preload["common"]), len(preload["client"])))
+
+
+if __name__ == "__main__":
+    main()

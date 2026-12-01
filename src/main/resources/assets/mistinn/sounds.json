@@ -1,0 +1,1720 @@
+{
+  "weapon.hammer.swing": {
+    "sounds": [
+      "mistinn:weapon/hammer/swing_1",
+      "mistinn:weapon/hammer/swing_2"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hammer.swing"
+  },
+  "weapon.scythe.swing": {
+    "sounds": [
+      {
+        "name": "mistinn:weapon/bell_greatsword/swing_1",
+        "pitch": 1.2
+      },
+      {
+        "name": "mistinn:weapon/bell_greatsword/swing_2",
+        "pitch": 1.25
+      }
+    ],
+    "subtitle": "subtitles.mistinn.weapon.scythe.swing"
+  },
+  "ui.achievement": {
+    "sounds": [
+      {
+        "name": "mistinn:block/golden_bell/rest_1",
+        "pitch": 1.25,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mistinn.ui.achievement"
+  },
+  "player.charge_full": {
+    "sounds": [
+      {
+        "name": "mistinn:block/golden_bell/rest_2",
+        "pitch": 1.8,
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.mistinn.player.charge_full"
+  },
+  "weapon.snuffer_hook.pull": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/snuffer/hook_1",
+        "pitch": 1.1
+      },
+      {
+        "name": "mistinn:entity/snuffer/hook_2",
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.mistinn.weapon.snuffer_hook.pull"
+  },
+  "weapon.hit.wood": {
+    "sounds": [
+      "mistinn:weapon/hit/wood_1",
+      "mistinn:weapon/hit/wood_2",
+      "mistinn:weapon/hit/wood_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hit.wood"
+  },
+  "weapon.hit.stone": {
+    "sounds": [
+      "mistinn:weapon/hit/stone_1",
+      "mistinn:weapon/hit/stone_2",
+      "mistinn:weapon/hit/stone_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hit.stone"
+  },
+  "weapon.hit.iron": {
+    "sounds": [
+      "mistinn:weapon/hit/iron_1",
+      "mistinn:weapon/hit/iron_2",
+      "mistinn:weapon/hit/iron_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hit.iron"
+  },
+  "weapon.hit.diamond": {
+    "sounds": [
+      "mistinn:weapon/hit/diamond_1",
+      "mistinn:weapon/hit/diamond_2",
+      "mistinn:weapon/hit/diamond_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hit.diamond"
+  },
+  "weapon.hit.netherite": {
+    "sounds": [
+      "mistinn:weapon/hit/netherite_1",
+      "mistinn:weapon/hit/netherite_2",
+      "mistinn:weapon/hit/netherite_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.hit.netherite"
+  },
+  "ui.skill.unlock": {
+    "sounds": [
+      {
+        "name": "mistinn:block/golden_bell/rest_1",
+        "pitch": 1.4,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mistinn.ui.skill.unlock"
+  },
+  "item.guide.open": {
+    "sounds": [
+      "mistinn:item/guide/open_1",
+      "mistinn:item/guide/open_2"
+    ],
+    "subtitle": "subtitles.mistinn.item.guide.open"
+  },
+  "weapon.anchor_blade.swing": {
+    "sounds": [
+      "mistinn:weapon/anchor_blade/swing_1",
+      "mistinn:weapon/anchor_blade/swing_2",
+      "mistinn:weapon/anchor_blade/swing_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.anchor_blade.swing"
+  },
+  "weapon.anchor_blade.hit": {
+    "sounds": [
+      "mistinn:weapon/anchor_blade/hit_1",
+      "mistinn:weapon/anchor_blade/hit_2",
+      "mistinn:weapon/anchor_blade/hit_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.anchor_blade.hit"
+  },
+  "weapon.bell_greatsword.swing": {
+    "sounds": [
+      "mistinn:weapon/bell_greatsword/swing_1",
+      "mistinn:weapon/bell_greatsword/swing_2"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.bell_greatsword.swing"
+  },
+  "weapon.bell_greatsword.hit": {
+    "sounds": [
+      "mistinn:weapon/bell_greatsword/hit_1",
+      "mistinn:weapon/bell_greatsword/hit_2"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.bell_greatsword.hit"
+  },
+  "weapon.mist_spear.swing": {
+    "sounds": [
+      "mistinn:weapon/mist_spear/swing_1",
+      "mistinn:weapon/mist_spear/swing_2",
+      "mistinn:weapon/mist_spear/swing_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.mist_spear.swing"
+  },
+  "weapon.mist_spear.hit": {
+    "sounds": [
+      "mistinn:weapon/mist_spear/hit_1",
+      "mistinn:weapon/mist_spear/hit_2",
+      "mistinn:weapon/mist_spear/hit_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.mist_spear.hit"
+  },
+  "weapon.salt_fang.swing": {
+    "sounds": [
+      "mistinn:weapon/salt_fang/swing_1",
+      "mistinn:weapon/salt_fang/swing_2",
+      "mistinn:weapon/salt_fang/swing_3",
+      "mistinn:weapon/salt_fang/swing_4"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.salt_fang.swing"
+  },
+  "weapon.salt_fang.hit": {
+    "sounds": [
+      "mistinn:weapon/salt_fang/hit_1",
+      "mistinn:weapon/salt_fang/hit_2",
+      "mistinn:weapon/salt_fang/hit_3"
+    ],
+    "subtitle": "subtitles.mistinn.weapon.salt_fang.hit"
+  },
+  "block.golden_bell.rest": {
+    "sounds": [
+      "mistinn:block/golden_bell/rest_1",
+      "mistinn:block/golden_bell/rest_2"
+    ],
+    "subtitle": "subtitles.mistinn.block.golden_bell.rest"
+  },
+  "block.ore_bell.break": {
+    "sounds": [
+      "mistinn:block/ore_bell/break_1"
+    ],
+    "subtitle": "subtitles.mistinn.block.ore_bell.break"
+  },
+  "residue.form": {
+    "sounds": [
+      "mistinn:residue/form_1",
+      "mistinn:residue/form_2"
+    ],
+    "subtitle": "subtitles.mistinn.residue.form"
+  },
+  "residue.recover": {
+    "sounds": [
+      "mistinn:residue/recover_1",
+      "mistinn:residue/recover_2"
+    ],
+    "subtitle": "subtitles.mistinn.residue.recover"
+  },
+  "salt.gain": {
+    "sounds": [
+      "mistinn:salt/gain_1",
+      "mistinn:salt/gain_2",
+      "mistinn:salt/gain_3"
+    ],
+    "subtitle": "subtitles.mistinn.salt.gain"
+  },
+  "treatment.inject.cap": {
+    "sounds": [
+      "mistinn:treatment/inject/cap_1",
+      "mistinn:treatment/inject/cap_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.inject.cap"
+  },
+  "treatment.inject.stab": {
+    "sounds": [
+      "mistinn:treatment/inject/stab_1",
+      "mistinn:treatment/inject/stab_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.inject.stab"
+  },
+  "treatment.inject.push": {
+    "sounds": [
+      "mistinn:treatment/inject/push_1",
+      "mistinn:treatment/inject/push_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.inject.push"
+  },
+  "treatment.inject.out": {
+    "sounds": [
+      "mistinn:treatment/inject/out_1",
+      "mistinn:treatment/inject/out_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.inject.out"
+  },
+  "treatment.surgery.open": {
+    "sounds": [
+      "mistinn:treatment/surgery/open_1",
+      "mistinn:treatment/surgery/open_2",
+      "mistinn:treatment/surgery/open_3"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.open"
+  },
+  "treatment.surgery.cut": {
+    "sounds": [
+      "mistinn:treatment/surgery/cut_1",
+      "mistinn:treatment/surgery/cut_2",
+      "mistinn:treatment/surgery/cut_3"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.cut"
+  },
+  "treatment.surgery.stitch": {
+    "sounds": [
+      "mistinn:treatment/surgery/stitch_1",
+      "mistinn:treatment/surgery/stitch_2",
+      "mistinn:treatment/surgery/stitch_3",
+      "mistinn:treatment/surgery/stitch_4"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.stitch"
+  },
+  "treatment.repair.plate": {
+    "sounds": [
+      "mistinn:treatment/repair/plate_1",
+      "mistinn:treatment/repair/plate_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.repair.plate"
+  },
+  "treatment.repair.hammer": {
+    "sounds": [
+      "mistinn:treatment/repair/hammer_1",
+      "mistinn:treatment/repair/hammer_2",
+      "mistinn:treatment/repair/hammer_3",
+      "mistinn:treatment/repair/hammer_4"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.repair.hammer"
+  },
+  "treatment.pills.rattle": {
+    "sounds": [
+      "mistinn:treatment/pills/rattle_1",
+      "mistinn:treatment/pills/rattle_2",
+      "mistinn:treatment/pills/rattle_3"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.pills.rattle"
+  },
+  "treatment.pills.pour": {
+    "sounds": [
+      "mistinn:treatment/pills/pour_1",
+      "mistinn:treatment/pills/pour_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.pills.pour"
+  },
+  "treatment.pills.swallow": {
+    "sounds": [
+      "mistinn:treatment/pills/swallow_1",
+      "mistinn:treatment/pills/swallow_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.pills.swallow"
+  },
+  "treatment.inject.finish": {
+    "sounds": [
+      "mistinn:treatment/inject/finish_1",
+      "mistinn:treatment/inject/finish_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.inject.finish"
+  },
+  "treatment.surgery.clink": {
+    "sounds": [
+      "mistinn:treatment/surgery/clink_1",
+      "mistinn:treatment/surgery/clink_2",
+      "mistinn:treatment/surgery/clink_3",
+      "mistinn:treatment/surgery/clink_4"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.clink"
+  },
+  "treatment.surgery.tear": {
+    "sounds": [
+      "mistinn:treatment/surgery/tear_1",
+      "mistinn:treatment/surgery/tear_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.tear"
+  },
+  "treatment.surgery.finish": {
+    "sounds": [
+      "mistinn:treatment/surgery/finish_1",
+      "mistinn:treatment/surgery/finish_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.surgery.finish"
+  },
+  "treatment.repair.open": {
+    "sounds": [
+      "mistinn:treatment/repair/open_1",
+      "mistinn:treatment/repair/open_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.repair.open"
+  },
+  "treatment.repair.strap": {
+    "sounds": [
+      "mistinn:treatment/repair/strap_1",
+      "mistinn:treatment/repair/strap_2",
+      "mistinn:treatment/repair/strap_3"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.repair.strap"
+  },
+  "treatment.repair.finish": {
+    "sounds": [
+      "mistinn:treatment/repair/finish_1",
+      "mistinn:treatment/repair/finish_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.repair.finish"
+  },
+  "treatment.pills.cap": {
+    "sounds": [
+      "mistinn:treatment/pills/cap_1",
+      "mistinn:treatment/pills/cap_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.pills.cap"
+  },
+  "treatment.pills.finish": {
+    "sounds": [
+      "mistinn:treatment/pills/finish_1",
+      "mistinn:treatment/pills/finish_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.pills.finish"
+  },
+  "treatment.interrupt": {
+    "sounds": [
+      "mistinn:treatment/interrupt_1",
+      "mistinn:treatment/interrupt_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.interrupt"
+  },
+  "treatment.wear_off": {
+    "sounds": [
+      "mistinn:treatment/wear_off_1",
+      "mistinn:treatment/wear_off_2"
+    ],
+    "subtitle": "subtitles.mistinn.treatment.wear_off"
+  },
+  "entity.snuffer.ambient": {
+    "sounds": [
+      "mistinn:entity/snuffer/ambient_1",
+      "mistinn:entity/snuffer/ambient_2",
+      "mistinn:entity/snuffer/ambient_3"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.ambient"
+  },
+  "entity.snuffer.hurt": {
+    "sounds": [
+      "mistinn:entity/snuffer/hurt_1",
+      "mistinn:entity/snuffer/hurt_2",
+      "mistinn:entity/snuffer/hurt_3"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.hurt"
+  },
+  "entity.snuffer.death": {
+    "sounds": [
+      "mistinn:entity/snuffer/death_1",
+      "mistinn:entity/snuffer/death_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.death"
+  },
+  "entity.snuffer.step": {
+    "sounds": [
+      "mistinn:entity/snuffer/step_1",
+      "mistinn:entity/snuffer/step_2",
+      "mistinn:entity/snuffer/step_3",
+      "mistinn:entity/snuffer/step_4"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.step"
+  },
+  "entity.snuffer.sweep": {
+    "sounds": [
+      "mistinn:entity/snuffer/sweep_1",
+      "mistinn:entity/snuffer/sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.sweep"
+  },
+  "entity.snuffer.slam": {
+    "sounds": [
+      "mistinn:entity/snuffer/slam_1",
+      "mistinn:entity/snuffer/slam_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.slam"
+  },
+  "entity.snuffer.hook": {
+    "sounds": [
+      "mistinn:entity/snuffer/hook_1",
+      "mistinn:entity/snuffer/hook_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.hook"
+  },
+  "entity.snuffer.snuff": {
+    "sounds": [
+      "mistinn:entity/snuffer/snuff_1",
+      "mistinn:entity/snuffer/snuff_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.snuff"
+  },
+  "entity.snuffer.mist_ambush": {
+    "sounds": [
+      "mistinn:entity/snuffer/mist_ambush_1",
+      "mistinn:entity/snuffer/mist_ambush_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.mist_ambush"
+  },
+  "entity.snuffer.soul_sweep": {
+    "sounds": [
+      "mistinn:entity/snuffer/soul_sweep_1",
+      "mistinn:entity/snuffer/soul_sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.soul_sweep"
+  },
+  "entity.snuffer.twirl": {
+    "sounds": [
+      "mistinn:entity/snuffer/twirl_1",
+      "mistinn:entity/snuffer/twirl_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.twirl"
+  },
+  "entity.snuffer.lantern_swing": {
+    "sounds": [
+      "mistinn:entity/snuffer/lantern_swing_1",
+      "mistinn:entity/snuffer/lantern_swing_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.lantern_swing"
+  },
+  "entity.snuffer.chain_pull": {
+    "sounds": [
+      "mistinn:entity/snuffer/chain_pull_1",
+      "mistinn:entity/snuffer/chain_pull_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.chain_pull"
+  },
+  "entity.snuffer.crouch": {
+    "sounds": [
+      "mistinn:entity/snuffer/crouch_1",
+      "mistinn:entity/snuffer/crouch_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.crouch"
+  },
+  "entity.snuffer.slam_wave": {
+    "sounds": [
+      "mistinn:entity/snuffer/slam_wave_1",
+      "mistinn:entity/snuffer/slam_wave_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.slam_wave"
+  },
+  "entity.snuffer.hook_slam": {
+    "sounds": [
+      "mistinn:entity/snuffer/hook_slam_1",
+      "mistinn:entity/snuffer/hook_slam_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.hook_slam"
+  },
+  "entity.snuffer.hook_thrust": {
+    "sounds": [
+      "mistinn:entity/snuffer/hook_thrust_1",
+      "mistinn:entity/snuffer/hook_thrust_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.hook_thrust"
+  },
+  "entity.snuffer.chain_sweep": {
+    "sounds": [
+      "mistinn:entity/snuffer/chain_sweep_1",
+      "mistinn:entity/snuffer/chain_sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.chain_sweep"
+  },
+  "entity.snuffer.step_left": {
+    "sounds": [
+      "mistinn:entity/snuffer/step_left_1",
+      "mistinn:entity/snuffer/step_left_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.step_left"
+  },
+  "entity.snuffer.step_right": {
+    "sounds": [
+      "mistinn:entity/snuffer/step_right_1",
+      "mistinn:entity/snuffer/step_right_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.step_right"
+  },
+  "entity.snuffer.back_step": {
+    "sounds": [
+      "mistinn:entity/snuffer/back_step_1",
+      "mistinn:entity/snuffer/back_step_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.back_step"
+  },
+  "entity.snuffer.circle": {
+    "sounds": [
+      "mistinn:entity/snuffer/circle_1",
+      "mistinn:entity/snuffer/circle_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.circle"
+  },
+  "entity.snuffer.back_jump": {
+    "sounds": [
+      "mistinn:entity/snuffer/back_jump_1",
+      "mistinn:entity/snuffer/back_jump_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.back_jump"
+  },
+  "entity.snuffer.double_sweep": {
+    "sounds": [
+      "mistinn:entity/snuffer/double_sweep_1",
+      "mistinn:entity/snuffer/double_sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.double_sweep"
+  },
+  "entity.snuffer.spin": {
+    "sounds": [
+      "mistinn:entity/snuffer/spin_1",
+      "mistinn:entity/snuffer/spin_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.spin"
+  },
+  "entity.snuffer.thrust": {
+    "sounds": [
+      "mistinn:entity/snuffer/thrust_1",
+      "mistinn:entity/snuffer/thrust_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.thrust"
+  },
+  "entity.snuffer.triple_thrust": {
+    "sounds": [
+      "mistinn:entity/snuffer/triple_thrust_1",
+      "mistinn:entity/snuffer/triple_thrust_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.triple_thrust"
+  },
+  "entity.snuffer.overhead": {
+    "sounds": [
+      "mistinn:entity/snuffer/overhead_1",
+      "mistinn:entity/snuffer/overhead_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.overhead"
+  },
+  "entity.snuffer.upswing": {
+    "sounds": [
+      "mistinn:entity/snuffer/upswing_1",
+      "mistinn:entity/snuffer/upswing_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.upswing"
+  },
+  "entity.snuffer.leg_sweep": {
+    "sounds": [
+      "mistinn:entity/snuffer/leg_sweep_1",
+      "mistinn:entity/snuffer/leg_sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.leg_sweep"
+  },
+  "entity.snuffer.butt": {
+    "sounds": [
+      "mistinn:entity/snuffer/butt_1",
+      "mistinn:entity/snuffer/butt_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.butt"
+  },
+  "entity.snuffer.lantern_bash": {
+    "sounds": [
+      "mistinn:entity/snuffer/lantern_bash_1",
+      "mistinn:entity/snuffer/lantern_bash_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.lantern_bash"
+  },
+  "entity.snuffer.grab_throw": {
+    "sounds": [
+      "mistinn:entity/snuffer/grab_throw_1",
+      "mistinn:entity/snuffer/grab_throw_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.grab_throw"
+  },
+  "entity.snuffer.slide": {
+    "sounds": [
+      "mistinn:entity/snuffer/slide_1",
+      "mistinn:entity/snuffer/slide_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.slide"
+  },
+  "entity.snuffer.rush": {
+    "sounds": [
+      "mistinn:entity/snuffer/rush_1",
+      "mistinn:entity/snuffer/rush_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.snuffer.rush"
+  },
+  "ui.grid.pickup": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_1",
+      "mistinn:ui/grid/pickup_2",
+      "mistinn:ui/grid/pickup_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup"
+  },
+  "ui.grid.place": {
+    "sounds": [
+      "mistinn:ui/grid/place_1",
+      "mistinn:ui/grid/place_2",
+      "mistinn:ui/grid/place_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place"
+  },
+  "ui.grid.rotate": {
+    "sounds": [
+      "mistinn:ui/grid/rotate_1",
+      "mistinn:ui/grid/rotate_2"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.rotate"
+  },
+  "ui.grid.reject": {
+    "sounds": [
+      "mistinn:ui/grid/reject_1",
+      "mistinn:ui/grid/reject_2"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.reject"
+  },
+  "gear.equip.cloth": {
+    "sounds": [
+      "mistinn:gear/equip/cloth_1",
+      "mistinn:gear/equip/cloth_2",
+      "mistinn:gear/equip/cloth_3"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.cloth"
+  },
+  "gear.equip.plate": {
+    "sounds": [
+      "mistinn:gear/equip/plate_1",
+      "mistinn:gear/equip/plate_2",
+      "mistinn:gear/equip/plate_3"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.plate"
+  },
+  "gear.equip.backpack": {
+    "sounds": [
+      "mistinn:gear/equip/backpack_1",
+      "mistinn:gear/equip/backpack_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.backpack"
+  },
+  "gear.equip.rig": {
+    "sounds": [
+      "mistinn:gear/equip/rig_1",
+      "mistinn:gear/equip/rig_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.rig"
+  },
+  "gear.night_vision.on": {
+    "sounds": [
+      "mistinn:gear/night_vision_on"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.on"
+  },
+  "gear.night_vision.off": {
+    "sounds": [
+      "mistinn:gear/night_vision_off"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.off"
+  },
+  "gear.night_vision.stalk": {
+    "sounds": [
+      "mistinn:gear/night_vision_stalk"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.stalk"
+  },
+  "gear.night_vision.stalk_end": {
+    "sounds": [
+      "mistinn:gear/night_vision_stalk_end"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.stalk_end"
+  },
+  "gear.night_vision.burst": {
+    "sounds": [
+      "mistinn:gear/night_vision_burst"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.burst"
+  },
+  "gear.night_vision.crackle": {
+    "sounds": [
+      "mistinn:gear/night_vision_crackle_1",
+      "mistinn:gear/night_vision_crackle_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.night_vision.crackle"
+  },
+  "gear.flashbang.bang": {
+    "sounds": [
+      "mistinn:gear/flashbang_bang_1",
+      "mistinn:gear/flashbang_bang_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.flashbang.bang"
+  },
+  "gear.flash_ringing": {
+    "sounds": [
+      "mistinn:gear/flash_ringing"
+    ],
+    "subtitle": "subtitles.mistinn.gear.flash_ringing"
+  },
+  "player.roll": {
+    "sounds": [
+      "mistinn:player/roll_1",
+      "mistinn:player/roll_2",
+      "mistinn:player/roll_3"
+    ],
+    "subtitle": "subtitles.mistinn.player.roll"
+  },
+  "player.slide": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/snuffer/slide_1",
+        "pitch": 1.25,
+        "volume": 0.7
+      },
+      {
+        "name": "mistinn:entity/snuffer/slide_2",
+        "pitch": 1.3,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mistinn.player.slide"
+  },
+  "player.dive": {
+    "sounds": [
+      "mistinn:player/dive_1",
+      "mistinn:player/dive_2"
+    ],
+    "subtitle": "subtitles.mistinn.player.dive"
+  },
+  "player.land": {
+    "sounds": [
+      "mistinn:player/land_1",
+      "mistinn:player/land_2",
+      "mistinn:player/land_3"
+    ],
+    "subtitle": "subtitles.mistinn.player.land"
+  },
+  "body.limb_destroyed": {
+    "sounds": [
+      "mistinn:body/limb_destroyed_1",
+      "mistinn:body/limb_destroyed_2"
+    ],
+    "subtitle": "subtitles.mistinn.body.limb_destroyed"
+  },
+  "body.heartbeat": {
+    "sounds": [
+      "mistinn:body/heartbeat_1",
+      "mistinn:body/heartbeat_2"
+    ],
+    "subtitle": "subtitles.mistinn.body.heartbeat"
+  },
+  "block.radio.static": {
+    "sounds": [
+      "mistinn:block/radio/static_1",
+      "mistinn:block/radio/static_2"
+    ],
+    "subtitle": "subtitles.mistinn.block.radio.static"
+  },
+  "block.radio.tune": {
+    "sounds": [
+      "mistinn:block/radio/tune_1",
+      "mistinn:block/radio/tune_2"
+    ],
+    "subtitle": "subtitles.mistinn.block.radio.tune"
+  },
+  "music.shore": {
+    "sounds": ["mistinn:music/shore"]
+  },
+  "music.keeper_turn": {
+    "sounds": ["mistinn:music/keeper_turn"]
+  },
+  "music.keeper": {
+    "sounds": [
+      {
+        "name": "mistinn:music/keeper",
+        "stream": true
+      }
+    ]
+  },
+  "music.naval": {
+    "sounds": [
+      {
+        "name": "mistinn:music/naval",
+        "stream": true
+      }
+    ]
+  },
+  "music.terra": {
+    "sounds": [
+      {
+        "name": "mistinn:music/terra",
+        "stream": true
+      }
+    ]
+  },
+  "music.rift": {
+    "sounds": [
+      {
+        "name": "mistinn:music/rift",
+        "stream": true
+      }
+    ]
+  },
+  "music.elder": {
+    "sounds": [
+      {
+        "name": "mistinn:music/elder",
+        "stream": true
+      }
+    ]
+  },
+  "music.muster": {
+    "sounds": [
+      {
+        "name": "mistinn:music/muster",
+        "stream": true
+      }
+    ]
+  },
+  "music.expedition": {
+    "sounds": [
+      {
+        "name": "mistinn:music/expedition",
+        "stream": true
+      }
+    ]
+  },
+  "music.expedition_station": {
+    "sounds": [
+      {
+        "name": "mistinn:music/expedition_station",
+        "stream": true
+      }
+    ]
+  },
+  "music.extract": {
+    "sounds": [
+      {
+        "name": "mistinn:music/extract",
+        "stream": true
+      }
+    ]
+  },
+  "entity.thirteenth.scream": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ghast.scream",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.thirteenth.scream"
+  },
+  "entity.thirteenth.scream_echo": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.scream",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.thirteenth.scream"
+  },
+  "entity.thirteenth.scream_low": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.cure",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.thirteenth.scream"
+  },
+  "scare.sting": {
+    "sounds": [
+      {
+        "name": "mistinn:scare/sting"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.scare.sting"
+  },
+  "music.content_warning": {
+    "sounds": [
+      {
+        "name": "mistinn:music/content_warning",
+        "stream": true
+      }
+    ]
+  },
+  "music.inn_morning": {
+    "sounds": [
+      {
+        "name": "mistinn:music/inn_morning",
+        "stream": true
+      }
+    ]
+  },
+  "music.path_end": {
+    "sounds": [
+      {
+        "name": "mistinn:music/path_end",
+        "stream": true
+      }
+    ]
+  },
+  "music.rift_scar": {
+    "sounds": [
+      {
+        "name": "mistinn:music/rift_scar",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.terra.loop": {
+    "subtitle": "subtitles.mistinn.ambient.terra.loop",
+    "sounds": [
+      {
+        "name": "mistinn:ambient/terra_loop",
+        "stream": true
+      }
+    ]
+  },
+  "entity.rift_hound.howl": {
+    "subtitle": "subtitles.mistinn.entity.rift_hound.howl",
+    "sounds": ["mistinn:mob/rift_hound/howl_1", "mistinn:mob/rift_hound/howl_2", "mistinn:mob/rift_hound/howl_3"]
+  },
+  "ambient.terra.additions": {
+    "subtitle": "subtitles.mistinn.ambient.terra.additions",
+    "sounds": ["mistinn:ambient/terra_chime_1", "mistinn:ambient/terra_chime_2", "mistinn:ambient/terra_chime_3", "mistinn:ambient/terra_chime_4"]
+  },
+  "ambient.station.loop": {
+    "subtitle": "subtitles.mistinn.ambient.station.loop",
+    "sounds": [
+      {
+        "name": "mistinn:ambient/station_loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.station.additions": {
+    "subtitle": "subtitles.mistinn.ambient.station.additions",
+    "sounds": [
+      {
+        "name": "mistinn:ambient/station_cable_1",
+        "volume": 0.8
+      },
+      {
+        "name": "mistinn:ambient/station_cable_2",
+        "volume": 0.8
+      },
+      {
+        "name": "mistinn:ambient/station_cable_3",
+        "volume": 0.8
+      },
+      {
+        "name": "mistinn:ambient/station_cable_4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "music.keeper_dark": {
+    "sounds": [
+      {
+        "name": "mistinn:music/keeper_dark",
+        "stream": true
+      }
+    ]
+  },
+  "entity.bogged.shoot": {"subtitle": "subtitles.mistinn.bogged.shoot", "sounds": ["mistinn:entity/vanilla/bogged/shoot_1", "mistinn:entity/vanilla/bogged/shoot_2"]},
+  "entity.cave_spider.ambient": {"subtitle": "subtitles.mistinn.cave_spider.ambient", "sounds": ["mistinn:entity/vanilla/cave_spider/ambient_1", "mistinn:entity/vanilla/cave_spider/ambient_2", "mistinn:entity/vanilla/cave_spider/ambient_3"]},
+  "entity.cave_spider.death": {"subtitle": "subtitles.mistinn.cave_spider.death", "sounds": ["mistinn:entity/vanilla/cave_spider/death_1", "mistinn:entity/vanilla/cave_spider/death_2"]},
+  "entity.cave_spider.hurt": {"subtitle": "subtitles.mistinn.cave_spider.hurt", "sounds": ["mistinn:entity/vanilla/cave_spider/hurt_1", "mistinn:entity/vanilla/cave_spider/hurt_2", "mistinn:entity/vanilla/cave_spider/hurt_3"]},
+  "entity.cave_spider.step": {"subtitle": "subtitles.block.generic.footsteps", "sounds": ["mistinn:entity/vanilla/cave_spider/step_1", "mistinn:entity/vanilla/cave_spider/step_2"]},
+  "entity.giant.ambient": {"subtitle": "subtitles.mistinn.giant.ambient", "sounds": ["mistinn:entity/vanilla/giant/ambient_1", "mistinn:entity/vanilla/giant/ambient_2", "mistinn:entity/vanilla/giant/ambient_3"]},
+  "entity.giant.death": {"subtitle": "subtitles.mistinn.giant.death", "sounds": ["mistinn:entity/vanilla/giant/death_1", "mistinn:entity/vanilla/giant/death_2"]},
+  "entity.giant.hurt": {"subtitle": "subtitles.mistinn.giant.hurt", "sounds": ["mistinn:entity/vanilla/giant/hurt_1", "mistinn:entity/vanilla/giant/hurt_2", "mistinn:entity/vanilla/giant/hurt_3"]},
+  "entity.giant.step": {"subtitle": "subtitles.block.generic.footsteps", "sounds": ["mistinn:entity/vanilla/giant/step_1", "mistinn:entity/vanilla/giant/step_2"]},
+  "entity.parched.shoot": {"subtitle": "subtitles.mistinn.parched.shoot", "sounds": ["mistinn:entity/vanilla/parched/shoot_1", "mistinn:entity/vanilla/parched/shoot_2"]},
+  "entity.stray.shoot": {"subtitle": "subtitles.mistinn.stray.shoot", "sounds": ["mistinn:entity/vanilla/stray/shoot_1", "mistinn:entity/vanilla/stray/shoot_2"]},
+  "entity.zombie.windup": {"subtitle": "subtitles.mistinn.entity.zombie.windup", "sounds": ["mistinn:entity/vanilla/zombie/windup_1", "mistinn:entity/vanilla/zombie/windup_2", "mistinn:entity/vanilla/zombie/windup_3"]},
+  "entity.zombie_villager.windup": {"subtitle": "subtitles.mistinn.entity.zombie_villager.windup", "sounds": ["mistinn:entity/vanilla/zombie_villager/windup_1", "mistinn:entity/vanilla/zombie_villager/windup_2", "mistinn:entity/vanilla/zombie_villager/windup_3"]},
+  "entity.giant.windup": {"subtitle": "subtitles.mistinn.entity.giant.windup", "sounds": ["mistinn:entity/vanilla/giant/windup_1", "mistinn:entity/vanilla/giant/windup_2", "mistinn:entity/vanilla/giant/windup_3"]},
+  "entity.husk.windup": {"subtitle": "subtitles.mistinn.entity.husk.windup", "sounds": ["mistinn:entity/vanilla/husk/windup_1", "mistinn:entity/vanilla/husk/windup_2", "mistinn:entity/vanilla/husk/windup_3"]},
+  "entity.drowned.windup": {"subtitle": "subtitles.mistinn.entity.drowned.windup", "sounds": ["mistinn:entity/vanilla/drowned/windup_1", "mistinn:entity/vanilla/drowned/windup_2", "mistinn:entity/vanilla/drowned/windup_3"]},
+  "entity.skeleton.windup": {"subtitle": "subtitles.mistinn.entity.skeleton.windup", "sounds": ["mistinn:entity/vanilla/skeleton/windup_1", "mistinn:entity/vanilla/skeleton/windup_2", "mistinn:entity/vanilla/skeleton/windup_3"]},
+  "entity.stray.windup": {"subtitle": "subtitles.mistinn.entity.stray.windup", "sounds": ["mistinn:entity/vanilla/stray/windup_1", "mistinn:entity/vanilla/stray/windup_2", "mistinn:entity/vanilla/stray/windup_3"]},
+  "entity.bogged.windup": {"subtitle": "subtitles.mistinn.entity.bogged.windup", "sounds": ["mistinn:entity/vanilla/bogged/windup_1", "mistinn:entity/vanilla/bogged/windup_2", "mistinn:entity/vanilla/bogged/windup_3"]},
+  "entity.parched.windup": {"subtitle": "subtitles.mistinn.entity.parched.windup", "sounds": ["mistinn:entity/vanilla/parched/windup_1", "mistinn:entity/vanilla/parched/windup_2", "mistinn:entity/vanilla/parched/windup_3"]},
+  "entity.wither_skeleton.windup": {"subtitle": "subtitles.mistinn.entity.wither_skeleton.windup", "sounds": ["mistinn:entity/vanilla/wither_skeleton/windup_1", "mistinn:entity/vanilla/wither_skeleton/windup_2", "mistinn:entity/vanilla/wither_skeleton/windup_3"]},
+  "entity.piglin.windup": {"subtitle": "subtitles.mistinn.entity.piglin.windup", "sounds": ["mistinn:entity/vanilla/piglin/windup_1", "mistinn:entity/vanilla/piglin/windup_2", "mistinn:entity/vanilla/piglin/windup_3"]},
+  "entity.piglin_brute.windup": {"subtitle": "subtitles.mistinn.entity.piglin_brute.windup", "sounds": ["mistinn:entity/vanilla/piglin_brute/windup_1", "mistinn:entity/vanilla/piglin_brute/windup_2", "mistinn:entity/vanilla/piglin_brute/windup_3"]},
+  "entity.zombified_piglin.windup": {"subtitle": "subtitles.mistinn.entity.zombified_piglin.windup", "sounds": ["mistinn:entity/vanilla/zombified_piglin/windup_1", "mistinn:entity/vanilla/zombified_piglin/windup_2", "mistinn:entity/vanilla/zombified_piglin/windup_3"]},
+  "entity.vindicator.windup": {"subtitle": "subtitles.mistinn.entity.vindicator.windup", "sounds": ["mistinn:entity/vanilla/vindicator/windup_1", "mistinn:entity/vanilla/vindicator/windup_2", "mistinn:entity/vanilla/vindicator/windup_3"]},
+  "entity.enderman.windup": {"subtitle": "subtitles.mistinn.entity.enderman.windup", "sounds": ["mistinn:entity/vanilla/enderman/windup_1", "mistinn:entity/vanilla/enderman/windup_2", "mistinn:entity/vanilla/enderman/windup_3"]},
+  "entity.creaking.windup": {"subtitle": "subtitles.mistinn.entity.creaking.windup", "sounds": ["mistinn:entity/vanilla/creaking/windup_1", "mistinn:entity/vanilla/creaking/windup_2", "mistinn:entity/vanilla/creaking/windup_3"]},
+  "entity.warden.windup": {"subtitle": "subtitles.mistinn.entity.warden.windup", "sounds": ["mistinn:entity/vanilla/warden/windup_1", "mistinn:entity/vanilla/warden/windup_2", "mistinn:entity/vanilla/warden/windup_3"]},
+  "entity.spider.windup": {"subtitle": "subtitles.mistinn.entity.spider.windup", "sounds": ["mistinn:entity/vanilla/spider/windup_1", "mistinn:entity/vanilla/spider/windup_2", "mistinn:entity/vanilla/spider/windup_3"]},
+  "entity.cave_spider.windup": {"subtitle": "subtitles.mistinn.entity.cave_spider.windup", "sounds": ["mistinn:entity/vanilla/cave_spider/windup_1", "mistinn:entity/vanilla/cave_spider/windup_2", "mistinn:entity/vanilla/cave_spider/windup_3"]},
+  "entity.silverfish.windup": {"subtitle": "subtitles.mistinn.entity.silverfish.windup", "sounds": ["mistinn:entity/vanilla/silverfish/windup_1", "mistinn:entity/vanilla/silverfish/windup_2", "mistinn:entity/vanilla/silverfish/windup_3"]},
+  "entity.endermite.windup": {"subtitle": "subtitles.mistinn.entity.endermite.windup", "sounds": ["mistinn:entity/vanilla/endermite/windup_1", "mistinn:entity/vanilla/endermite/windup_2", "mistinn:entity/vanilla/endermite/windup_3"]},
+  "entity.ravager.windup": {"subtitle": "subtitles.mistinn.entity.ravager.windup", "sounds": ["mistinn:entity/vanilla/ravager/windup_1", "mistinn:entity/vanilla/ravager/windup_2", "mistinn:entity/vanilla/ravager/windup_3"]},
+  "entity.hoglin.windup": {"subtitle": "subtitles.mistinn.entity.hoglin.windup", "sounds": ["mistinn:entity/vanilla/hoglin/windup_1", "mistinn:entity/vanilla/hoglin/windup_2", "mistinn:entity/vanilla/hoglin/windup_3"]},
+  "entity.zoglin.windup": {"subtitle": "subtitles.mistinn.entity.zoglin.windup", "sounds": ["mistinn:entity/vanilla/zoglin/windup_1", "mistinn:entity/vanilla/zoglin/windup_2", "mistinn:entity/vanilla/zoglin/windup_3"]},
+  "entity.wolf.windup": {"subtitle": "subtitles.mistinn.entity.wolf.windup", "sounds": ["mistinn:entity/vanilla/wolf/windup_1", "mistinn:entity/vanilla/wolf/windup_2", "mistinn:entity/vanilla/wolf/windup_3"]},
+  "entity.polar_bear.windup": {"subtitle": "subtitles.mistinn.entity.polar_bear.windup", "sounds": ["mistinn:entity/vanilla/polar_bear/windup_1", "mistinn:entity/vanilla/polar_bear/windup_2", "mistinn:entity/vanilla/polar_bear/windup_3"]},
+  "execution.bite": {"subtitle": "subtitles.mistinn.execution.bite", "sounds": ["mistinn:execution/bite_1", "mistinn:execution/bite_2", "mistinn:execution/bite_3"]},
+  "execution.snap": {"subtitle": "subtitles.mistinn.execution.snap", "sounds": ["mistinn:execution/snap_1", "mistinn:execution/snap_2", "mistinn:execution/snap_3"]},
+  "execution.stab": {"subtitle": "subtitles.mistinn.execution.stab", "sounds": ["mistinn:execution/stab_1", "mistinn:execution/stab_2", "mistinn:execution/stab_3"]},
+  "execution.slam": {"subtitle": "subtitles.mistinn.execution.slam", "sounds": ["mistinn:execution/slam_1", "mistinn:execution/slam_2", "mistinn:execution/slam_3"]},
+  "execution.tear": {"subtitle": "subtitles.mistinn.execution.tear", "sounds": ["mistinn:execution/tear_1", "mistinn:execution/tear_2", "mistinn:execution/tear_3"]},
+  "entity.sunken_bell.ring": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/sunken_bell/ring_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mistinn:entity/sunken_bell/ring_2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.ring"
+  },
+  "entity.sunken_bell.ring_cracked": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/sunken_bell/ring_cracked_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mistinn:entity/sunken_bell/ring_cracked_2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.ring_cracked"
+  },
+  "entity.sunken_bell.toll": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/toll_1",
+      "mistinn:entity/sunken_bell/toll_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.toll"
+  },
+  "entity.sunken_bell.double_toll": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/double_toll_1",
+      "mistinn:entity/sunken_bell/double_toll_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.double_toll"
+  },
+  "entity.sunken_bell.deep_toll": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/sunken_bell/deep_toll_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mistinn:entity/sunken_bell/deep_toll_2",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.deep_toll"
+  },
+  "entity.sunken_bell.hum": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/hum_1",
+      "mistinn:entity/sunken_bell/hum_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.hum"
+  },
+  "entity.sunken_bell.clapper_sweep": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/clapper_sweep_1",
+      "mistinn:entity/sunken_bell/clapper_sweep_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.clapper_sweep"
+  },
+  "entity.sunken_bell.clapper_smash": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/clapper_smash_1",
+      "mistinn:entity/sunken_bell/clapper_smash_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.clapper_smash"
+  },
+  "entity.sunken_bell.bell_ram": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/bell_ram_1",
+      "mistinn:entity/sunken_bell/bell_ram_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.bell_ram"
+  },
+  "entity.sunken_bell.chain_lash": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/chain_lash_1",
+      "mistinn:entity/sunken_bell/chain_lash_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.chain_lash"
+  },
+  "entity.sunken_bell.undertow": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/undertow_1",
+      "mistinn:entity/sunken_bell/undertow_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.undertow"
+  },
+  "entity.sunken_bell.wade": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/wade_1",
+      "mistinn:entity/sunken_bell/wade_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.wade"
+  },
+  "entity.sunken_bell.ambient": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/ambient_1",
+      "mistinn:entity/sunken_bell/ambient_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.ambient"
+  },
+  "entity.sunken_bell.hurt": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/hurt_1",
+      "mistinn:entity/sunken_bell/hurt_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.hurt"
+  },
+  "entity.sunken_bell.death": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/sunken_bell/death_1",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.death"
+  },
+  "entity.sunken_bell.step": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/step_1",
+      "mistinn:entity/sunken_bell/step_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.step"
+  },
+  "entity.sunken_bell.bell_drop": {
+    "sounds": [
+      "mistinn:entity/sunken_bell/bell_drop_1",
+      "mistinn:entity/sunken_bell/bell_drop_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.sunken_bell.bell_drop"
+  },
+  "entity.salt_corpse.ambient": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/ambient_1",
+      "mistinn:entity/salt_corpse/ambient_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.ambient"
+  },
+  "entity.salt_corpse.hurt": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/hurt_1",
+      "mistinn:entity/salt_corpse/hurt_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.hurt"
+  },
+  "entity.salt_corpse.fall": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/fall_1",
+      "mistinn:entity/salt_corpse/fall_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.fall"
+  },
+  "entity.salt_corpse.rise": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/rise_1",
+      "mistinn:entity/salt_corpse/rise_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.rise"
+  },
+  "entity.salt_corpse.death": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/death_1",
+      "mistinn:entity/salt_corpse/death_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.death"
+  },
+  "entity.salt_corpse.step": {
+    "sounds": [
+      "mistinn:entity/salt_corpse/step_1",
+      "mistinn:entity/salt_corpse/step_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.salt_corpse.step"
+  },
+  "entity.lamp_thrall.ambient": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/ambient_1",
+      "mistinn:entity/lamp_thrall/ambient_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.ambient"
+  },
+  "entity.lamp_thrall.hurt": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/hurt_1",
+      "mistinn:entity/lamp_thrall/hurt_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.hurt"
+  },
+  "entity.lamp_thrall.death": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/death_1",
+      "mistinn:entity/lamp_thrall/death_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.death"
+  },
+  "entity.lamp_thrall.flare": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/flare_1",
+      "mistinn:entity/lamp_thrall/flare_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.flare"
+  },
+  "entity.lamp_thrall.rush": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/rush_1",
+      "mistinn:entity/lamp_thrall/rush_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.rush"
+  },
+  "entity.lamp_thrall.spend": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/spend_1",
+      "mistinn:entity/lamp_thrall/spend_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.spend"
+  },
+  "entity.lamp_thrall.step": {
+    "sounds": [
+      "mistinn:entity/lamp_thrall/step_1",
+      "mistinn:entity/lamp_thrall/step_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.lamp_thrall.step"
+  },
+  "entity.mist_shade.ambient": {
+    "sounds": [
+      "mistinn:entity/mist_shade/ambient_1",
+      "mistinn:entity/mist_shade/ambient_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.mist_shade.ambient"
+  },
+  "entity.mist_shade.hurt": {
+    "sounds": [
+      "mistinn:entity/mist_shade/hurt_1",
+      "mistinn:entity/mist_shade/hurt_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.mist_shade.hurt"
+  },
+  "entity.mist_shade.death": {
+    "sounds": [
+      "mistinn:entity/mist_shade/death_1",
+      "mistinn:entity/mist_shade/death_2"
+    ],
+    "subtitle": "subtitles.mistinn.entity.mist_shade.death"
+  },
+  "gear.equip.mask": {
+    "sounds": [
+      "mistinn:gear/equip/mask_1",
+      "mistinn:gear/equip/mask_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.mask"
+  },
+  "gear.equip.helmet": {
+    "sounds": [
+      "mistinn:gear/equip/helmet_1",
+      "mistinn:gear/equip/helmet_2"
+    ],
+    "subtitle": "subtitles.mistinn.gear.equip.helmet"
+  },
+  "ui.grid.place.metal": {
+    "sounds": [
+      "mistinn:ui/grid/place_metal_1",
+      "mistinn:ui/grid/place_metal_2",
+      "mistinn:ui/grid/place_metal_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.metal"
+  },
+  "ui.grid.place.plate": {
+    "sounds": [
+      "mistinn:ui/grid/place_plate_1",
+      "mistinn:ui/grid/place_plate_2",
+      "mistinn:ui/grid/place_plate_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.plate"
+  },
+  "ui.grid.place.cloth": {
+    "sounds": [
+      "mistinn:ui/grid/place_cloth_1",
+      "mistinn:ui/grid/place_cloth_2",
+      "mistinn:ui/grid/place_cloth_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.cloth"
+  },
+  "ui.grid.place.grain": {
+    "sounds": [
+      "mistinn:ui/grid/place_grain_1",
+      "mistinn:ui/grid/place_grain_2",
+      "mistinn:ui/grid/place_grain_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.grain"
+  },
+  "ui.grid.place.glass": {
+    "sounds": [
+      "mistinn:ui/grid/place_glass_1",
+      "mistinn:ui/grid/place_glass_2",
+      "mistinn:ui/grid/place_glass_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.glass"
+  },
+  "ui.grid.place.paper": {
+    "sounds": [
+      "mistinn:ui/grid/place_paper_1",
+      "mistinn:ui/grid/place_paper_2",
+      "mistinn:ui/grid/place_paper_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.paper"
+  },
+  "ui.grid.place.wood": {
+    "sounds": [
+      "mistinn:ui/grid/place_wood_1",
+      "mistinn:ui/grid/place_wood_2",
+      "mistinn:ui/grid/place_wood_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.place.wood"
+  },
+  "ui.grid.pickup.metal": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_metal_1",
+      "mistinn:ui/grid/pickup_metal_2",
+      "mistinn:ui/grid/pickup_metal_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.metal"
+  },
+  "ui.grid.pickup.plate": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_plate_1",
+      "mistinn:ui/grid/pickup_plate_2",
+      "mistinn:ui/grid/pickup_plate_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.plate"
+  },
+  "ui.grid.pickup.grain": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_grain_1",
+      "mistinn:ui/grid/pickup_grain_2",
+      "mistinn:ui/grid/pickup_grain_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.grain"
+  },
+  "ui.grid.pickup.glass": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_glass_1",
+      "mistinn:ui/grid/pickup_glass_2",
+      "mistinn:ui/grid/pickup_glass_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.glass"
+  },
+  "ui.grid.pickup.paper": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_paper_1",
+      "mistinn:ui/grid/pickup_paper_2",
+      "mistinn:ui/grid/pickup_paper_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.paper"
+  },
+  "ui.grid.pickup.wood": {
+    "sounds": [
+      "mistinn:ui/grid/pickup_wood_1",
+      "mistinn:ui/grid/pickup_wood_2",
+      "mistinn:ui/grid/pickup_wood_3"
+    ],
+    "subtitle": "subtitles.mistinn.ui.grid.pickup.wood"
+  },
+  "ambient.shore_mist": {
+    "sounds": [
+      {
+        "name": "mistinn:ambient/shore_mist",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.mistinn.ambient.shore_mist"
+  },
+  "voice.male.hurt": {
+    "sounds": [
+      "mistinn:voice/male/hurt_1",
+      "mistinn:voice/male/hurt_2",
+      "mistinn:voice/male/hurt_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.hurt"
+  },
+  "voice.male.hurt_bad": {
+    "sounds": [
+      "mistinn:voice/male/hurt_bad_1",
+      "mistinn:voice/male/hurt_bad_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.hurt_bad"
+  },
+  "voice.male.effort": {
+    "sounds": [
+      "mistinn:voice/male/effort_1",
+      "mistinn:voice/male/effort_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.effort"
+  },
+  "voice.male.land": {
+    "sounds": [
+      "mistinn:voice/male/land_1",
+      "mistinn:voice/male/land_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.land"
+  },
+  "voice.male.death": {
+    "sounds": [
+      "mistinn:voice/male/death_1"
+    ],
+    "subtitle": "subtitles.mistinn.voice.death"
+  },
+  "voice.male.breath": {
+    "sounds": [
+      "mistinn:voice/male/breath_1",
+      "mistinn:voice/male/breath_2",
+      "mistinn:voice/male/breath_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.breath"
+  },
+  "voice.male.pant": {
+    "sounds": [
+      "mistinn:voice/male/pant_1",
+      "mistinn:voice/male/pant_2",
+      "mistinn:voice/male/pant_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.pant"
+  },
+  "voice.female.hurt": {
+    "sounds": [
+      "mistinn:voice/female/hurt_1",
+      "mistinn:voice/female/hurt_2",
+      "mistinn:voice/female/hurt_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.hurt"
+  },
+  "voice.female.hurt_bad": {
+    "sounds": [
+      "mistinn:voice/female/hurt_bad_1",
+      "mistinn:voice/female/hurt_bad_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.hurt_bad"
+  },
+  "voice.female.effort": {
+    "sounds": [
+      "mistinn:voice/female/effort_1",
+      "mistinn:voice/female/effort_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.effort"
+  },
+  "voice.female.land": {
+    "sounds": [
+      "mistinn:voice/female/land_1",
+      "mistinn:voice/female/land_2"
+    ],
+    "subtitle": "subtitles.mistinn.voice.land"
+  },
+  "voice.female.death": {
+    "sounds": [
+      "mistinn:voice/female/death_1"
+    ],
+    "subtitle": "subtitles.mistinn.voice.death"
+  },
+  "voice.female.breath": {
+    "sounds": [
+      "mistinn:voice/female/breath_1",
+      "mistinn:voice/female/breath_2",
+      "mistinn:voice/female/breath_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.breath"
+  },
+  "voice.female.pant": {
+    "sounds": [
+      "mistinn:voice/female/pant_1",
+      "mistinn:voice/female/pant_2",
+      "mistinn:voice/female/pant_3"
+    ],
+    "subtitle": "subtitles.mistinn.voice.pant"
+  },
+  "entity.rust_wheel.spin": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/spin_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/spin_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.spin"
+  },
+  "entity.rust_wheel.screech": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/screech_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/screech_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.screech"
+  },
+  "entity.rust_wheel.tilt": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/tilt_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/tilt_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.tilt"
+  },
+  "entity.rust_wheel.creak": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/creak_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/creak_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.creak"
+  },
+  "entity.rust_wheel.chain": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/chain_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/chain_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.chain"
+  },
+  "entity.rust_wheel.grind": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/grind_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/grind_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.grind"
+  },
+  "entity.rust_wheel.crash": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/crash_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/crash_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.crash"
+  },
+  "entity.rust_wheel.clang": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/clang_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/clang_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.clang"
+  },
+  "entity.rust_wheel.hurt": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/hurt_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/hurt_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.hurt"
+  },
+  "entity.rust_wheel.death": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/death_1"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.death"
+  },
+  "entity.rust_wheel.ambient": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/ambient_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.ambient"
+  },
+  "entity.rust_wheel.break": {
+    "sounds": [
+      {
+        "name": "mistinn:entity/rust_wheel/break_1"
+      },
+      {
+        "name": "mistinn:entity/rust_wheel/break_2"
+      }
+    ],
+    "subtitle": "subtitles.mistinn.entity.rust_wheel.break"
+  },
+  "epic.heartbeat": {
+    "sounds": [
+      "mistinn:epic/heartbeat"
+    ],
+    "subtitle": "subtitles.mistinn.epic.heartbeat"
+  },
+  "epic.click": {
+    "sounds": [
+      {
+        "name": "mistinn:epic/click",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mistinn.epic.click"
+  },
+  "music.epic_field": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_field",
+        "stream": true
+      }
+    ]
+  },
+  "music.epic_capital": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_capital",
+        "stream": true
+      }
+    ]
+  },
+  "music.epic_hunt": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_hunt",
+        "stream": true
+      }
+    ]
+  },
+  "music.epic_helm": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_helm",
+        "stream": true
+      }
+    ]
+  },
+  "music.epic_reveal": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_reveal",
+        "stream": true
+      }
+    ]
+  },
+  "music.epic_end": {
+    "sounds": [
+      {
+        "name": "mistinn:music/epic_end",
+        "stream": true
+      }
+    ]
+  }
+}
