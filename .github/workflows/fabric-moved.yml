@@ -1,0 +1,31 @@
+name: Fabric side moved on
+
+# Every morning, and on demand: whether the Fabric repository's main has moved on from the commit this one was last
+# synced from (fabric.ref). It never blocks a pull request; it only goes red so someone runs the sync.
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Synced with the Fabric side's main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          synced="$(cat fabric.ref)"
+          main="$(gh api repos/keeiv/mistinn-exile/commits/main --jq .sha)"
+          if [ "$synced" != "$main" ]; then
+            behind="$(gh api "repos/keeiv/mistinn-exile/compare/$synced...$main" --jq .ahead_by)"
+            echo "::error::The Fabric side's main is $behind commits past $synced, the commit this repository was synced from. Run python scripts/sync_from_fabric.py against it and open a pull request with the result."
+            exit 1
+          fi
+          echo "In step with the Fabric side's main ($main)."
