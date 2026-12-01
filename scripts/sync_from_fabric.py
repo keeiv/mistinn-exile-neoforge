@@ -102,7 +102,8 @@ def copy_tree(source, target, roots, rename):
                     write.write(text)
             else:
                 shutil.copyfile(path, destination)
-            copied.append(os.path.relpath(destination, HERE))
+            # the list is the same on every system: forward slashes
+            copied.append(os.path.relpath(destination, HERE).replace(os.sep, "/"))
     return copied
 
 
@@ -127,8 +128,11 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as write:
             write.write(text.replace(old, new))
     gone = sorted(set(before) - set(copied))
+    if before and len(gone) > len(before) // 2:
+        sys.exit("The sync would delete %d of the %d files it brought last time. That is a wrong path or a broken list, not a change on "
+            "the Fabric side; nothing was deleted. Check the path, or delete .synced to start the list again." % (len(gone), len(before)))
     for relative in gone:
-        path = os.path.join(HERE, relative)
+        path = os.path.join(HERE, *relative.split("/"))
         if os.path.exists(path):
             os.remove(path)
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as write:
@@ -139,10 +143,10 @@ def main():
     for relative in sorted(copied):
         if not relative.endswith(".java"):
             continue
-        with open(os.path.join(HERE, relative), encoding="utf-8") as read:
+        with open(os.path.join(HERE, *relative.split("/")), encoding="utf-8") as read:
             if not REGISTERS.search(read.read()):
                 continue
-        name = os.path.relpath(os.path.join(HERE, relative), JAVA)[:-len(".java")].replace(os.sep, ".")
+        name = os.path.relpath(os.path.join(HERE, *relative.split("/")), JAVA)[:-len(".java")].replace(os.sep, ".")
         preload["client" if ".client." in name else "common"].append(name)
     target = os.path.join(RESOURCES, "mistinn-neoforge")
     os.makedirs(target, exist_ok=True)
