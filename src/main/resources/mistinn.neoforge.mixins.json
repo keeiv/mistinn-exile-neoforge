@@ -2,8 +2,8 @@
 	"required": true,
 	"package": "life.shizune.mistinn.neoforge.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": ["AttachmentTargetsMixin", "BlockEntityTypesMixin"],
-	"client": ["RenderStatesMixin"],
+	"mixins": ["AttachmentTargetsMixin", "BlockEntityTypesMixin", "LoginQueriesMixin", "LoginAnswerReadMixin"],
+	"client": ["RenderStatesMixin", "LoginQueryReadMixin", "ClientLoginQueriesMixin"],
 	"injectors": { "defaultRequire": 1 },
 	"overwrites": { "requireAnnotations": true }
 }
