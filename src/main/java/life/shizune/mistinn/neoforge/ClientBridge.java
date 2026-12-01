@@ -73,6 +73,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public final class ClientBridge {
 	/** How long the smoke run plays in its world before closing, in ticks. */
 	private static final int SMOKE_TICKS = 200;
+	/** How often the smoke run says where it is while it is not yet in its world, in ticks. */
+	private static final int SMOKE_WAIT = 200;
 
 	private ClientBridge() {
 	}
@@ -119,8 +121,14 @@ public final class ClientBridge {
 				}
 			});
 			int[] played = new int[1];
+			int[] waited = new int[1];
 			game.addListener((ClientTickEvent.Post event) -> {
 				Minecraft mc = Minecraft.getInstance();
+				if ((mc.level == null || mc.player == null) && ++waited[0] % SMOKE_WAIT == 0) {
+					// not in the world yet: say where the game is, so a run that never gets there shows why
+					Mistinn.LOGGER.info("[mistinn neoforge] smoke: still waiting after {} ticks, on {}", waited[0],
+						mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getName());
+				}
 				if (mc.level != null && mc.player != null && ++played[0] == SMOKE_TICKS) {
 					Mistinn.LOGGER.info("[mistinn neoforge] smoke: ok, {} ticks in {}", SMOKE_TICKS, mc.level.dimension().identifier());
 					mc.stop();
