@@ -1,5 +1,6 @@
 package life.shizune.mistinn.neoforge;
 
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -7,6 +8,7 @@ import java.util.function.Function;
 import life.shizune.mistinn.Mistinn;
 import life.shizune.mistinn.achievement.ApostleService;
 import life.shizune.mistinn.body.BodyService;
+import life.shizune.mistinn.client.compat.ShaderIds;
 import life.shizune.mistinn.client.platform.BlockColorRegistry;
 import life.shizune.mistinn.client.platform.EntityRendererRegistry;
 import life.shizune.mistinn.client.platform.HudElementRegistry;
@@ -16,6 +18,7 @@ import life.shizune.mistinn.client.platform.ModelLayerRegistry;
 import life.shizune.mistinn.platform.FabricDefaultAttributeRegistry;
 import life.shizune.mistinn.platform.PayloadTypeRegistry;
 import life.shizune.mistinn.registry.MistinnAttachments;
+import life.shizune.mistinn.registry.MistinnBlocks;
 import life.shizune.mistinn.story.WorldMode;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -31,10 +34,13 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.jspecify.annotations.Nullable;
@@ -116,6 +122,7 @@ final class Smoke {
 			case CHECK -> {
 				if (ticks == SETTLE) {
 					handedOver(mc);
+					shaders();
 					ask(server -> {
 						player(server).setAttached(ApostleService.APOSTLE, true);
 						return features(server);
@@ -234,6 +241,41 @@ final class Smoke {
 		}
 		for (String late : CommonBridge.late()) {
 			fail(late + " were handed to NeoForge before the mod had set itself up");
+		}
+	}
+
+	/**
+	 * Where Iris runs with a shader pack (a run with {@code -Piris} and a pack chosen), the mod's blocks are told to it
+	 * as the vanilla blocks they are like: the crystal clusters as glowing in a Complementary pack, the mist pine leaves as
+	 * spruce leaves in any. Left out where Iris or a pack is not there.
+	 */
+	private static void shaders() {
+		if (!ModList.get().isLoaded("iris")) {
+			return;
+		}
+		try {
+			Class<?> settings = Class.forName("net.irisshaders.iris.shaderpack.materialmap.WorldRenderingSettings");
+			Object instance = settings.getField("INSTANCE").get(null);
+			@SuppressWarnings("unchecked")
+			Object2IntMap<BlockState> held = (Object2IntMap<BlockState>) settings.getMethod("getBlockStateIds").invoke(instance);
+			if (held == null) {
+				Mistinn.LOGGER.info("[mistinn neoforge] smoke: Iris is here with no shader pack: its ids are not checked");
+				return;
+			}
+			int leaves = held.getInt(MistinnBlocks.MIST_PINE_LEAVES.defaultBlockState());
+			if (leaves != held.getInt(Blocks.SPRUCE_LEAVES.defaultBlockState())) {
+				fail("Iris holds the mist pine leaves at " + leaves + ", not as spruce leaves");
+			}
+			if (ShaderIds.complementary(held)) {
+				int cluster = held.getInt(MistinnBlocks.TERRA_CRYSTAL_CLUSTER.defaultBlockState());
+				if (cluster != ShaderIds.GLOW) {
+					fail("Iris holds the crystal clusters at " + cluster + ", not at Complementary's glow");
+				}
+			}
+			Mistinn.LOGGER.info("[mistinn neoforge] smoke: Iris holds the mod's blocks: mist pine leaves {}, crystal clusters {}", leaves,
+				held.getInt(MistinnBlocks.TERRA_CRYSTAL_CLUSTER.defaultBlockState()));
+		} catch (ReflectiveOperationException | ClassCastException e) {
+			fail("Iris's block ids could not be read: " + e);
 		}
 	}
 

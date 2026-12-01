@@ -76,6 +76,8 @@ Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folde
 - `-PquickPlay=<world>`: straight into a saved world.
 - `-Psmoke`: a new free-roaming world made from the title screen, and in it, in turn: what the platform notes and hands NeoForge late (keys, the screen's pieces, renderers, models, tints, menu screens, messages, creature attributes) was handed over, after the mod set itself up; a beach carries the mod's features; a blow hurts the hunter's limbs; death leaves residue and what death keeps comes back with the hunter; the world saved, left and opened again still holds what was saved, without asking about a backup. All passing, it logs `smoke: ok` and closes the game; otherwise `smoke: FAILED` with every check that failed. A first start asks about accessibility and the content warning waits for a click: write `onboardAccessibility:false` to `options.txt` and `warned_version=<version>` to `config/mistinn-client.properties` in the run folder first.
 - `-PtraceScreens`: every screen the game opens is logged, for runs nobody watches.
+- `-Psodium`: Sodium 0.9.3 joins the run, to see the mod drawn by it. Goes with `-Psmoke`.
+- `-Piris=<version>`: Iris as well (its Modrinth version, such as `1.11.7+26.3-neoforge`), with a shader pack in the run folder's `shaderpacks` chosen in `config/iris.properties`; `-Psmoke` then also checks Iris holds the mod's blocks as the vanilla ones they are like. For now 26.3's Iris 1.11.7 takes only Sodium 0.9.2, which does not start on NeoForge 26.3.0.118, so this waits for a newer Iris.
 
 ## Testing
 
