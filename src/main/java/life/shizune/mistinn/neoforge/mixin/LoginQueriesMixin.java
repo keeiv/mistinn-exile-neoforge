@@ -3,18 +3,17 @@ package life.shizune.mistinn.neoforge.mixin;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import life.shizune.mistinn.neoforge.RawLoginData;
-import life.shizune.mistinn.platform.PacketSender;
 import life.shizune.mistinn.platform.ServerLoginConnectionEvents;
 import life.shizune.mistinn.platform.ServerLoginNetworking;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.login.ClientboundCustomQueryPacket;
 import net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket;
 import net.minecraft.resources.Identifier;
@@ -33,6 +32,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * verified and before it is let in, the questions are sent, and it is let in only when each is answered and every
  * piece of work its answers started is done. The game checks every tick whether to let it in; until then the check is
  * passed by. NeoForge has no such questions of its own at login, so they are put as the game's custom queries.
+ *
+ * <p>Answers come in on the network's thread while the check runs on the server's, so an answer is marked as being
+ * looked at before it leaves the questions waiting, and is only done once the mod has looked at it: the check never
+ * sees a gap in which nothing is waiting and the answer has not yet been judged. Once the mod turns a client away, it
+ * is never let in, whatever the connection still looks like.
  */
 @Mixin(ServerLoginPacketListenerImpl.class)
 public abstract class LoginQueriesMixin {
@@ -52,6 +56,8 @@ public abstract class LoginQueriesMixin {
 	private final AtomicInteger mistinn$next = new AtomicInteger(0x4D49);
 	@Unique
 	private boolean mistinn$started;
+	@Unique
+	private volatile boolean mistinn$refused;
 
 	@Inject(method = "verifyLoginAndFinishConnectionSetup", at = @At("HEAD"), cancellable = true)
 	private void mistinn$ask(final GameProfile profile, final CallbackInfo ci) {
@@ -64,7 +70,7 @@ public abstract class LoginQueriesMixin {
 				this.connection.send(new ClientboundCustomQueryPacket(id, new RawLoginData.Query(channel, RawLoginData.rest(buf))));
 			}, this.mistinn$waiting::add));
 		}
-		if (!this.connection.isConnected()) {
+		if (this.mistinn$refused || !this.connection.isConnected()) {
 			ci.cancel();
 			return;
 		}
@@ -73,13 +79,30 @@ public abstract class LoginQueriesMixin {
 		}
 	}
 
+	@Inject(method = "disconnect", at = @At("HEAD"))
+	private void mistinn$refuse(final Component reason, final CallbackInfo ci) {
+		this.mistinn$refused = true;
+	}
+
 	@Inject(method = "handleCustomQueryPacket", at = @At("HEAD"), cancellable = true)
 	private void mistinn$answered(final ServerboundCustomQueryAnswerPacket packet, final CallbackInfo ci) {
-		Identifier channel = this.mistinn$asked.remove(packet.transactionId());
-		if (channel == null) {
+		if (!this.mistinn$asked.containsKey(packet.transactionId())) {
 			return;
 		}
 		ci.cancel();
+		// the answer is being looked at: the check holds the client until it has been
+		CompletableFuture<Void> judged = new CompletableFuture<>();
+		this.mistinn$waiting.add(judged);
+		Identifier channel = this.mistinn$asked.remove(packet.transactionId());
+		try {
+			this.mistinn$judge(channel, packet);
+		} finally {
+			judged.complete(null);
+		}
+	}
+
+	@Unique
+	private void mistinn$judge(final Identifier channel, final ServerboundCustomQueryAnswerPacket packet) {
 		ServerLoginNetworking.LoginQueryResponseHandler receiver = ServerLoginNetworking.receiver(channel);
 		if (receiver == null) {
 			return;
@@ -87,16 +110,6 @@ public abstract class LoginQueriesMixin {
 		boolean understood = packet.payload() != null;
 		FriendlyByteBuf buf = RawLoginData.buffer(packet.payload() instanceof RawLoginData.Answer answer ? answer.data() : new byte[0]);
 		ServerLoginPacketListenerImpl self = (ServerLoginPacketListenerImpl) (Object) this;
-		receiver.receive(this.server, self, understood, buf, this.mistinn$waiting::add, new PacketSender() {
-			@Override
-			public void sendPacket(final CustomPacketPayload payload) {
-				throw new UnsupportedOperationException("a client logging in can be asked, not sent play messages");
-			}
-
-			@Override
-			public void disconnect(final Component reason) {
-				self.disconnect(reason);
-			}
-		});
+		receiver.receive(this.server, self, understood, buf, this.mistinn$waiting::add, RawLoginData.sender(self));
 	}
 }
