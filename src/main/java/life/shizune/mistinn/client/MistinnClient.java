@@ -259,6 +259,10 @@ public class MistinnClient implements ClientModInitializer {
 			ctx -> new life.shizune.mistinn.client.combat.ElementArrowRenderer(ctx, life.shizune.mistinn.weapon.ElementArrow.Kind.FROST));
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.SHOCK_ARROW,
 			ctx -> new life.shizune.mistinn.client.combat.ElementArrowRenderer(ctx, life.shizune.mistinn.weapon.ElementArrow.Kind.SHOCK));
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.GILT_ARROW,
+			ctx -> new life.shizune.mistinn.client.combat.ElementArrowRenderer(ctx, life.shizune.mistinn.weapon.ElementArrow.Kind.GILT));
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.CHIME_ARROW,
+			ctx -> new life.shizune.mistinn.client.combat.ElementArrowRenderer(ctx, life.shizune.mistinn.weapon.ElementArrow.Kind.CHIME));
 		// the mist pine's boats (their textures follow the layers' names: entity/boat/mist_pine, entity/chest_boat/mist_pine)
 		net.minecraft.client.model.geom.ModelLayerLocation boat = new net.minecraft.client.model.geom.ModelLayerLocation(life.shizune.mistinn.Mistinn.id("boat/mist_pine"), "main");
 		net.minecraft.client.model.geom.ModelLayerLocation chestBoat = new net.minecraft.client.model.geom.ModelLayerLocation(life.shizune.mistinn.Mistinn.id("chest_boat/mist_pine"), "main");

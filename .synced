@@ -990,6 +990,7 @@ src/main/resources/assets/mistinn/items/broken_wiring.json
 src/main/resources/assets/mistinn/items/cannonball.json
 src/main/resources/assets/mistinn/items/charred_log.json
 src/main/resources/assets/mistinn/items/chicken_scraps.json
+src/main/resources/assets/mistinn/items/chime_arrow.json
 src/main/resources/assets/mistinn/items/control_panel.json
 src/main/resources/assets/mistinn/items/coolant_tube.json
 src/main/resources/assets/mistinn/items/copper_gear.json
@@ -1027,6 +1028,7 @@ src/main/resources/assets/mistinn/items/frost_arrow.json
 src/main/resources/assets/mistinn/items/frost_bell.json
 src/main/resources/assets/mistinn/items/gate_cassette.json
 src/main/resources/assets/mistinn/items/gate_gearbox.json
+src/main/resources/assets/mistinn/items/gilt_arrow.json
 src/main/resources/assets/mistinn/items/gilt_dust.json
 src/main/resources/assets/mistinn/items/golden_bell.json
 src/main/resources/assets/mistinn/items/grass_redstone_soil.json
@@ -1454,6 +1456,7 @@ src/main/resources/assets/mistinn/models/item/boots_n.json
 src/main/resources/assets/mistinn/models/item/broken_wiring.json
 src/main/resources/assets/mistinn/models/item/cannonball.json
 src/main/resources/assets/mistinn/models/item/chicken_scraps.json
+src/main/resources/assets/mistinn/models/item/chime_arrow.json
 src/main/resources/assets/mistinn/models/item/control_panel.json
 src/main/resources/assets/mistinn/models/item/coolant_tube.json
 src/main/resources/assets/mistinn/models/item/copper_gear.json
@@ -1485,6 +1488,7 @@ src/main/resources/assets/mistinn/models/item/flintlock_pistol.json
 src/main/resources/assets/mistinn/models/item/frost_arrow.json
 src/main/resources/assets/mistinn/models/item/gate_cassette.json
 src/main/resources/assets/mistinn/models/item/gate_gearbox.json
+src/main/resources/assets/mistinn/models/item/gilt_arrow.json
 src/main/resources/assets/mistinn/models/item/gilt_dust.json
 src/main/resources/assets/mistinn/models/item/grilled_offal.json
 src/main/resources/assets/mistinn/models/item/hardtack.json
@@ -3282,7 +3286,9 @@ src/main/resources/assets/mistinn/textures/entity/pirate/deckhand.png
 src/main/resources/assets/mistinn/textures/entity/pirate/gunner.png
 src/main/resources/assets/mistinn/textures/entity/pirate/musketeer.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/blast_arrow.png
+src/main/resources/assets/mistinn/textures/entity/projectiles/chime_arrow.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/frost_arrow.png
+src/main/resources/assets/mistinn/textures/entity/projectiles/gilt_arrow.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/shock_arrow.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_child.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_child_glow.png
@@ -3572,6 +3578,7 @@ src/main/resources/assets/mistinn/textures/item/boots_n.png
 src/main/resources/assets/mistinn/textures/item/broken_wiring.png
 src/main/resources/assets/mistinn/textures/item/cannonball.png
 src/main/resources/assets/mistinn/textures/item/chicken_scraps.png
+src/main/resources/assets/mistinn/textures/item/chime_arrow.png
 src/main/resources/assets/mistinn/textures/item/control_panel.png
 src/main/resources/assets/mistinn/textures/item/coolant_tube.png
 src/main/resources/assets/mistinn/textures/item/copper_gear.png
@@ -3596,6 +3603,7 @@ src/main/resources/assets/mistinn/textures/item/flintlock_pistol.png
 src/main/resources/assets/mistinn/textures/item/frost_arrow.png
 src/main/resources/assets/mistinn/textures/item/gate_cassette.png
 src/main/resources/assets/mistinn/textures/item/gate_gearbox.png
+src/main/resources/assets/mistinn/textures/item/gilt_arrow.png
 src/main/resources/assets/mistinn/textures/item/gilt_dust.png
 src/main/resources/assets/mistinn/textures/item/grilled_offal.png
 src/main/resources/assets/mistinn/textures/item/hardtack.png
@@ -3941,6 +3949,7 @@ src/main/resources/data/mistinn/advancement/recipes/boots_3.json
 src/main/resources/data/mistinn/advancement/recipes/boots_4.json
 src/main/resources/data/mistinn/advancement/recipes/boots_5.json
 src/main/resources/data/mistinn/advancement/recipes/boots_n.json
+src/main/resources/data/mistinn/advancement/recipes/chime_arrow.json
 src/main/resources/data/mistinn/advancement/recipes/diamond_blade.json
 src/main/resources/data/mistinn/advancement/recipes/diamond_dagger.json
 src/main/resources/data/mistinn/advancement/recipes/diamond_greatsword.json
@@ -3951,6 +3960,7 @@ src/main/resources/data/mistinn/advancement/recipes/drippings_porridge.json
 src/main/resources/data/mistinn/advancement/recipes/flare.json
 src/main/resources/data/mistinn/advancement/recipes/flashbang.json
 src/main/resources/data/mistinn/advancement/recipes/frost_arrow.json
+src/main/resources/data/mistinn/advancement/recipes/gilt_arrow.json
 src/main/resources/data/mistinn/advancement/recipes/grilled_offal.json
 src/main/resources/data/mistinn/advancement/recipes/grilled_offal_from_campfire_cooking.json
 src/main/resources/data/mistinn/advancement/recipes/grilled_offal_from_smoking.json
@@ -4261,6 +4271,7 @@ src/main/resources/data/mistinn/recipe/boots_3.json
 src/main/resources/data/mistinn/recipe/boots_4.json
 src/main/resources/data/mistinn/recipe/boots_5.json
 src/main/resources/data/mistinn/recipe/boots_n.json
+src/main/resources/data/mistinn/recipe/chime_arrow.json
 src/main/resources/data/mistinn/recipe/diamond_blade.json
 src/main/resources/data/mistinn/recipe/diamond_dagger.json
 src/main/resources/data/mistinn/recipe/diamond_greatsword.json
@@ -4271,6 +4282,7 @@ src/main/resources/data/mistinn/recipe/drippings_porridge.json
 src/main/resources/data/mistinn/recipe/flare.json
 src/main/resources/data/mistinn/recipe/flashbang.json
 src/main/resources/data/mistinn/recipe/frost_arrow.json
+src/main/resources/data/mistinn/recipe/gilt_arrow.json
 src/main/resources/data/mistinn/recipe/grilled_offal.json
 src/main/resources/data/mistinn/recipe/grilled_offal_from_campfire_cooking.json
 src/main/resources/data/mistinn/recipe/grilled_offal_from_smoking.json
