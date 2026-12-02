@@ -398,6 +398,7 @@ src/main/java/life/shizune/mistinn/gear/NightVision.java
 src/main/java/life/shizune/mistinn/grid/Area.java
 src/main/java/life/shizune/mistinn/grid/Carried.java
 src/main/java/life/shizune/mistinn/grid/GridActionPayload.java
+src/main/java/life/shizune/mistinn/grid/GridAmmo.java
 src/main/java/life/shizune/mistinn/grid/GridInventory.java
 src/main/java/life/shizune/mistinn/grid/GridLogic.java
 src/main/java/life/shizune/mistinn/grid/GridRules.java
@@ -458,8 +459,10 @@ src/main/java/life/shizune/mistinn/mixin/PlayerEatMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerGroundMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerHungerMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerListCapMixin.java
+src/main/java/life/shizune/mistinn/mixin/PlayerProjectileMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerResidueMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerVoiceMixin.java
+src/main/java/life/shizune/mistinn/mixin/ProjectileDrawMixin.java
 src/main/java/life/shizune/mistinn/mixin/PunchSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/RegistrySyncPassMixin.java
 src/main/java/life/shizune/mistinn/mixin/RiposteMixin.java
@@ -3820,6 +3823,7 @@ src/main/resources/data/mistinn/advancement/hunt/bestiary_full.json
 src/main/resources/data/mistinn/advancement/hunt/bounty.json
 src/main/resources/data/mistinn/advancement/hunt/break_windup.json
 src/main/resources/data/mistinn/advancement/hunt/camp_barrel.json
+src/main/resources/data/mistinn/advancement/hunt/chime_lure.json
 src/main/resources/data/mistinn/advancement/hunt/commission_done.json
 src/main/resources/data/mistinn/advancement/hunt/drake_shattered.json
 src/main/resources/data/mistinn/advancement/hunt/dropped_again.json
@@ -3846,6 +3850,7 @@ src/main/resources/data/mistinn/advancement/hunt/first_skill.json
 src/main/resources/data/mistinn/advancement/hunt/fleet_breaker.json
 src/main/resources/data/mistinn/advancement/hunt/full_set.json
 src/main/resources/data/mistinn/advancement/hunt/gilt_dusted.json
+src/main/resources/data/mistinn/advancement/hunt/gilt_marked.json
 src/main/resources/data/mistinn/advancement/hunt/heavy_three.json
 src/main/resources/data/mistinn/advancement/hunt/homestead.json
 src/main/resources/data/mistinn/advancement/hunt/homestead_grown.json
