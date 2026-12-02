@@ -376,6 +376,7 @@ src/main/java/life/shizune/mistinn/food/DampFoodItem.java
 src/main/java/life/shizune/mistinn/food/HungerCap.java
 src/main/java/life/shizune/mistinn/food/RustAnchorFood.java
 src/main/java/life/shizune/mistinn/food/StationFood.java
+src/main/java/life/shizune/mistinn/gear/CarriedLight.java
 src/main/java/life/shizune/mistinn/gear/Detector.java
 src/main/java/life/shizune/mistinn/gear/FlashBlind.java
 src/main/java/life/shizune/mistinn/gear/Flashbang.java
@@ -421,6 +422,7 @@ src/main/java/life/shizune/mistinn/medical/Treatment.java
 src/main/java/life/shizune/mistinn/medical/TreatmentItem.java
 src/main/java/life/shizune/mistinn/medical/TreatmentService.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
+src/main/java/life/shizune/mistinn/mixin/DarkHidesMixin.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java
 src/main/java/life/shizune/mistinn/mixin/GiantSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/HoglinWindupMixin.java
