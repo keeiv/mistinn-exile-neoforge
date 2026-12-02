@@ -244,10 +244,16 @@ src/main/java/life/shizune/mistinn/client/rift/RiftSky.java
 src/main/java/life/shizune/mistinn/client/rift/RiftWalkerModel.java
 src/main/java/life/shizune/mistinn/client/rift/RiftWalkerRenderState.java
 src/main/java/life/shizune/mistinn/client/rift/RiftWalkerRenderer.java
+src/main/java/life/shizune/mistinn/client/shore/GiltMothModel.java
+src/main/java/life/shizune/mistinn/client/shore/GiltMothRenderState.java
+src/main/java/life/shizune/mistinn/client/shore/GiltMothRenderer.java
 src/main/java/life/shizune/mistinn/client/shore/LampThrallModel.java
 src/main/java/life/shizune/mistinn/client/shore/LampThrallRenderer.java
 src/main/java/life/shizune/mistinn/client/shore/MistShadeModel.java
 src/main/java/life/shizune/mistinn/client/shore/MistShadeRenderer.java
+src/main/java/life/shizune/mistinn/client/shore/RimeHermitModel.java
+src/main/java/life/shizune/mistinn/client/shore/RimeHermitRenderState.java
+src/main/java/life/shizune/mistinn/client/shore/RimeHermitRenderer.java
 src/main/java/life/shizune/mistinn/client/shore/SaltCorpseModel.java
 src/main/java/life/shizune/mistinn/client/shore/SaltCorpseRenderer.java
 src/main/java/life/shizune/mistinn/client/skin/SyncedSkins.java
@@ -516,9 +522,12 @@ src/main/java/life/shizune/mistinn/room/Invite.java
 src/main/java/life/shizune/mistinn/room/RoomKey.java
 src/main/java/life/shizune/mistinn/salt/SaltItem.java
 src/main/java/life/shizune/mistinn/salt/SaltService.java
+src/main/java/life/shizune/mistinn/shore/GiltMoth.java
 src/main/java/life/shizune/mistinn/shore/LampThrall.java
 src/main/java/life/shizune/mistinn/shore/MistShade.java
+src/main/java/life/shizune/mistinn/shore/RimeHermit.java
 src/main/java/life/shizune/mistinn/shore/SaltCorpse.java
+src/main/java/life/shizune/mistinn/shore/ShoreDustItem.java
 src/main/java/life/shizune/mistinn/shore/ShoreSpawner.java
 src/main/java/life/shizune/mistinn/skill/Masteries.java
 src/main/java/life/shizune/mistinn/skill/SkillService.java
@@ -1018,6 +1027,7 @@ src/main/resources/assets/mistinn/items/frost_arrow.json
 src/main/resources/assets/mistinn/items/frost_bell.json
 src/main/resources/assets/mistinn/items/gate_cassette.json
 src/main/resources/assets/mistinn/items/gate_gearbox.json
+src/main/resources/assets/mistinn/items/gilt_dust.json
 src/main/resources/assets/mistinn/items/golden_bell.json
 src/main/resources/assets/mistinn/items/grass_redstone_soil.json
 src/main/resources/assets/mistinn/items/gravestone.json
@@ -1153,6 +1163,7 @@ src/main/resources/assets/mistinn/items/rig_heavy_5.json
 src/main/resources/assets/mistinn/items/rig_heavy_6.json
 src/main/resources/assets/mistinn/items/rig_heavy_n.json
 src/main/resources/assets/mistinn/items/rig_n.json
+src/main/resources/assets/mistinn/items/rime_shard.json
 src/main/resources/assets/mistinn/items/roasted_chicken_scraps.json
 src/main/resources/assets/mistinn/items/roasted_mutton_fat.json
 src/main/resources/assets/mistinn/items/roasted_sinew.json
@@ -1474,6 +1485,7 @@ src/main/resources/assets/mistinn/models/item/flintlock_pistol.json
 src/main/resources/assets/mistinn/models/item/frost_arrow.json
 src/main/resources/assets/mistinn/models/item/gate_cassette.json
 src/main/resources/assets/mistinn/models/item/gate_gearbox.json
+src/main/resources/assets/mistinn/models/item/gilt_dust.json
 src/main/resources/assets/mistinn/models/item/grilled_offal.json
 src/main/resources/assets/mistinn/models/item/hardtack.json
 src/main/resources/assets/mistinn/models/item/helmet_1.json
@@ -1597,6 +1609,7 @@ src/main/resources/assets/mistinn/models/item/rig_heavy_5.json
 src/main/resources/assets/mistinn/models/item/rig_heavy_6.json
 src/main/resources/assets/mistinn/models/item/rig_heavy_n.json
 src/main/resources/assets/mistinn/models/item/rig_n.json
+src/main/resources/assets/mistinn/models/item/rime_shard.json
 src/main/resources/assets/mistinn/models/item/roasted_chicken_scraps.json
 src/main/resources/assets/mistinn/models/item/roasted_mutton_fat.json
 src/main/resources/assets/mistinn/models/item/roasted_sinew.json
@@ -3246,6 +3259,8 @@ src/main/resources/assets/mistinn/textures/entity/gear/rig_heavy_5.png
 src/main/resources/assets/mistinn/textures/entity/gear/rig_heavy_6.png
 src/main/resources/assets/mistinn/textures/entity/gear/rig_heavy_n.png
 src/main/resources/assets/mistinn/textures/entity/gear/rig_n.png
+src/main/resources/assets/mistinn/textures/entity/gilt_moth.png
+src/main/resources/assets/mistinn/textures/entity/gilt_moth_glow.png
 src/main/resources/assets/mistinn/textures/entity/lamp_thrall.png
 src/main/resources/assets/mistinn/textures/entity/mask/detector_goggles.png
 src/main/resources/assets/mistinn/textures/entity/mask/mask_1.png
@@ -3279,6 +3294,8 @@ src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_1.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_1_glow.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_2.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_2_glow.png
+src/main/resources/assets/mistinn/textures/entity/rime_hermit.png
+src/main/resources/assets/mistinn/textures/entity/rime_hermit_glow.png
 src/main/resources/assets/mistinn/textures/entity/rust_wheel.png
 src/main/resources/assets/mistinn/textures/entity/salt_corpse.png
 src/main/resources/assets/mistinn/textures/entity/snuffer.png
@@ -3579,6 +3596,7 @@ src/main/resources/assets/mistinn/textures/item/flintlock_pistol.png
 src/main/resources/assets/mistinn/textures/item/frost_arrow.png
 src/main/resources/assets/mistinn/textures/item/gate_cassette.png
 src/main/resources/assets/mistinn/textures/item/gate_gearbox.png
+src/main/resources/assets/mistinn/textures/item/gilt_dust.png
 src/main/resources/assets/mistinn/textures/item/grilled_offal.png
 src/main/resources/assets/mistinn/textures/item/hardtack.png
 src/main/resources/assets/mistinn/textures/item/helmet_1.png
@@ -3683,6 +3701,7 @@ src/main/resources/assets/mistinn/textures/item/rig_heavy_5.png
 src/main/resources/assets/mistinn/textures/item/rig_heavy_6.png
 src/main/resources/assets/mistinn/textures/item/rig_heavy_n.png
 src/main/resources/assets/mistinn/textures/item/rig_n.png
+src/main/resources/assets/mistinn/textures/item/rime_shard.png
 src/main/resources/assets/mistinn/textures/item/roasted_chicken_scraps.png
 src/main/resources/assets/mistinn/textures/item/roasted_mutton_fat.png
 src/main/resources/assets/mistinn/textures/item/roasted_sinew.png
@@ -4165,6 +4184,7 @@ src/main/resources/data/mistinn/loot_table/entities/crystal_elder.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_lizard.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_sheep.json
 src/main/resources/data/mistinn/loot_table/entities/gate_sentry.json
+src/main/resources/data/mistinn/loot_table/entities/gilt_moth.json
 src/main/resources/data/mistinn/loot_table/entities/jade_antelope.json
 src/main/resources/data/mistinn/loot_table/entities/lamp_thrall.json
 src/main/resources/data/mistinn/loot_table/entities/land_shark.json
@@ -4173,6 +4193,7 @@ src/main/resources/data/mistinn/loot_table/entities/rift_child.json
 src/main/resources/data/mistinn/loot_table/entities/rift_herald.json
 src/main/resources/data/mistinn/loot_table/entities/rift_hound.json
 src/main/resources/data/mistinn/loot_table/entities/rift_walker.json
+src/main/resources/data/mistinn/loot_table/entities/rime_hermit.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_crate.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_locker.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_safe.json
