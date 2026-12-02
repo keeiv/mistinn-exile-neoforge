@@ -3807,6 +3807,7 @@ src/main/resources/data/mistinn/advancement/hunt/all_stats.json
 src/main/resources/data/mistinn/advancement/hunt/alpha_slain.json
 src/main/resources/data/mistinn/advancement/hunt/apostle.json
 src/main/resources/data/mistinn/advancement/hunt/bell.json
+src/main/resources/data/mistinn/advancement/hunt/bell_behind.json
 src/main/resources/data/mistinn/advancement/hunt/bestiary_full.json
 src/main/resources/data/mistinn/advancement/hunt/bounty.json
 src/main/resources/data/mistinn/advancement/hunt/break_windup.json
@@ -3836,6 +3837,7 @@ src/main/resources/data/mistinn/advancement/hunt/first_kill.json
 src/main/resources/data/mistinn/advancement/hunt/first_skill.json
 src/main/resources/data/mistinn/advancement/hunt/fleet_breaker.json
 src/main/resources/data/mistinn/advancement/hunt/full_set.json
+src/main/resources/data/mistinn/advancement/hunt/gilt_dusted.json
 src/main/resources/data/mistinn/advancement/hunt/heavy_three.json
 src/main/resources/data/mistinn/advancement/hunt/homestead.json
 src/main/resources/data/mistinn/advancement/hunt/homestead_grown.json
@@ -3878,6 +3880,7 @@ src/main/resources/data/mistinn/advancement/hunt/the_land.json
 src/main/resources/data/mistinn/advancement/hunt/thirteen_slain.json
 src/main/resources/data/mistinn/advancement/hunt/tide.json
 src/main/resources/data/mistinn/advancement/hunt/tillers_known.json
+src/main/resources/data/mistinn/advancement/hunt/traded.json
 src/main/resources/data/mistinn/advancement/hunt/travel.json
 src/main/resources/data/mistinn/advancement/hunt/twelve_slain.json
 src/main/resources/data/mistinn/advancement/hunt/xirang.json
