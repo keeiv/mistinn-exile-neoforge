@@ -2,6 +2,11 @@
 
 [EN](docs/CONTRIBUTING.en.md) | **繁中**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/mistinn-wordmark-light.png">
+  <img src="assets/logo/mistinn-wordmark.png" alt="霧宿：追放（NeoForge）" width="220">
+</picture>
+
 </div>
 
 # 貢獻指南
