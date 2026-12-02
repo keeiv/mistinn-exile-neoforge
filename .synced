@@ -74,6 +74,7 @@ src/main/java/life/shizune/mistinn/client/death/MissionEndScreen.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
 src/main/java/life/shizune/mistinn/client/enemy/HeadshotArrowLayer.java
+src/main/java/life/shizune/mistinn/client/enemy/Pressure.java
 src/main/java/life/shizune/mistinn/client/epic/EpicClient.java
 src/main/java/life/shizune/mistinn/client/epic/EpicHud.java
 src/main/java/life/shizune/mistinn/client/epic/EpicMap.java
@@ -314,6 +315,7 @@ src/main/java/life/shizune/mistinn/client/training/StationAmbience.java
 src/main/java/life/shizune/mistinn/client/training/TrainingClient.java
 src/main/java/life/shizune/mistinn/client/training/TrainingCompleteScreen.java
 src/main/java/life/shizune/mistinn/client/training/TrainingGuide.java
+src/main/java/life/shizune/mistinn/client/view/Breath.java
 src/main/java/life/shizune/mistinn/client/view/OwnArms.java
 src/main/java/life/shizune/mistinn/client/view/OwnBody.java
 src/main/java/life/shizune/mistinn/client/view/OwnHand.java
@@ -336,6 +338,7 @@ src/main/java/life/shizune/mistinn/enemy/CryService.java
 src/main/java/life/shizune/mistinn/enemy/EnemyRig.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionMove.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionService.java
+src/main/java/life/shizune/mistinn/enemy/Hunted.java
 src/main/java/life/shizune/mistinn/enemy/InvestigateGoal.java
 src/main/java/life/shizune/mistinn/enemy/NoiseService.java
 src/main/java/life/shizune/mistinn/enemy/PackService.java
@@ -362,6 +365,7 @@ src/main/java/life/shizune/mistinn/expedition/Expedition.java
 src/main/java/life/shizune/mistinn/expedition/Grounds.java
 src/main/java/life/shizune/mistinn/expedition/Layout.java
 src/main/java/life/shizune/mistinn/expedition/Relics.java
+src/main/java/life/shizune/mistinn/expedition/RiftEdgeGround.java
 src/main/java/life/shizune/mistinn/expedition/Salvage.java
 src/main/java/life/shizune/mistinn/expedition/SearchMenu.java
 src/main/java/life/shizune/mistinn/expedition/StationGround.java
@@ -4032,8 +4036,10 @@ src/main/resources/data/mistinn/damage_type/gunshot.json
 src/main/resources/data/mistinn/damage_type/lost_afar.json
 src/main/resources/data/mistinn/damage_type/salt_burst.json
 src/main/resources/data/mistinn/dimension/expedition_dam.json
+src/main/resources/data/mistinn/dimension/expedition_rift_edge.json
 src/main/resources/data/mistinn/dimension/expedition_station.json
 src/main/resources/data/mistinn/dimension_type/expedition_dam.json
+src/main/resources/data/mistinn/dimension_type/expedition_rift_edge.json
 src/main/resources/data/mistinn/dimension_type/expedition_station.json
 src/main/resources/data/mistinn/loot_table/blocks/bell_bronze.json
 src/main/resources/data/mistinn/loot_table/blocks/blood_thorn.json
@@ -4124,6 +4130,7 @@ src/main/resources/data/mistinn/loot_table/entities/rift_walker.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_crate.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_locker.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_safe.json
+src/main/resources/data/mistinn/loot_table/expedition/rift_edge_safe.json
 src/main/resources/data/mistinn/loot_table/expedition/station_crate.json
 src/main/resources/data/mistinn/loot_table/expedition/station_locker.json
 src/main/resources/data/mistinn/loot_table/expedition/station_safe.json
@@ -4339,6 +4346,7 @@ src/main/resources/data/mistinn/recipe/wooden_hammer.json
 src/main/resources/data/mistinn/recipe/wooden_scythe.json
 src/main/resources/data/mistinn/recipe/wooden_spear.json
 src/main/resources/data/mistinn/tags/block/mist_pine_logs.json
+src/main/resources/data/mistinn/tags/entity_type/breathless.json
 src/main/resources/data/mistinn/tags/item/bell_gold.json
 src/main/resources/data/mistinn/tags/item/body_armor.json
 src/main/resources/data/mistinn/tags/item/boots.json

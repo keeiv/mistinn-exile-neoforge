@@ -170,6 +170,10 @@ def main():
     with open(properties, "w", encoding="utf-8", newline="\n") as write:
         write.write("\n".join(lines) + "\n")
 
+    # the licence, the notice and the credits follow the Fabric side's, word for word: the assets are the same
+    for name in ("LICENSE", "NOTICE", "CREDITS.md"):
+        shutil.copyfile(os.path.join(FABRIC, name), os.path.join(HERE, name))
+
     # the Fabric commit this came from, for CI to sync from the same one
     head = subprocess.run(["git", "-C", FABRIC, "rev-parse", "HEAD"], capture_output=True, text=True)
     dirty = subprocess.run(["git", "-C", FABRIC, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True)
