@@ -524,6 +524,7 @@ src/main/java/life/shizune/mistinn/station/StationBarks.java
 src/main/java/life/shizune/mistinn/station/StationBroadcast.java
 src/main/java/life/shizune/mistinn/station/StationHand.java
 src/main/java/life/shizune/mistinn/station/StationTalk.java
+src/main/java/life/shizune/mistinn/station/WorkGoal.java
 src/main/java/life/shizune/mistinn/story/HunterGuideItem.java
 src/main/java/life/shizune/mistinn/story/RadioBlock.java
 src/main/java/life/shizune/mistinn/story/StoryEnding.java
