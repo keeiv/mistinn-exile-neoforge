@@ -86,7 +86,7 @@ python scripts/check_mixin_targets.py <原版 JAR> <NeoForge 修補後的 JAR>
 完整的遊戲測試在 Fabric 倉庫執行。模組的行為兩邊相同，所以這裡只驗證 NeoForge 這一層有沒有接好：
 
 - **建置**：同步結果與 Fabric 版一致、程式碼風格、編譯。
-- **啟動**：專用伺服器帶著模組開起來；客戶端在沒有螢幕的機器上跑上面的 `-Psmoke`，記下 `smoke: ok`。客戶端的 mixin 大多要進了世界才會套用，所以一定要進世界。
+- **啟動**：專用伺服器帶著模組開起來；客戶端在沒有螢幕的機器上跑上面的 `-Psmoke`，記下 `smoke: ok`。客戶端的 mixin 大多要進了世界才會套用，所以一定要進世界。旁邊另一個工作再用 `-Psodium` 跑同一段（「Client boot with Sodium」），Sodium 或 NeoForge 出了新版、跟模組對不上時會在這裡變紅；它不是合併的必要條件。
 
 修改 platform 層或橋接層之後，在本機至少跑一次伺服器與客戶端的啟動。
 

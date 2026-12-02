@@ -86,7 +86,7 @@ Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folde
 The full game test suite runs in the Fabric repository. The mod behaves the same on both, so here only the NeoForge layer is checked:
 
 - **Build**: the sync is in step with the Fabric side, code style, compiling.
-- **Boot**: a dedicated server comes up with the mod; the client, on a machine with no screen, runs `-Psmoke` above and logs `smoke: ok`. Most client mixins only apply once in a world, so it has to get there.
+- **Boot**: a dedicated server comes up with the mod; the client, on a machine with no screen, runs `-Psmoke` above and logs `smoke: ok`. Most client mixins only apply once in a world, so it has to get there. A job beside it plays the same stretch with `-Psodium` ("Client boot with Sodium"): a Sodium or NeoForge release that no longer fits the mod turns it red; it is not required to merge.
 
 After changing the platform layer or the bridges, boot both the server and the client locally at least once.
 

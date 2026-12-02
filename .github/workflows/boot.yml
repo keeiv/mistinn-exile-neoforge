@@ -77,3 +77,48 @@ jobs:
             run/server/crash-reports/
             run/client/crash-reports/
           if-no-files-found: ignore
+
+  sodium:
+    # the same stretch of play with Sodium drawing the world, as many players have it: a Sodium or NeoForge release that
+    # no longer fits the mod shows here. It runs beside the boot above, and is not required to merge.
+    name: Client boot with Sodium
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - name: Software rendering
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libgl1-mesa-dri libegl1 libegl-mesa0
+      - name: Start the client with Sodium and play a stretch of a new world
+        timeout-minutes: 25
+        env:
+          SDL_VIDEO_DRIVER: offscreen
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          ALSOFT_DRIVERS: "null"
+        run: |
+          mkdir -p run/client/config
+          echo "onboardAccessibility:false" > run/client/options.txt
+          echo "soundCategory_master:0.0" >> run/client/options.txt
+          version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
+          echo "warned_version=$version" > run/client/config/mistinn-client.properties
+          ./gradlew runClient -Psmoke -PtraceScreens -Psodium --no-daemon > client-sodium.log 2>&1 || true
+          if ! grep -q "smoke: ok" client-sodium.log; then
+            echo "::error::With Sodium the client did not play its stretch of the world. 'Critical injection failure' is a mixin (the mod's or Sodium's) that no longer applies; 'is incompatible with' is a version Sodium refuses."
+            grep -E "ERROR|FATAL|Caused by|Critical injection|incompatible|mistinn neoforge" client-sodium.log | head -40
+            exit 1
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: boot-sodium-logs
+          path: |
+            client-sodium.log
+            run/client/crash-reports/
+          if-no-files-found: ignore
