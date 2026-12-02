@@ -229,6 +229,9 @@ src/main/java/life/shizune/mistinn/client/path/PsycheText.java
 src/main/java/life/shizune/mistinn/client/path/RustApostleRenderer.java
 src/main/java/life/shizune/mistinn/client/path/ThirteenthClient.java
 src/main/java/life/shizune/mistinn/client/path/Thoughts.java
+src/main/java/life/shizune/mistinn/client/rift/RiftChildModel.java
+src/main/java/life/shizune/mistinn/client/rift/RiftChildRenderState.java
+src/main/java/life/shizune/mistinn/client/rift/RiftChildRenderer.java
 src/main/java/life/shizune/mistinn/client/rift/RiftGlowLayer.java
 src/main/java/life/shizune/mistinn/client/rift/RiftHeraldModel.java
 src/main/java/life/shizune/mistinn/client/rift/RiftHeraldRenderState.java
@@ -488,6 +491,7 @@ src/main/java/life/shizune/mistinn/residue/DeathMark.java
 src/main/java/life/shizune/mistinn/residue/Kept.java
 src/main/java/life/shizune/mistinn/residue/ResidueService.java
 src/main/java/life/shizune/mistinn/rift/RiftBeaconItem.java
+src/main/java/life/shizune/mistinn/rift/RiftChild.java
 src/main/java/life/shizune/mistinn/rift/RiftHerald.java
 src/main/java/life/shizune/mistinn/rift/RiftHound.java
 src/main/java/life/shizune/mistinn/rift/RiftService.java
@@ -1146,6 +1150,7 @@ src/main/resources/assets/mistinn/items/salt_bomb.json
 src/main/resources/assets/mistinn/items/salt_crust.json
 src/main/resources/assets/mistinn/items/salt_fang.json
 src/main/resources/assets/mistinn/items/scorched_stone.json
+src/main/resources/assets/mistinn/items/shida_notebook.json
 src/main/resources/assets/mistinn/items/shida_sky_lens.json
 src/main/resources/assets/mistinn/items/shock_arrow.json
 src/main/resources/assets/mistinn/items/sky_gauge_part.json
@@ -1586,6 +1591,7 @@ src/main/resources/assets/mistinn/models/item/salt.json
 src/main/resources/assets/mistinn/models/item/salt_bomb.json
 src/main/resources/assets/mistinn/models/item/salt_fang.json
 src/main/resources/assets/mistinn/models/item/salt_fang_in_hand.json
+src/main/resources/assets/mistinn/models/item/shida_notebook.json
 src/main/resources/assets/mistinn/models/item/shida_sky_lens.json
 src/main/resources/assets/mistinn/models/item/shock_arrow.json
 src/main/resources/assets/mistinn/models/item/sky_gauge_part.json
@@ -3244,6 +3250,8 @@ src/main/resources/assets/mistinn/textures/entity/pirate/musketeer.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/blast_arrow.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/frost_arrow.png
 src/main/resources/assets/mistinn/textures/entity/projectiles/shock_arrow.png
+src/main/resources/assets/mistinn/textures/entity/rift/rift_child.png
+src/main/resources/assets/mistinn/textures/entity/rift/rift_child_glow.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_herald.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_herald_glow.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_hound.png
@@ -3357,6 +3365,7 @@ src/main/resources/assets/mistinn/textures/gui/grid/rig_heavy_4.png
 src/main/resources/assets/mistinn/textures/gui/grid/rig_heavy_5.png
 src/main/resources/assets/mistinn/textures/gui/grid/rig_heavy_6.png
 src/main/resources/assets/mistinn/textures/gui/grid/rig_heavy_n.png
+src/main/resources/assets/mistinn/textures/gui/grid/shida_notebook.png
 src/main/resources/assets/mistinn/textures/gui/grid/shida_sky_lens.png
 src/main/resources/assets/mistinn/textures/gui/grid/sky_gauge_part.png
 src/main/resources/assets/mistinn/textures/gui/grid/splint.png
@@ -3650,6 +3659,7 @@ src/main/resources/assets/mistinn/textures/item/rusted_bolt.png
 src/main/resources/assets/mistinn/textures/item/salt.png
 src/main/resources/assets/mistinn/textures/item/salt_bomb.png
 src/main/resources/assets/mistinn/textures/item/salt_fang.png
+src/main/resources/assets/mistinn/textures/item/shida_notebook.png
 src/main/resources/assets/mistinn/textures/item/shida_sky_lens.png
 src/main/resources/assets/mistinn/textures/item/shock_arrow.png
 src/main/resources/assets/mistinn/textures/item/sky_gauge_part.png
@@ -3788,6 +3798,7 @@ src/main/resources/data/mistinn/advancement/hunt/residue.json
 src/main/resources/data/mistinn/advancement/hunt/revive_limb.json
 src/main/resources/data/mistinn/advancement/hunt/rich.json
 src/main/resources/data/mistinn/advancement/hunt/rift_called.json
+src/main/resources/data/mistinn/advancement/hunt/rift_child_slain.json
 src/main/resources/data/mistinn/advancement/hunt/rift_sealed.json
 src/main/resources/data/mistinn/advancement/hunt/root.json
 src/main/resources/data/mistinn/advancement/hunt/ruin_opened.json
@@ -4124,6 +4135,7 @@ src/main/resources/data/mistinn/loot_table/entities/jade_antelope.json
 src/main/resources/data/mistinn/loot_table/entities/lamp_thrall.json
 src/main/resources/data/mistinn/loot_table/entities/land_shark.json
 src/main/resources/data/mistinn/loot_table/entities/pirate.json
+src/main/resources/data/mistinn/loot_table/entities/rift_child.json
 src/main/resources/data/mistinn/loot_table/entities/rift_herald.json
 src/main/resources/data/mistinn/loot_table/entities/rift_hound.json
 src/main/resources/data/mistinn/loot_table/entities/rift_walker.json
