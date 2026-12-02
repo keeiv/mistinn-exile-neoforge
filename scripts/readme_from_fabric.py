@@ -128,6 +128,7 @@ ZH = {
 - **限定裝備**：霜銀的獵人做得出潮汐、霧與霜的裝備（潮鐘巨鎚、霧行長槍、鹽牙、冰凍箭），鎏金的獵人做得出鐘與錨的裝備（沉鐘大劍、錨刃、響鈴誘餌、電箭）。照的是你自己的版本，不是世界的；做出來的東西誰都能用，所以兩版的獵人可以互相交換對方做不出的裝備。
 - **世界的樣子**：世界會記住它是在哪一版建立的，地上蓋起什麼照那一版。在霜銀建立的世界，鐘換成霜銀鐘，海上的霧鐘台多一倍，燈塔少一半。
 - **霧裡的東西**：海岸霧中浮起什麼，照的是你自己的版本。霜銀的獵人身邊，霧影比較多、燈奴比較少；三種都遇得到。
+- **各自的海岸生物**：霜銀的獵人身邊，土裡埋著背著舊鐘的**霜殼寄居蟹**，走近才鑽出來，正面打會被鐘擋掉大半，被夾到會變慢、結凍；鎏金的獵人身邊則是被燈火引來的**鎏金燈蛾**，碰到你會讓你沾上金粉、在霧裡發亮，霧中的東西都看得見你。寄居蟹掉**霜鐘殼片**（敲響讓近處的生物減速、結凍），燈蛾掉**金鱗粉**（撒出去讓附近霧裡的生物發光）。兩樣誰都能用，只有對方的版本拿得到，所以可以互相交換；一個人玩的話，錨站的空投補給偶爾也會多塞一份鎏金獵人留下來交換的金鱗粉。
 - **一起玩**：兩版可以互相連線，加入另一版的世界時會先說明那是哪一版的世界。連線由模組自己的霧宿網路協定（Mistinn Network Protocol）負責：NeoForge 和 Fabric 只負責傳送資料，誰能進來、狀態怎麼同步都由霧宿決定；兩邊的協定版本、模組版本或內容對不上時，加入畫面會說清楚是哪裡不一樣。
 - **存檔**：兩版的存檔還不互通。
 
@@ -246,6 +247,7 @@ Mistinn comes as a pair of editions, like two versions of one game: this NeoForg
 - **Edition gear**: a Frostsilver hunter can forge the tide's, the mist's and the frost's gear (the Tide-Bell Maul, the Mistwalker Spear, the Salt Fang, the Frost Arrow), a Gilded hunter the bell's and the anchor's (the Sunken Bell Greatsword, the Anchor Blade, the Bell Lure, the Shock Arrow). This follows your own edition, not the world's; what is made works in anyone's hands, so hunters of the two trade what the other cannot make.
 - **The land**: a world remembers the edition it was made in, and what is raised on it follows that edition. A world made in Frostsilver holds frostsilver bells in place of golden ones, twice the fog-bell stations out at sea, and half the lighthouses.
 - **What the mist gives up**: what rises out of the shore's fog follows your own edition. Round a Frostsilver hunter there are more Mist Shades and fewer Lamp Thralls; every kind still comes.
+- **Each edition's own shore creature**: round a Frostsilver hunter, **Rime Hermits** lie dug in under old frosted bells, come up when you walk close, turn most of a blow from the front on the bell, and their grip slows and chills you; round a Gilded hunter, **Gilt Moths** come out of the fog drawn to carried light, and their touch leaves you dusted gold and shining, seen by whatever hunts in the fog. Hermits leave **Rime Bell Shards** (strike one and whatever is close is slowed and starts to freeze); moths leave **Gilt Dust** (scatter it and the fog's creatures near you shine). Anyone can use either, but only the other edition's hunters can get them, so they are worth trading; playing alone, a supply drop from the anchor station now and then holds gilt dust a Gilded hunter left there in trade.
 - **Playing together**: the two connect to each other, and joining a world of the other edition says which it is first. The connection is the mod's own Mistinn Network Protocol: NeoForge and Fabric only carry the bytes, and who may come in and how the state is kept in step is the mod's decision; when the two sides' protocol, mod version or content do not match, the join screen says exactly what differs.
 - **Saves**: worlds are not yet shared between the two.
 
