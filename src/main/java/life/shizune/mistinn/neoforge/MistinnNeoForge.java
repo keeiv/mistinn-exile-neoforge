@@ -51,6 +51,9 @@ public final class MistinnNeoForge {
 		this.set = true;
 		// the mod's own order first; then whatever it would only have loaded later
 		JsonObject preload = preload();
+		// this build is the silver bell's edition, and speaks NeoForge's dialect beneath the mod's protocol
+		life.shizune.mistinn.edition.Edition.declare(life.shizune.mistinn.edition.Edition.SILVER);
+		life.shizune.mistinn.net.Mnp.declareDialect("neoforge");
 		new Mistinn().onInitialize();
 		load(preload.getAsJsonArray("common"));
 		if (dist.isClient()) {

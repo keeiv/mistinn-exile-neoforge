@@ -103,6 +103,10 @@ public final class ClientBridge {
 		if (Boolean.getBoolean("mistinn.neoforge.smoke")) {
 			Smoke.register(game);
 		}
+		String cross = System.getProperty("mistinn.neoforge.cross");
+		if (cross != null && !cross.isBlank()) {
+			Cross.register(game, cross.trim());
+		}
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
 		game.addListener((GameShuttingDownEvent event) -> ClientLifecycleEvents.CLIENT_STOPPING.listeners().forEach(l -> l.onClientStopping(Minecraft.getInstance())));

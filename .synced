@@ -217,6 +217,7 @@ src/main/java/life/shizune/mistinn/client/naval/NavalFxClient.java
 src/main/java/life/shizune/mistinn/client/naval/NavalIntro.java
 src/main/java/life/shizune/mistinn/client/naval/PirateRenderer.java
 src/main/java/life/shizune/mistinn/client/naval/SailingShipRenderer.java
+src/main/java/life/shizune/mistinn/client/net/MnpClient.java
 src/main/java/life/shizune/mistinn/client/path/ApostleModel.java
 src/main/java/life/shizune/mistinn/client/path/ApostleRenderState.java
 src/main/java/life/shizune/mistinn/client/path/InnerVoice.java
@@ -334,6 +335,8 @@ src/main/java/life/shizune/mistinn/client/worldmap/WorldMapScreen.java
 src/main/java/life/shizune/mistinn/domain/Domain.java
 src/main/java/life/shizune/mistinn/domain/DomainService.java
 src/main/java/life/shizune/mistinn/domain/FindCommands.java
+src/main/java/life/shizune/mistinn/edition/Edition.java
+src/main/java/life/shizune/mistinn/edition/Exclusives.java
 src/main/java/life/shizune/mistinn/elite/Affix.java
 src/main/java/life/shizune/mistinn/elite/EliteService.java
 src/main/java/life/shizune/mistinn/enemy/CircleGoal.java
@@ -423,6 +426,8 @@ src/main/java/life/shizune/mistinn/medical/TreatmentItem.java
 src/main/java/life/shizune/mistinn/medical/TreatmentService.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/DarkHidesMixin.java
+src/main/java/life/shizune/mistinn/mixin/EditionCrafterMixin.java
+src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java
 src/main/java/life/shizune/mistinn/mixin/GiantSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/HoglinWindupMixin.java
@@ -448,6 +453,7 @@ src/main/java/life/shizune/mistinn/mixin/PlayerListCapMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerResidueMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerVoiceMixin.java
 src/main/java/life/shizune/mistinn/mixin/PunchSoundMixin.java
+src/main/java/life/shizune/mistinn/mixin/RegistrySyncPassMixin.java
 src/main/java/life/shizune/mistinn/mixin/RiposteMixin.java
 src/main/java/life/shizune/mistinn/mixin/SeizedBlowMixin.java
 src/main/java/life/shizune/mistinn/mixin/ServerExplosionMixin.java
@@ -474,6 +480,10 @@ src/main/java/life/shizune/mistinn/naval/RaidService.java
 src/main/java/life/shizune/mistinn/naval/SailingShip.java
 src/main/java/life/shizune/mistinn/naval/ShipFrame.java
 src/main/java/life/shizune/mistinn/naval/ShipPlan.java
+src/main/java/life/shizune/mistinn/net/Atlas.java
+src/main/java/life/shizune/mistinn/net/Mirror.java
+src/main/java/life/shizune/mistinn/net/Mnp.java
+src/main/java/life/shizune/mistinn/net/Synced.java
 src/main/java/life/shizune/mistinn/path/ApostleMove.java
 src/main/java/life/shizune/mistinn/path/PathMemorials.java
 src/main/java/life/shizune/mistinn/path/PathService.java
@@ -814,6 +824,7 @@ src/main/resources/assets/mistinn/blockstates/facility_frame.json
 src/main/resources/assets/mistinn/blockstates/facility_glass.json
 src/main/resources/assets/mistinn/blockstates/facility_lamp.json
 src/main/resources/assets/mistinn/blockstates/facility_panel.json
+src/main/resources/assets/mistinn/blockstates/frost_bell.json
 src/main/resources/assets/mistinn/blockstates/golden_bell.json
 src/main/resources/assets/mistinn/blockstates/grass_redstone_soil.json
 src/main/resources/assets/mistinn/blockstates/gravestone.json
@@ -1002,6 +1013,7 @@ src/main/resources/assets/mistinn/items/flashbang.json
 src/main/resources/assets/mistinn/items/flintlock.json
 src/main/resources/assets/mistinn/items/flintlock_pistol.json
 src/main/resources/assets/mistinn/items/frost_arrow.json
+src/main/resources/assets/mistinn/items/frost_bell.json
 src/main/resources/assets/mistinn/items/gate_cassette.json
 src/main/resources/assets/mistinn/items/gate_gearbox.json
 src/main/resources/assets/mistinn/items/golden_bell.json
@@ -1228,6 +1240,7 @@ src/main/resources/assets/mistinn/models/block/facility_frame.json
 src/main/resources/assets/mistinn/models/block/facility_glass.json
 src/main/resources/assets/mistinn/models/block/facility_lamp.json
 src/main/resources/assets/mistinn/models/block/facility_panel.json
+src/main/resources/assets/mistinn/models/block/frost_bell.json
 src/main/resources/assets/mistinn/models/block/golden_bell.json
 src/main/resources/assets/mistinn/models/block/grass_redstone_soil.json
 src/main/resources/assets/mistinn/models/block/grass_redstone_soil_ripe.json
@@ -3072,6 +3085,7 @@ src/main/resources/assets/mistinn/textures/block/facility_frame.png
 src/main/resources/assets/mistinn/textures/block/facility_glass.png
 src/main/resources/assets/mistinn/textures/block/facility_lamp.png
 src/main/resources/assets/mistinn/textures/block/facility_panel.png
+src/main/resources/assets/mistinn/textures/block/frost_bell.png
 src/main/resources/assets/mistinn/textures/block/golden_bell.png
 src/main/resources/assets/mistinn/textures/block/grass_redstone_soil_side.png
 src/main/resources/assets/mistinn/textures/block/grass_redstone_soil_side_ripe.png
@@ -3450,7 +3464,9 @@ src/main/resources/assets/mistinn/textures/gui/title/sea.png
 src/main/resources/assets/mistinn/textures/gui/title/shore.png
 src/main/resources/assets/mistinn/textures/gui/title/sky.png
 src/main/resources/assets/mistinn/textures/gui/title/wordmark_en.png
+src/main/resources/assets/mistinn/textures/gui/title/wordmark_en_silver.png
 src/main/resources/assets/mistinn/textures/gui/title/wordmark_zh.png
+src/main/resources/assets/mistinn/textures/gui/title/wordmark_zh_silver.png
 src/main/resources/assets/mistinn/textures/gui/training/living_heart.png
 src/main/resources/assets/mistinn/textures/gui/udasru/udasru_map.png
 src/main/resources/assets/mistinn/textures/gui/udasru/udasru_map_after.png
@@ -4404,6 +4420,7 @@ src/main/resources/data/mistinn/worldgen/density_function/udasru/preliminary_sur
 src/main/resources/data/mistinn/worldgen/density_function/udasru/sloped_cheese.json
 src/main/resources/data/mistinn/worldgen/feature/anchor_wreck.json
 src/main/resources/data/mistinn/worldgen/feature/bell_tower.json
+src/main/resources/data/mistinn/worldgen/feature/bell_tower_frost.json
 src/main/resources/data/mistinn/worldgen/feature/drop_station.json
 src/main/resources/data/mistinn/worldgen/feature/lighthouse.json
 src/main/resources/data/mistinn/worldgen/feature/redstone_soil_dirt.json
@@ -4415,6 +4432,7 @@ src/main/resources/data/mistinn/worldgen/material_rule/udasru.json
 src/main/resources/data/mistinn/worldgen/noise_settings/udasru.json
 src/main/resources/data/mistinn/worldgen/placed_feature/anchor_wreck.json
 src/main/resources/data/mistinn/worldgen/placed_feature/bell_tower.json
+src/main/resources/data/mistinn/worldgen/placed_feature/bell_tower_frost.json
 src/main/resources/data/mistinn/worldgen/placed_feature/drop_station.json
 src/main/resources/data/mistinn/worldgen/placed_feature/lighthouse.json
 src/main/resources/data/mistinn/worldgen/placed_feature/redstone_soil_dirt.json

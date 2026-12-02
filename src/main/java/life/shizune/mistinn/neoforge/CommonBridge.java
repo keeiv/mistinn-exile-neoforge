@@ -282,7 +282,9 @@ public final class CommonBridge {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void payloads(final RegisterPayloadHandlersEvent event) {
 		hand("payloads", PayloadTypeRegistry.clientboundPlay().entries().size() + PayloadTypeRegistry.serverboundPlay().entries().size());
-		PayloadRegistrar registrar = event.registrar("1");
+		// optional: a peer on another loader that speaks the mod's protocol has every one of them too, and says so over the
+		// common channel registration; whether it may stay is the mod's handshake's call, not NeoForge's (mnp)
+		PayloadRegistrar registrar = event.registrar("1").optional();
 		List<PayloadTypeRegistry.Entry<?, ?>> toClient = (List) PayloadTypeRegistry.clientboundPlay().entries();
 		List<PayloadTypeRegistry.Entry<?, ?>> toServer = (List) PayloadTypeRegistry.serverboundPlay().entries();
 		for (PayloadTypeRegistry.Entry entry : toClient) {

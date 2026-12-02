@@ -49,6 +49,11 @@ neoForge {
 			if (project.hasProperty("smoke")) {
 				jvmArgument("-Dmistinn.neoforge.smoke=true")
 			}
+			// -PcrossServer=host:port: hidden and silent, the client joins a server of another build already running there,
+			// checks the mod's data came across, and closes, logging "cross: ok" or "cross: FAILED"
+			if (project.hasProperty("crossServer")) {
+				jvmArgument("-Dmistinn.neoforge.cross=${project.crossServer}")
+			}
 			if (project.hasProperty("quickPlay")) {
 				programArguments.addAll("--quickPlaySingleplayer", project.quickPlay.toString())
 			}

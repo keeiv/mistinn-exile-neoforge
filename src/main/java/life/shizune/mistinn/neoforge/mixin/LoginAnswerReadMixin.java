@@ -18,7 +18,9 @@ public abstract class LoginAnswerReadMixin {
 	@Inject(method = "readPayload", at = @At("HEAD"), cancellable = true)
 	private static void mistinn$keep(final int transactionId, final FriendlyByteBuf buf, final CallbackInfoReturnable<CustomQueryAnswerPayload> cir) {
 		if (RawLoginData.ours(transactionId)) {
-			cir.setReturnValue(new RawLoginData.Answer(RawLoginData.rest(buf)));
+			// the game writes an answer as present-or-not and then its bytes, but reads it back whole: the flag comes off
+			// here, and a client that did not know the question answered with nothing
+			cir.setReturnValue(buf.readBoolean() ? new RawLoginData.Answer(RawLoginData.rest(buf)) : null);
 		}
 	}
 }
