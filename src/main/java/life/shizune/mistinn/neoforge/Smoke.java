@@ -107,6 +107,12 @@ final class Smoke {
 			finish(mc);
 			return;
 		}
+		if (mc.gui.screen() instanceof life.shizune.mistinn.client.title.ContentWarningScreen) {
+			// a new version warns once before the title screen: answered here as a player would, then on to the title
+			life.shizune.mistinn.client.title.ContentWarning.answer(life.shizune.mistinn.client.ContentLevel.NORMAL);
+			mc.gui.setScreen(new life.shizune.mistinn.client.title.MistinnTitleScreen());
+			return;
+		}
 		if (!inWorld && step != Step.RESPAWN) {
 			if (++waited % WAIT_REPORT == 0) {
 				Mistinn.LOGGER.info("[mistinn neoforge] smoke: still waiting after {} ticks at {}, on {}", waited, step,
