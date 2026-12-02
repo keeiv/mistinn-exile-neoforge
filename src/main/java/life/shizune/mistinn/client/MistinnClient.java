@@ -221,6 +221,14 @@ public class MistinnClient implements ClientModInitializer {
 		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.shore.MistShadeModel.LAYER,
 			life.shizune.mistinn.client.shore.MistShadeModel::definition);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.MIST_SHADE, life.shizune.mistinn.client.shore.MistShadeRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.shore.GiltMothModel.LAYER,
+			life.shizune.mistinn.client.shore.GiltMothModel::definition);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.GILT_MOTH,
+			life.shizune.mistinn.client.shore.GiltMothRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.shore.RimeHermitModel.LAYER,
+			life.shizune.mistinn.client.shore.RimeHermitModel::definition);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.RIME_HERMIT,
+			life.shizune.mistinn.client.shore.RimeHermitRenderer::new);
 		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.terra.CrystalDrakeModel.LAYER,
 			life.shizune.mistinn.client.terra.CrystalDrakeModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.CRYSTAL_DRAKE,
