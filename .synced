@@ -4368,6 +4368,7 @@ src/main/resources/data/mistinn/tags/item/leggings.json
 src/main/resources/data/mistinn/tags/item/mist_pine_logs.json
 src/main/resources/data/mistinn/tags/item/repairs_hunter_gear.json
 src/main/resources/data/mistinn/tags/item/weapons.json
+src/main/resources/data/mistinn/worldgen/biome/rift_edge.json
 src/main/resources/data/mistinn/worldgen/biome/rift_open.json
 src/main/resources/data/mistinn/worldgen/biome/rift_scar.json
 src/main/resources/data/mistinn/worldgen/biome/terra_crown.json
