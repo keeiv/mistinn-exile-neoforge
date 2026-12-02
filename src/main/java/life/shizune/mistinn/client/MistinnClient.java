@@ -275,6 +275,10 @@ public class MistinnClient implements ClientModInitializer {
 			life.shizune.mistinn.client.terra.GateSentryModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.GATE_SENTRY,
 			life.shizune.mistinn.client.terra.GateSentryRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.rift.RiftChildModel.LAYER,
+			life.shizune.mistinn.client.rift.RiftChildModel::createBodyLayer);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.RIFT_CHILD,
+			life.shizune.mistinn.client.rift.RiftChildRenderer::new);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.PIRATE,
 			life.shizune.mistinn.client.naval.PirateRenderer::new);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.RUST_APOSTLE,
