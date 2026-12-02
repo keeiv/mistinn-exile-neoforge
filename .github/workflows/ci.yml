@@ -29,9 +29,9 @@ jobs:
       - name: In step with the Fabric side
         run: |
           python3 scripts/sync_from_fabric.py fabric
-          if ! git diff --quiet -- src .synced gradle.properties fabric.ref; then
+          if ! git diff --quiet -- src .synced gradle.properties fabric.ref README.md docs/README.en.md; then
             echo "::error::src/ is not what scripts/sync_from_fabric.py makes of the Fabric commit in fabric.ref. A synced file was edited here by hand (that belongs in the Fabric repository, or in the sync's PATCHES with its reason), or the sync script changed and was not run."
-            git diff --stat -- src .synced gradle.properties | tail -20
+            git diff --stat -- src .synced gradle.properties README.md docs/README.en.md | tail -20
             exit 1
           fi
           untracked="$(git ls-files --others --exclude-standard -- src)"
