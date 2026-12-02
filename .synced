@@ -186,6 +186,7 @@ src/main/java/life/shizune/mistinn/client/mixin/OwnHandHeightMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/OwnHandMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/PlayerInfoSkinMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/QuickWheelMouseMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/RecipeBookGridMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/RelayChatMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/RoomLoginMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/ScareSoundMixin.java
@@ -399,6 +400,7 @@ src/main/java/life/shizune/mistinn/grid/Area.java
 src/main/java/life/shizune/mistinn/grid/Carried.java
 src/main/java/life/shizune/mistinn/grid/GridActionPayload.java
 src/main/java/life/shizune/mistinn/grid/GridAmmo.java
+src/main/java/life/shizune/mistinn/grid/GridCrafting.java
 src/main/java/life/shizune/mistinn/grid/GridInventory.java
 src/main/java/life/shizune/mistinn/grid/GridLogic.java
 src/main/java/life/shizune/mistinn/grid/GridRules.java
@@ -440,6 +442,7 @@ src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java
 src/main/java/life/shizune/mistinn/mixin/GiantSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/HoglinWindupMixin.java
+src/main/java/life/shizune/mistinn/mixin/InventoryCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/InventoryMixin.java
 src/main/java/life/shizune/mistinn/mixin/ItemCodecMixin.java
 src/main/java/life/shizune/mistinn/mixin/ItemWearMixin.java
@@ -452,6 +455,7 @@ src/main/java/life/shizune/mistinn/mixin/MobEliteMixin.java
 src/main/java/life/shizune/mistinn/mixin/MobExecutionMixin.java
 src/main/java/life/shizune/mistinn/mixin/MobTargetsAccessor.java
 src/main/java/life/shizune/mistinn/mixin/MobWindupMixin.java
+src/main/java/life/shizune/mistinn/mixin/PlaceRecipeMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerBodyMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerCrawlMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerDodgeMixin.java
