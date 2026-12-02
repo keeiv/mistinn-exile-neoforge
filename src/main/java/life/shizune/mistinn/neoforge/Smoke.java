@@ -9,6 +9,7 @@ import life.shizune.mistinn.Mistinn;
 import life.shizune.mistinn.achievement.ApostleService;
 import life.shizune.mistinn.body.BodyService;
 import life.shizune.mistinn.client.compat.ShaderIds;
+import life.shizune.mistinn.edition.Edition;
 import life.shizune.mistinn.client.platform.BlockColorRegistry;
 import life.shizune.mistinn.client.platform.EntityRendererRegistry;
 import life.shizune.mistinn.client.platform.HudElementRegistry;
@@ -23,6 +24,7 @@ import life.shizune.mistinn.story.WorldMode;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -285,17 +287,42 @@ final class Smoke {
 		}
 	}
 
-	/** Whether a beach carries any of the mod's features (its wrecks and cairns). */
+	/**
+	 * Whether a beach carries the mod's features (its wrecks and cairns), the frostsilver edition's second round of
+	 * fog-bell stations among them; and whether the world is of this build's edition, frostsilver, with no golden bell in
+	 * the drop station at its spawn.
+	 */
 	private static @Nullable String features(final MinecraftServer server) {
+		if (Edition.of(server) != Edition.SILVER) {
+			return "a world this build made is " + Edition.of(server) + ", not frostsilver";
+		}
 		Holder<Biome> beach = server.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.BEACH);
+		boolean ours = false;
+		boolean frost = false;
 		for (HolderSet<PlacedFeature> stage : beach.value().getGenerationSettings().features()) {
 			for (Holder<PlacedFeature> feature : stage) {
-				if (feature.unwrapKey().map(key -> key.identifier().getNamespace().equals(Mistinn.MOD_ID)).orElse(false)) {
-					return null;
-				}
+				ours |= feature.unwrapKey().map(key -> key.identifier().getNamespace().equals(Mistinn.MOD_ID)).orElse(false);
+				frost |= feature.unwrapKey().map(key -> key.identifier().equals(Mistinn.id("bell_tower_frost"))).orElse(false);
 			}
 		}
-		return "no feature of the mod's is on a beach";
+		if (!ours) {
+			return "no feature of the mod's is on a beach";
+		}
+		if (!frost) {
+			return "the frostsilver fog-bell stations are not on a beach";
+		}
+		ServerLevel level = server.overworld();
+		BlockPos spawn = level.getRespawnData().pos();
+		int frostBells = 0;
+		for (BlockPos at : BlockPos.betweenClosed(spawn.offset(-12, -8, -12), spawn.offset(12, 8, 12))) {
+			BlockState state = level.getBlockState(at);
+			if (state.is(MistinnBlocks.GOLDEN_BELL)) {
+				return "a golden bell stands at a frostsilver world's spawn, at " + at.immutable();
+			}
+			frostBells += state.is(MistinnBlocks.FROST_BELL) ? 1 : 0;
+		}
+		Mistinn.LOGGER.info("[mistinn neoforge] smoke: a frostsilver world; {} frostsilver bell(s) at its spawn", frostBells);
+		return null;
 	}
 
 	/** Runs a check on the server's thread; a returned text is a failure. */

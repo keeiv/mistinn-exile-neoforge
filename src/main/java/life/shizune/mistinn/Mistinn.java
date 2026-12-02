@@ -46,6 +46,12 @@ public class Mistinn implements ModInitializer {
 		MistinnBlockEntities.init();
 		MistinnAttachments.init();
 		MistinnTab.init();
+		life.shizune.mistinn.net.Mnp.init();
+		life.shizune.mistinn.platform.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			life.shizune.mistinn.edition.Edition.remember(server);
+			life.shizune.mistinn.net.Atlas.dump();
+		});
+		life.shizune.mistinn.platform.ServerLifecycleEvents.SERVER_STOPPED.register(server -> life.shizune.mistinn.edition.Edition.forget());
 		GridActionPayload.register();
 		life.shizune.mistinn.stamina.RollService.register();
 		life.shizune.mistinn.medical.TreatmentService.register();
