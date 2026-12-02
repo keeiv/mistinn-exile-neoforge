@@ -35,6 +35,8 @@ It reads `../MistinnExile` by default, and:
 4. Lists the classes that register something as they load (`mistinn-neoforge/preload.json`): NeoForge only lets registries be written during its register events, so these are loaded then.
 5. Takes the version from the Fabric side's `gradle.properties`.
 
+`LICENSE`, `NOTICE` and `CREDITS.md` are copied word for word by the sync too, so the record of where every asset came from always matches the Fabric side; do not edit them here.
+
 The sync also records in `fabric.ref` which Fabric commit it came from. CI syncs from that same commit every time and fails if the result differs from what is committed, so the same code always gets the same answer. A daily check (`fabric-moved.yml`) goes red once the Fabric side's `main` has moved past it, as the reminder to open a pull request that syncs and commits.
 
 ## The platform layer

@@ -35,6 +35,8 @@ python scripts/sync_from_fabric.py [Fabric 倉庫的路徑]
 4. 列出「載入時就會註冊東西」的類別（`mistinn-neoforge/preload.json`）。NeoForge 只在註冊事件期間開放寫入登錄表，這些類別會在那時先載入。
 5. 版本號跟著 Fabric 版的 `gradle.properties`。
 
+`LICENSE`、`NOTICE`、`CREDITS.md` 也由同步原樣複製，素材的來源紀錄永遠和 Fabric 版一致，不要在這裡手改。
+
 同步也會在 `fabric.ref` 記下這次用的是 Fabric 版的哪一個提交。CI 每次都拉那一個提交重跑同步，結果和倉庫裡的內容不同就失敗，所以同一份程式永遠得到同一個答案。另外有一個每天跑的檢查（`fabric-moved.yml`），Fabric 版的 `main` 往前走了就會變紅，提醒這裡開一個 PR 跑同步並提交。
 
 ## platform 層

@@ -6,6 +6,7 @@
     "life.shizune.mistinn.domain.DomainService",
     "life.shizune.mistinn.elite.EliteService",
     "life.shizune.mistinn.enemy.ExecutionService",
+    "life.shizune.mistinn.enemy.Hunted",
     "life.shizune.mistinn.enemy.StaggerService",
     "life.shizune.mistinn.enemy.WindupService",
     "life.shizune.mistinn.epic.EpicHunts",
