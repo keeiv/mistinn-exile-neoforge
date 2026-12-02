@@ -174,6 +174,11 @@ def main():
     for name in ("LICENSE", "NOTICE", "CREDITS.md"):
         shutil.copyfile(os.path.join(FABRIC, name), os.path.join(HERE, name))
 
+    # and the READMEs, from the Gilded ones with this edition's own parts in place (scripts/readme_from_fabric.py)
+    readme = subprocess.run([sys.executable, os.path.join(HERE, "scripts", "readme_from_fabric.py"), FABRIC])
+    if readme.returncode != 0:
+        sys.exit(readme.returncode)
+
     # the Fabric commit this came from, for CI to sync from the same one
     head = subprocess.run(["git", "-C", FABRIC, "rev-parse", "HEAD"], capture_output=True, text=True)
     dirty = subprocess.run(["git", "-C", FABRIC, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True)

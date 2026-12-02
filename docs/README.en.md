@@ -11,12 +11,14 @@
   <sub>Frostsilver · NeoForge</sub>
 </h1>
 
-**A hunter sent from Rust Anchor Station enters the forbidden zone at the edge of the world.**
+**A hunter sent by Rust Anchor Station walks into the forbidden zone at the edge of the world.**
 
-**Mistinn: Exile - Frostsilver**, the other half of a pair with [Mistinn: Exile - Gilded](https://github.com/keeiv/mistinn-exile) (the Fabric build).<br>
-The same story and play, and the two connect to each other; a few pieces of gear and the look of the land are Frostsilver's own.
+A souls-like Minecraft Java mod: salt for currency, residue where you fall, bells to rest at,<br>
+damage by body part, gear in seven tiers, a grid inventory inspired by extraction shooters, and a keeper atop a lighthouse.
 
-<sub>Content note: the mod deals with body horror, psychological horror, suicide and self-harm, and has a few sudden scares; the main menu's Mistinn Settings choose how much of it is shown (full, normal, light).</sub>
+This is **Mistinn: Exile - Frostsilver**, Mistinn on NeoForge, one of a pair with [Mistinn: Exile - Gilded](https://github.com/keeiv/mistinn-exile) on Fabric; the two connect to each other.
+
+<sub>Content note: this mod contains body horror, psychological horror and heavy themes including suicide and self-harm, and a few sudden jump scares; the content level (Full, Standard, Gentle) can be chosen in Mistinn Settings on the title screen.</sub>
 
 [![CI](https://github.com/keeiv/mistinn-exile-neoforge/actions/workflows/ci.yml/badge.svg)](https://github.com/keeiv/mistinn-exile-neoforge/actions/workflows/ci.yml)
 ![Minecraft](https://img.shields.io/badge/minecraft-26.3-62B47A)
@@ -24,55 +26,837 @@ The same story and play, and the two connect to each other; a few pieces of gear
 ![Java](https://img.shields.io/badge/java-25-E76F00)
 ![License](https://img.shields.io/badge/license-AGPL--3.0--only-F99549)
 
+[MoriTeahouse](https://moriteahouse.shizune.life) ·
+[Features](#features) ·
+[Playing](#playing) ·
+[Phase 2 design](https://github.com/keeiv/mistinn-exile/blob/main/docs/phase2-design.md) (Chinese) ·
+[Phase 3 design](https://github.com/keeiv/mistinn-exile/blob/main/docs/phase3-design.md) (Chinese) ·
+[Phase 4 design](https://github.com/keeiv/mistinn-exile/blob/main/docs/phase4-design.md) (Chinese) ·
+[Phase 5 design](https://github.com/keeiv/mistinn-exile/blob/main/docs/phase5-design.md) (Chinese) ·
+[Contributing](CONTRIBUTING.en.md)
+
 </div>
 
-## What it is
+> [!IMPORTANT]
+> **The content level is the player's choice**
+>
+> - Nothing may go around the player's content level in any form, including hidden endings, special events, achievements and fourth-wall moments.
+> - The content warning screen and the content level settings must never contain any horror, deceptive interaction or unusual change.
 
-Mistinn: Exile is a souls-like mod for Minecraft Java: salt for money, residue where you fall, rest by the bells, damage taken limb by limb, gear in seven tiers, a grid inventory, and the keepers at the top of the lighthouses.
+![A hunter in the Rust God's Skull, Face and Scales, Bellkeeper greaves and iron boots, the Rust God's Harness on the chest and Reliquary on the back, with a netherite hammer, standing on a drop station platform at dusk](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/hunter.jpg)
 
-The full tour of the mod, its pictures and its story are in the [Fabric version's README](https://github.com/keeiv/mistinn-exile/blob/main/docs/README.en.md). This repository holds only what it takes to run the same mod on NeoForge.
+> [!NOTE]
+> This is a translation of the [Chinese README](../README.md), which remains the primary version. Pages marked (Chinese) are only available in Chinese for now.
 
-## What is different in Frostsilver
+## Contents
 
-As with two versions of one game, both hold the same blocks, items and creatures, and differ only in what can be come by where:
+- [Features](#features)
+- [Playing](#playing)
+- [Difficulty and Rust Anchor](#difficulty-and-rust-anchor)
+- [Story mode](#story-mode)
+- [An Epic Written](#an-epic-written)
+- [World and structures](#world-and-structures)
+- [Body parts](#body-parts)
+- [Vanilla monsters and executions](#vanilla-monsters-and-executions)
+- [Death and the end of the mission](#death-and-the-end-of-the-mission)
+- [Swings, stamina and rolls](#swings-stamina-and-rolls)
+- [The fog-shore lighthouse and the Snuffer](#the-fog-shore-lighthouse-and-the-snuffer)
+- [The fog-bell station and the Sunken Bell](#the-fog-bell-station-and-the-sunken-bell)
+- [The salt works and the Rust Wheel](#the-salt-works-and-the-rust-wheel)
+- [Stats and skills](#stats-and-skills)
+- [Achievements](#achievements)
+- [Controls](#controls)
+- [Tiers and gear](#tiers-and-gear)
+- [Grid inventory](#grid-inventory)
+- [How it differs from Gilded](#how-it-differs-from-gilded)
+- [How this repository works](#how-this-repository-works)
+- [Building from source](#building-from-source)
+- [What comes next](#what-comes-next)
+- [Contributing](#contributing)
+- [License](#license)
 
-- **Edition gear**: a Frostsilver hunter can forge the Tide-Bell Maul, the Mistwalker Spear, the Salt Fang and the Frost Arrow; the Sunken Bell Greatsword, the Anchor Blade, the Bell Lure and the Shock Arrow only a Gilded hunter can. This follows your own edition; what is made works in anyone's hands, and can be traded with Gilded hunters.
-- **The land**: a world made in Frostsilver holds frostsilver bells in place of golden ones, twice the fog-bell stations out at sea, and half the lighthouses.
-- **What the mist gives up**: what rises out of the shore's fog follows your own edition. Round a Frostsilver hunter there are more Mist Shades and fewer Lamp Thralls; every kind still comes.
-- **Playing together**: Frostsilver joins Gilded worlds and Gilded joins Frostsilver ones, and joining says which edition the world is first. The connection is the mod's own Mistinn Network Protocol; NeoForge only carries the bytes.
+## Features
+
+| Area | What it does |
+| --- | --- |
+| Salt | The currency. Defeating a hostile creature gives salt equal to its maximum health; others give a fifth (at least 1), and an elite that again for each of its affixes. Salt found in structures is worth 10 each when used. |
+| Residue and gravestones | When you fall, all the salt you carry becomes residue, and everything else you carry (gear, hotbar, pockets, chest rig and backpack; not the safe box) goes into the same gravestone instead of onto the ground; right-click it to take it all back. Fall again first and the old residue fades: the salt is lost and the things spill where the stone stood. |
+| Death scene | Killed by a creature, every other creature vanishes; the hunter drops to one knee, topples onto one side and turns to smoke. Other deaths are a plain fall. Then the mission ends: the cause, a line from Rust Anchor, and the choice to return or to rest. |
+| Story mode | Three roads. The Road of Rust is a prologue and five chapters with objectives, radio calls, tags left by the hunters before you, pixel-art story cards and in-world scenes, with a mission journal on `K`. Chapter 5's ending is yours to choose: send the Rust God's salt up to Rust Anchor, or throw it into the Mist Inn's fire. The other two are the Path of Longing and An Epic Written. |
+| Difficulty | Story and training worlds choose Easy, Normal or Rust Anchor. Rust Anchor feeds you only the station's twenty foods, makes weapons from outside hit soft and break fast, can cost you a limb, wears your gear down and takes four tenths of your salt when you fall, and sets creatures and keepers on you without mercy (shorter tells, blows twice as often, feints); the safe box is 3x3. See [Difficulty and Rust Anchor](#difficulty-and-rust-anchor). |
+| Hunter Training | An optional course for a new singleplayer world. Follow the instructor's radio, the glowing arrows and Rust Anchor's staff (report to Steelyard, the quartermaster, first; right-click staff to talk) through equipment, heavy blows, sprinting, rolling and sliding, reading a monster's windup, crossing the listening pen without a sound, medicine, crafting, the guide and your stats, the bell and residue, radio repair, and a keeper rehearsal (the lent slide, practice stat points and achievements earned in training are taken back when you leave), all at Rust Anchor Station, a base built over the sea round a giant anchor. Board the drop pod to choose Story or Free exploration. |
+| Path of Longing | The second road of Story mode, single-player only and very hard. You are a crystal tiller of a Terra highland: the elders say the lattice's end is the world's end, but you have heard there is a sea past the fog. Set out from the settlement of the highland nearest spawn with only a stone spear and bread: gather crystal dust, wake the hub, open an ancestors' ruin, hold a crystal tide, bring down the crown elder, and at last walk out of the highland to the sea. Always Rust Anchor difficulty (a tiller's food does not go damp). The fallen do not respawn: the next of the settlement walks on from the homestead, and a memorial lantern with the fallen one's name is set outside it, the row running from the hub out toward the highland's edge. The settlement has twelve; when all twelve have fallen, the way is cut. The top left always shows the chapter, the objective and how many have fallen, and `K` opens the way's record, with the chapters walked and the name of everyone who fell; everyone wears a crystal tiller's clothes, and the look changes when the way passes to the next. The prologue, the broken tower and the sea each have a pixel-art story card; reaching the sea, or the way being cut, has an end screen and music of its own, with the names of everyone who fell on the way. |
+| An Epic Written | The third road of Story mode. As No. 3412, the Rust Anchor's apostle, walk through the fog wall into the bounded land of Udasru: you wake in the best gear with enchanted weapons, and there are eight bell towers, the Bell Capital, towns, four beasts and four great bells, and twelve unsent letters, on the one difficulty made for the joy of the hunt, *Hunter*. Once it is written you can seal your gear in a pack and carry it to another world; see [An Epic Written](#an-epic-written). |
+| A tiller's gifts | On the Path of Longing each of the settlement's people has one strength and one flaw, the same for the same person every time in a world, shown at the top left and in the way's record. Strengths: **strong** (+15% attack), **swift** (+8% speed), **tough** (+3 armour), **handy** (+30% digging), **night-eyed** (sees in the dark). Flaws: **frail** (−12% attack), **clumsy** (−7% speed), **fumbling** (−25% digging), **fearful** (slows in the dark); a flaw never just undoes its own strength. Sneak and use the name sign under a fallen tiller's memorial lantern to take up their strength: one in a life, and it is gone when the way passes to the next. Guide page 53. |
+| Golden bells | Ring one to set your respawn point; the ring also restores you: every part whole (a lost limb stays lost), bleeding stopped and bones set, tourniquets and splints off, fed, the fire out, and every harmful status effect gone. Each bell cools for an hour of real time for each hunter apart, so teammates need not wait for you. The border world has no such metal, so they cannot be crafted. |
+| Body parts | Hearts are replaced by six parts (head, torso, both arms, both legs), 80 health each (up to 120 with constitution); three destroyed parts kill. Each part is protected only by the gear that covers it, and a destroyed one has lasting effects. |
+| Bleeding and broken bones | Blows can open a bleeding wound that slowly kills the part until a tourniquet stops it; falls, explosions and crushing blows can break a limb, which then works as if destroyed (a broken leg only dives) until surgery sets it; a splint holds it for a while. |
+| Medicine and repair | Potent injector, surgery kit, painkillers, tourniquet, splint, and tier III–VI armour and helmet repair kits; each takes a few seconds with its own motion and sounds, and a heavy hit or a roll breaks it off; those in the pockets or the rig can be used from the wheel (hold `R`). On Easy and Normal every hunter gets some medicine once per world (two tourniquets, a splint, painkillers and a potent injector); Rust Anchor gives none. |
+| Crafting | Every medical item, repair kit, piece of gear and weapon can be crafted or smithed, and the Hunter's Guide's Crafting bookmark shows every recipe with its grid and a description (in chapters: weapons, gear, medicine, repair kits, food and other; the contents page turns to each). Permanent golden bells are found in the world. Keepers drop the Rust God's salt block, an ingredient in tier VI gear. Redstone soil breeds redstone by itself: ripe every few minutes, it gives two or three to an empty hand, so mending the radio no longer means hunting for redstone. Small patches of grassy redstone soil lie here and there on the surface (red grains show between the blades from above), and dirt redstone soil in the dirt layers, both ripe when found; four dirt, a bone meal and an iron nugget also make two dirt redstone soil, and grassy soil dug without silk touch becomes the dirt kind. It is found only in chunks generated from now on, not in places an old world has already been. Weapons and helmets, body armour, leggings and boots take enchantments at the table or the anvil: weapons take Sharpness, Smite, Bane of Arthropods, Fire Aspect, Knockback and Looting, armour takes the protections and its own slot's enchantments, and all of them Unbreaking and Mending; heavy blows count Sharpness and Fire Aspect too. |
+| One-time bells | Fragile bells cast from gold ore (ore or raw gold) and an iron chain. Ringing one restores you too. Every hunter can have it remember them once; it calls each one it remembers back once, and breaks after the last of them. A bell that has rung drops nothing when broken. |
+| Minimap | Built in, north up; shows your heading, your bell and where you fell, pinned to the edge when off the map. |
+| Weapons | Six branches (blade, greatsword, spear, dagger, hammer, scythe) in five materials (wood, stone, iron, diamond, netherite), so there is something to fight with from day one; four named weapons: Anchor Blade, Sunken Bell Greatsword, Mistwalker Spear and Salt Fang; and five special weapons that only answer a hunter who has earned them: the Snuffer's Hook, the Mist-Lantern Staff, the Tide-Bell Maul, the Bell Clapper and the Rust Rim. Each has vanilla-style art and a held model, its own swing and hit sounds, and its own first- and third-person swing. |
+| Swings | Every blow has a wind-up, a strike, an overshoot and a recovery, and leaves a cut of vanilla-style pixel light where it lands, turned to the blow: the blade's diagonal, the greatsword's chop, the spear's line, the dagger's two crossing cuts, the hammer's sweep, the scythe's rising reap. Hold use to charge a **heavy blow** that hits everything in its reach. Third person twists and steps into it. In first person the view swings with the blow and jolts on a hit. |
+| Vanilla monsters | Their voices are built from CC0 recordings, lower and more savage; their movement and poses are remade for each rig. They stalk low once they have a hunter, and every melee blow has a windup you can see and hear, and roll away from. A hunter whose legs are both destroyed is executed: see [Vanilla monsters and executions](#vanilla-monsters-and-executions). |
+| Elites | Creatures that spawn of themselves are now and then elites: a golden name, gold dust about them, half again the life, and one to three affixes (Swift, Ironclad, Hulking, Bloodthirsty, Mistwalker, Volatile, Warchief). Commoner by night and far out; they pay more salt and may drop medical supplies. See [Elites](#elites). |
+| Fog tide | From a world's third night on, each night has about a 15% chance (10% on Easy, 25% at Rust Anchor): a bell tolls far off and the fog rolls in on every side and stays all night, the world ending twenty or thirty blocks off. Every 20 seconds one to three of the place's own creatures walk out of the dark 20 to 36 blocks from each hunter (none while 16 hostile creatures are already within 48 blocks), elites come twice as often and pirate landings twice as readily. At dawn it ebbs; a hunter who was there when it rose and never fell earns the achievement. With mob spawning turned off by game rule, nothing walks out. |
+| Stamina and rolls | Swings, sprints and rolls cost stamina. The legs determine how far a roll goes and the arms shape its motion. Badly injured legs can force a dive, whose landing strains the upper body. |
+| Guard and parry | With a weapon in hand, press `Z` to bring it across your body for 0.6 seconds, for 10 stamina, at most once a second. A melee blow from in front within the first 0.25 seconds is **parried**: nothing taken, the attacker staggers for a second and a half and is pushed back, 18 stamina comes back and the view jolts; later in the guard only half is stopped. Blows from behind, arrows and blasts get through. A boss's blows, such as a keeper's, the crown elder's or the rift herald's, are never stopped whole (three tenths still land through a parry), but a parry counts against a keeper as a full heavy blow, so three in a row throw it off balance as well. Guide page 54. |
+| Title screen | An original misty shore with a dead lighthouse: drifting fog, glinting water and a last ember in the lamp room. |
+| World map | The title menu's *World Map* is one cut through the world, scrolled top to bottom: the End, Rust Anchor Station on its sea and the water under it, the misty coast, the Nether. It opens on the station and sinks with the drop pod through the water to the coast while the way the story walks draws itself, stop by stop; a stop opens its chapter's story card and what the chapter asks. Far inland of the misty coast lies the Terra highland, which opens the Path of Longing's story cards once they have been seen. Chapters this computer has not reached yet stay in the fog, unless you choose to see everything. |
+| Pirates of the fog sea | Sail a boat far out, out of sight of land, for a while, and a horn sounds in the fog: the view drops to the water as a black-sailed pirate ship comes out of the fog, its name and its captain's come up, and the fight's music begins (space or Esc skips it); it heaves to nearby, broadside on, with a warning shot: boarders, marksmen, gunners and a captain on its deck. While a gunner lives the guns fire broadside after broadside (shot on an arc, a column of spray where it falls, boats smashed); a marksman's lock clicks before the shot, so move when you hear it. Ride out the guns, or row through them to the hull and climb its ladders. When the captain falls the ship is taken: the crew go over the side, the ship stays, the captain's chest is in the cabin at the stern (now and then with a treasure map) and the hold's barrels keep stores. The ◆ on the bar are the crew still standing. Every ship taken makes the next crews more and harder. If everyone in the fight leaves or falls, the ship and its crew wait where they are. |
+| Pirate landings | By night on the shore, pirates may row in and land: two or three boarders and a marksman, their boat left at the water's edge. At most once every two days for each hunter, and more of them as the fog sea grows wary. Beat them and the shore is held; at dawn, or if it drags on, the rest go back to the sea. |
+| Terra | Every world holds six Terra highlands 1200 to 3200 blocks from spawn (at least 1300 apart, never centred on sea or river; old worlds get them too), each 260 blocks across in radius (an old world's 180-block highlands grow out to 260, stopping short of any other domain), taking shape as their chunks load: the outer Crystal Vein Waste of grey-violet vein soil and vein stone, crystal outcrops and lattice outcrops, sparse growth; Cloudstair Valley within, of jade turf, jade grass and ferns, mist reeds by the water, wild crystal sprouts and mist pine woods; and at the heart the Lattice Crown, tall spires of lattice crystal and crystal clusters. On the side away from its settlement each highland holds the Mistmirror Lake: a lake some hundred blocks across, its water a block below the lowest of its shore, deepening toward the middle (11 blocks at most) over a bed of clay and gravel, sand near the shore; higher ground beside it is cut back to a bank sloping up from the water; tropical fish and squid live in it. On some seven in ten of these lakes a research ship of the crystal tillers lies at anchor in the middle (it comes once the lake's middle is dug and all of it is open water, old worlds' lakes too): a teal hull under a white deck and cabin, a laboratory aft with a bench, a brewing stand, a cartography table and crystal samples, a mast amidships, a sampling crane over the side, and a hold below reached by a ladder through a hatch; ladders up both sides at the gangways lead out of the water onto the deck. A lake whose middle loads only later is looked at again for its ship. Its crew of two researchers and two spear-carrying ship's wardens are neutral: come within 16 blocks and they wave you off, and they leave you be so long as you stay off the ship; set foot aboard and the whole crew set down their work and close in on you (the researchers barehanded, the wardens with spears) for five minutes. Fighting back once they have turned on you does not count as harming the tillers. The ship is richly stocked: the laboratory's chest always holds a detector, with crystal cores, lattice chips, resonance forks, potent injectors, painkillers, whetstones and plenty of crystal grit; the hold's chests and barrel carry blast, frost and shock arrows, medical supplies, crystal cores, iron, gold, diamonds and food, and one chest a piece of tier IV or V gear besides. Each ring and the lake have their own sky, fog and water, and the name shows as you walk in. The trees there become mist pines; only natural terrain changes, and nothing within 6 blocks of a block entity. The Mistmirror Lake is dug into old worlds' already loaded Terra chunks too, and more strictly still: a chunk a hunter has spent half an hour near is left whole; nothing within 6 blocks of a block entity is touched (a dungeon deep under the lake does not count); and any column holding a single block the land did not grow (anything but earth, stone, ore, sand, the highland's own ground, plants, trees and water; stripped wood, a bare log with no crown on it and leaves set down by hand all count as someone's) is left exactly as it is with the ground 4 blocks round it, so a dug-out or an earthen hut with a torch, a bench, a bed or a door in it is never touched. Wherever the water would stand against open air (a cave, a low gap in the shore, ground left as it was), that column is filled with sand instead, so it never spills later. The crowns of trees whose trunks went with the ground fall in time, as leaves do. Twenty new blocks: four vein stone make four vein stone bricks and four bricks four polished vein stone (or the stonecutter cuts it to either), and vein stone serves as cobblestone and cobbled deepslate do for stone tools, the furnace and the brewing stand, mist pine logs make planks, and the planks everything wood makes (stairs, slabs, fences and gates, doors, trapdoors, buttons, pressure plates, signs, hanging signs, boats and chest boats; an axe strips the bark), jade grass sometimes drops crystal sprouts, and sprouts planted on farmland or jade turf bear crystal grit. Crystal drakes keep the skies over the valley and the crown: wyverns of living crystal, few of them (no more than one comes of itself within 80 blocks of another), that circle high and stoop to bite (as one stoops, a shriek of crystal sounds by its quarry and its shadow spreads and darkens round their feet; a bite does not throw you into the air), then hang low a moment beating their wings before they climb away, when a blade can reach them; with no flesh they shrug off poison and falls, shots, arrows and spears do 0.7 times their damage and greatswords and hammers 1.3 times; left alone they come down to rest and rise when someone comes; shattered they leave crystal grit, and a hunter's kill a crystal core one time in four. The valley's slopes are stepped into terraces every 3 blocks (built up, never cut down, their faces walled in vein stone bricks, some steps flooded as paddies, and here and there a spring welling out of a face and falling to the step below, more often the taller the face). At each Terra's very heart is a crown elder's nest (a dais two steps high with eight spokes of lattice, ringed a way off by nine tall lattice spires leaning out, the ground between left open), and there it lives: it takes the air when a hunter comes within 96 blocks, 2.2 times a drake's size with 320 health and a boss bar; it rings the ground round its quarry with five circles of light before the lattice erupts there, and calls two drakes when half spent, then fights in its nest and in the air by turns (20 seconds down, 15 up): on the ground it coils and sweeps its tail through 6.5 blocks round it, or lowers its head, paws the ground and charges in a straight line; a charge that ends against a spire, the dais or a cliff stuns it for 4 seconds, and it takes half again as much harm meanwhile; it leaves 8 to 14 crystal grit, 3 to 5 crystal cores and a piece of tier V gear, and the crown grows another three days later. Crystal lizards keep to the ground of the vein waste (fewer in the valley): in threes, day or night (one pack to 48 blocks, no more than two within 128), lying flat and still on the stone like an outcrop until someone comes within 7 blocks or one is struck, when the whole pack springs; each bite wears 4 more durability off every piece of armour the bitten one has on; lifeless and cracked by heavy blows as the drakes are, they leave 1 or 2 crystal grit, and the tillers' wardens fight them too. Jade-horn antelopes graze the valley's jade turf (fewer in the vein waste): antelopes with two horns of jade crystal, in herds of two to four, and when one is struck the whole herd bolts; they follow a hunter holding jade grass, and two fed it have a fawn; brought down they leave 1 to 3 leather and 1 or 2 raw mutton, and one time in four a crystal grit. The valley also keeps crystal sheep, whose fleece grows clusters of crystal: shorn they give 1 to 3 crystal grit (now and then a lattice chip) and grow it back grazing on jade turf; struck, one lowers its head and rams you a while; jade grass leads them and two fed it have a lamb. Land sharks swim through the soil of the valley and the vein waste, only a crystal fin showing as they cut a furrow; they leave you alone until struck, then hunt whoever struck them (the others near with them), bursting out of the ground to bite and diving back; under the ground a blow does only four tenths, so strike as they leap; they leave 2 to 4 leather and raw cod. These animals come to old worlds too: once a highland's chunk has its ground turned it is stocked once for its ring (only on the highland's own turf or soil, never right beside a hunter or near a block entity), and once more whenever animals are added. At night slow curtains of the lattice's light hang over the highlands, jade at their foot fading to a pale violet, gone with the dawn. The highlands have their own music (strings and crystal chimes) and air (highland wind, a crystal hum, now and then crystal touching crystal), which take over from the usual music as you walk in; fighting a crown elder (within 40 blocks of it, or 72 once it is wounded) brings in its own fight music (driving cellos, brass and crystal chimes). |
+| Crystal tillers and homesteads | Every Terra valley holds a settlement of crystal tillers, built whole once the ground round it has loaded and turned (and never where someone's block entities stand): a round deck plaza; the hub core on a stepped plinth braced on four sides, under a finned hub spire; three relay pylons, each a four-legged base, a lattice mast and a head hung with ceramic insulators, with crystal cables laid along the deck to the hub; a workshop (with a workbench inside for mending gear; ribbed wall panels with vents, chamfered corner posts, windows with sills and shades, a canopy and sign over the door, a fan unit on its roof, hazard plates before its door), a crystal refinery, a crystal field with its water channel, cargo crates. When the hub wakes, the spire, the pylons, the cables, the refinery, the turrets, the roof fan and the workshop's windows, corner strips and canopy light with it. The eighteen facility blocks are like bedrock: they cannot be broken, blown up or pushed, and have no recipe and no drop. Its people are the keeper of trade (homeward chips, food, leather, medicine and tier IV gear for crystal grit and cores; buys rift shards), a warden with a spear (who fights monsters and drakes that come near) and two tillers. Harm any of them and the whole settlement holds it against you for five minutes: the warden attacks and the keeper will not trade. Use three crystal cores on the hub core and it wakes: the settlement becomes every hunter's homestead. They keep the day: by day the tillers tend the crystal field from its sides, working along its rows, the warden walks the deck's edge and the keeper stays by the hub; at dusk they gather round the hub; at night the tillers and the keeper rest in the workshop while the warden watches by the hub; a crystal squall sends all of them in, and in a crystal tide only the warden stays out to fight. Talk to them at dusk or at night and they speak of the day's end. |
+| Homestead works | Once its hub wakes, the homestead works. **Refinery**: use it with crystal grit in hand (or empty-handed to load all you carry), up to 32; every 8 grit becomes a crystal core in about two minutes, and the cores (up to 8) are taken by using it empty-handed; its stack smokes while it works. **Workshop bench**: hold worn gear and use the bench to mend it whole for crystal grit, more the more worn it is (6 at the most). Guide page 51. |
+| Homestead defence | In a crystal tide a woken homestead helps hold: its three relay pylons discharge every two seconds at the nearest of the tide's creatures within 10 blocks, slowing it for three seconds; at the homestead's second step two crystal turrets rise on the deck and fire every second and a half at the nearest within 14, harder. They thin a tide but never stop it: holding it is still the hunters' work. Guide page 52. |
+| The tillers' tools | The tillers' trading elder sells two tools besides. The crystal whetstone (2 for 4 crystal grit): used for 1.6 seconds, it leaves an edge of grit on your blade, and for 3 minutes your melee blows on crystal drakes, lizards and the crown elder are not turned by their facets (spears and fists no longer ×0.7) and deal ×1.15 on top (greatswords' and hammers' ×1.3 included); shots and arrows are not helped. The resonance fork (1 crystal core, 64 uses): struck, it makes every crystal drake and lizard within 40 blocks glow for 10 seconds, even lizards lying still on the stone; each strike wears 1, and it rests 10 seconds between. |
+| Lizard companions | A crouching hunter does not wake a lizard lying still until within 1.5 blocks (7 standing). Use crystal grit on one lying still: one is spent, and one time in three it is tamed; otherwise the pack springs. A hunter may keep 3. A tamed lizard never takes a player for its quarry and its own hunter's blows pass it by; more than 10 blocks from its hunter it follows, more than 28 it slips to their side; it bites whatever its hunter fights or is hurt by, and hostile creatures within 12 blocks of them; while its hunter stands about it lies in wait, and springs at a hostile creature within 7 blocks. Crouch and use an empty hand on it to have it stay (lying still where it is), again to have it follow; grit used on it mends 8. Marking an enemy with G sends its hunter's companions within 32 blocks at it (even one told to stay), and those keeping with the hunter within 16 blocks come along when they take the way home. Its hunter hears when it falls. The tillers' wardens, slide kicks, salt bombs and bell lures do not take a companion for an enemy, and it does not count toward a fog tide's crowd. |
+| Crystal squalls | While a hunter is in a Terra highland, a crystal squall now and then gathers over it (one second in 1500, and not for at least 15 minutes after the last): 10 seconds of turning wind and ringing crystal, then 90 to 120 seconds of squall. Meanwhile any hunter with open sky over their head is cut by its grit every 2 seconds (1.05 on easy, 1.5 on normal, 2.4 on Rust Anchor; armour counts, no knockback, no blocking it), and their helmet wears 1 more point; under a roof, a facility deck, leaves or a ledge they are safe. Every 3 seconds, two times in three, 1 or 2 crystal grit come down in the open 4 to 10 blocks from each hunter, one time in 12 a lattice chip instead. The highland's drakes are stirred up by it and stoop twice as often. A pale cyan haze comes over the view, grit streams down wherever the sky is open, and the crystal rings and the wind gusts all round. It never comes of itself on an automated test world. |
+| Finding the places of change | For any player: `/terra` says which way and how far the nearest Terra highland lies and where its heart is, whether its crown elder is in its nest (or how long until another grows), and whether its homestead is woken, its step and where its hub is; `/terra list` lists every highland by distance; `/rift` gives the nearest sky rift hanging open and the nearest rift scar (a sealed one); `/eco` gives both at once. Overworld only. |
+| Vein ruins | A chunk of a Terra's outer vein waste has one chance in 40 of holding the stump of an old lattice tower (all of it inside that one chunk): a broken 5×5 floor of vein stone, four pillar stumps 1 to 4 blocks high, a lattice core 4 to 7 high still standing (a crystal cluster on top), a fallen lattice beam, and a chest in the middle. The chest always holds 3 to 8 crystal grit, and one more of a crystal core, 1 or 2 lattice chips, 2 crystal whetstones, a potent injector or a resonance fork, and one time in four a piece of tier III or IV light or heavy body armour or a backpack. Three crystal lizards lie among the rubble, still as stone. |
+| Crystal tides | Some nights a lit homestead is besieged by the crystal tide: as night falls, each homestead with a hunter within 48 blocks of its hub rolls once (15% on easy, 25% on normal, 40% on Rust Anchor; not in its first half day, and never of itself on a training or automated test world). 15 seconds of warning (the crystal fields ring), then three waves come up out of the ground 24 to 36 blocks from the hub: 4, 5 and 6 crystal lizards (one more each for every hunter past the first), and 1 and 2 crystal drakes with the second and third; they go straight for the nearest hunter, and the tillers' wardens fight them too. Each wave comes when the last is down (or after a minute regardless). Hold all three and every hunter within 64 blocks of the hub has 300 salt and a crystal core; at dawn whatever is left crumbles back into the ground, as it does if everyone stays more than 96 blocks off for 30 seconds. |
+| A homestead grows | Give a woken hub more crystal cores and its homestead grows three steps (3, 5 and 8 cores in turn). Step 1: every morning its fields send 3 crystal grit to the hub (it holds up to 32), taken with an empty hand on the hub; step 2: a second tiller warden, and 5 grit a day; step 3: the way home to this homestead closes for half as long after, and the thanks for holding it against a crystal tide (salt and cores) are doubled. An empty hand on the hub tells its step and what the next takes. |
+| Expeditions (search, fight, get out) | Once one of Terra's commissions is done, a keeper's board always offers an expedition to Terra Dam (story and free worlds). Take it, stand by the hub and set out: whoever is still by the hub ten seconds later goes too, into the dam the forebears left, a map of its own: a dry riverbed, three maintenance corridors inside the dam, the sluice control room, the crest and the intake tower in the reservoir. Each hunter has twenty minutes; hold a way out (at the spillway or on the tower's roof) for thirty seconds to come home to the hub, while crystal lizards come at you in growing waves; whoever is still inside when the time is up falls, and their things wait in a gravestone until the map is next reset. What lives there is stronger than outside, the control room has elite guards, and no block breaks. In the control room and the intake tower a gate sentry the forebears left kneels at its post, woken by a noise, someone too near (creeping, you may come closer) or a blow; it is slow to walk and slow to turn, raises both fists and slams them down when you are close (they stick fast after, and then its front turns nothing), and kept off it hisses steam and charges straight (into a wall, it is stuck); its copper front takes 0.35 of a blow, the crystal on its back 2.5 times; holding the spillway, one walks in with the fourth wave. Containers are searched one thing at a time: like a grid pack, at first you see only how much room each thing takes, and the bigger and finer, the longer it takes; things come out, nothing goes back in. The forebears' salvage found there (tiers N to VI, eighteen pieces, 1×1 to 4×2) sells at the board for salt, but will not go in the safe box. The control room's safe always holds a relic, the gate cassette: bring it home and show it to the elder at the board, who takes it for three crystal cores and, the first time, tells you what it was. The corridors inside the dam have steam vents in their walls: with the sluices rusted shut the pressure has nowhere to go, and now and then a vent hisses and breathes out wisps for two seconds, then blasts steam across the corridor, scalding whoever stands in it, hunter or creature, and throwing them along it. Getting out alive does the commission. Once four commissions are done, the board also offers an expedition to the Transit Station: a mountaintop above the clouds, from where the forebears meant to go up into the sky. You come in at the rail's terminus and walk the raised rail north to the control building, with three launch pads, a broken lift shaft and the antenna spire about it; the ways out are the first pad (crystal lizards come up out of the ground, and a gate sentry walks in with the second and fourth waves) or the lift shaft's roof (far and high, where drakes come). It is harder than the dam: more lizards, two elites on the second pad, three gate sentries and three drakes circling the spire, and fuller containers; the control room's safe always holds a second relic, the launch key, which the elder takes for three crystal cores as well. Now and then one of the power lines run in the ground from the control building to the pads surges: it sparks and crackles for two seconds, then whoever stands on it is struck in the legs and slowed, a creature as much as a hunter, so a lizard can be led onto one. The air above the clouds is thin: stamina comes back at three quarters the rate there. Once eight commissions are done, the last expedition opens: the Edge of Shi-da's Rift. When the craft went up from the station the sky tore, and Shi-da's observatory was dragged up after it and dropped back, broken into islands floating over the void, the tear right overhead. You come in at the south end of the lowest island, the foundation; two ways climb north: west over two islands, the last bridge broken a block wide (jump it), or east without a jump; both meet on the hub island under the observatory, and a long stair climbs from there to the observatory itself, the highest piece. Every edge you can walk to has a parapet chest high; only the broken bridge's gap is open to the void. Rift walkers stand about the islands, packs of rift hounds keep the east way's high island and the hub, and an elite rift herald keeps the observatory. The ways out are the ring walk on the foundation's east side (walkers climb up over the edge, and hounds from the third wave) or the observatory's deck (hounds come up the long stair, and on the fourth wave a herald comes down out of the tear). The safe by the sky lens always holds the third relic, Shi-da's notebook; show the elder all three and you have What the Forebears Left. The first hunter to set foot on the observatory brings the Child of the Rift down out of the tear: it hangs over the observatory's deck by a tether of crystal, and blows struck close only half get through. It marks red rings underfoot and a moment later shards of the tear fall into them (step out); it spreads its arms, its core brightening, then drags everyone near towards itself (the parapet holds, and crouching you are dragged a third as far; while it lives, holding the deck's way out you may be dragged out of it and start the count again, so bring it down first, or crouch when its arms spread); spent after the pull, it sinks to the deck with its ribs open on its core for a few seconds, and then blows struck close land twice as hard; come too close and it cuts with its blades. Wounded past half, its tether cracks: it calls two rift hounds down out of the tear (once), and works faster after, with more rings. Brought down, it leaves rift shards, crystal cores and the forebears' salvage. |
+| Terra's commissions | The elder of a woken homestead has work for hunters (story and free worlds). Right-click the elder for its board: three commissions, filled again each morning: a hunt (crystal lizards, crystal drakes, rift hounds, and with enough trust a crown elder), a delivery (crystal grit, rift shards, crystal cores, handed in from your hand to the one who asked, in parts if you like) or a guard (the night after you take it a crystal tide comes for certain; hold it and it is done). One at a time, within three days; letting one go costs nothing, and death does not lose it; once taken it shows under the objective in the top-left corner. Done, it pays salt (a hunt or a guard a crystal core too) and the tillers of the whole world trust the hunters one more; from trust 2 the elder also sells crystal cores, tier V gear and flares. If the elder falls, a warden or another tiller keeps the board; settlements not yet woken, the Path of Longing and the training ground give none. |
+| The map and the way home | M opens your map: the land you have seen, remembered on your computer for each world (kept in the config folder), with you, your homesteads, the tillers' settlements you have seen, the parts of Terra you have walked, open sky rifts and their scars, a standing bounty and a supply barrel marked; the wheel zooms about the pointer and a drag moves it. Click a homestead to go: from one homestead to another you arrive at once and free; from the wild you stand still for 8 seconds and spend a homeward chip, and moving or being hurt breaks it. Not while down, helping someone up or dragging them, or within 10 seconds of being hurt; two minutes before the next journey. |
+| Sky rifts | From a world's fourth day, once a day at a random moment (Easy 20%, Normal 30%, Rust Anchor 45%), the sky tears open over land at least 96 and at most 192 blocks from the hunters: a rift some 150 blocks long hangs high above, and within 40 blocks under it the sky turns vermilion, the water blood red, and the ground sears outward from the middle into crimson scab and scorched stone, sprouting rift crystal and blood thorn (only natural terrain changes, and nothing within 6 blocks of a chest or any other block entity). When a hunter comes within 48 blocks, three waves of rift walkers fall out, the last led by the rift herald (a boss bar; it drags hunters in and marks three lightning strikes round them; at half health it roars and throws back everyone within 6 blocks, and from then on the rift strikes in a line of seven running out from its feet to its quarry, one after another, and every ten seconds or so it tears a rift behind its quarry and steps out of it 0.7 seconds later); when all are down the rift seals, paying 600 salt to every hunter there and 400 more and a piece of tier III to V gear to the herald's killer. From the second wave on a pack of rift hounds comes down too: scorched hounds lit from inside through their cracks, that ring their quarry 5 blocks off, and only the one round at its side or back (beyond 55 degrees of where it looks) crouches and lunges, one at a time; the one faced does not lunge, though it will if kept waiting too long, and standing against one gets you bitten. The last wave's hounds (and about one pack in five of those that come of themselves on a scar) run behind a rift alpha: 45% bigger, 70 health, a harder bite and a red name; every 7 to 11 seconds it stops and howls, the hounds after the same quarry within 24 blocks quicken for 5 seconds, and the two farthest apart round the ring leap at once, whichever way the quarry faces; bring the alpha down and the pack turns and runs for 10 seconds, and it leaves 2 or 3 rift shards and, one time in four, a piece of tier III or IV gear. At night, with nothing to hunt, the hounds of a scar now and then howl, heard far off. The ground stays a rift scar for good, where rift walkers and packs of hounds spawn at night. A rift left alone widens 8 blocks every dawn (to 64) and lets walkers or hounds out; a world holds 12 scars, after which new rifts tear old ones open again. Under an open rift a driving fight score plays; a sealed rift's scar has a slow lament of its own. |
+| Rift beacon | Made of 5 rift shards, a crystal core and an iron ingot (the shards round the core, the iron beneath). Held up for 3 seconds, it tears a sky rift open somewhere off by the same rules as one coming of itself (on land 96 to 192 blocks from every hunter), and from there all goes as usual: three waves, the herald, the reward for sealing it. Overworld only; it does not answer while another rift hangs open, on Peaceful or in a training world, and is not spent when there is nowhere to tear. |
+| Lost camps | On ground a sky rift has seared, a chunk has one chance in 25 of holding a camp of hunters who went before (all of it inside that one chunk): two charred posts and a fallen ridge pole, a cold campfire, and a barrel left behind, crimson moss over it. The barrel always holds 20 to 60 salt, and two more of a tourniquet, a splint, painkillers, 1 or 2 salt bombs, a flare, 1 to 3 rift shards or a potent injector, and three times in ten a piece of tier III or IV light or heavy body armour or a backpack. |
+| Supply drops | The guide's Supply tab orders from the anchor station for salt: tourniquets, a splint, painkillers, a potent injector, a surgery kit, paper cartridges, salt bombs, flares, a bell lure, a tier III armour and helmet repair kits and the night-vision goggles, 50 to 600 salt each. One order at a time; half a minute to a minute later a barrel comes down trailing smoke and fire on open ground 8 to 16 blocks from the hunter, and the minimap marks it until it is emptied or for two minutes; where there is no room to stand it, what it held lands loose instead, and nothing is ever built over. The landing is heard 32 blocks off, and whatever is near comes to look. |
+| Bounties | From a world's second day, about a third of mornings bring a bounty: an elite of three affixes and twice the life, unafraid of the sun, 150 to 300 blocks from a hunter; the chat gives the way and the distance and the minimap marks it with a red cross. It shows when a hunter comes within 48 blocks. Its killer is paid 800 salt and every hunter within 32 blocks 400, and it leaves a piece of tier III or IV gear; unclaimed, it is withdrawn after three days. |
+| Throwables | A salt bomb bursts where it lands: creatures within 4 blocks are staggered and their windups broken off, but it is loud and draws others; a flare burns half a minute, lighting the ground and showing creatures within 16 blocks through the fog; a bell lure rings ten seconds, drawing idle creatures within 20 blocks. Crafted at the table, one a second. |
+| Special arrows | Three arrows, for bow or crossbow: the blast arrow (gunpowder, paper and four arrows make four) bursts where it strikes, hurting and throwing what is near, breaking no block; the frost arrow (two snowballs and four arrows) leaves its mark badly slowed and shivering for 4 seconds; the shock arrow (a copper ingot, redstone and four arrows) does 2 more and jolts the hand: its weapon flies out and must be picked up (great foes like the keepers keep their grip). About one skeleton in seven carries one kind: its arrowhead wisps its colour as it draws (red-brown, ice blue, yellow), it looses slower and wider, and is rocked back a moment after; brought down, it may leave a few. |
+| Detector | A headset of the natives' survey gear, worn over the upper face (no armour). Right-click with an empty hand at nothing that answers and you reach up and touch it: for 4 minutes the iron, gold, lapis, redstone, emerald, diamond, crystal vein ore and ancient debris within 24 blocks are outlined along their edges, each kind in its own colour, through stone, until dug. Rests 5 minutes between touches; 5 uses. Found in the laboratory of the research ships on the Mistmirror Lakes. |
+| Night-vision goggles | Cheap twin-tube goggles worn over the upper face, upper face armour +2, and the only cheaply made piece of tier VI (2 string, an iron ingot, 2 blue stained glass panes and a redstone; the recipe unlocks with your first redstone). Right-click with an empty hand at nothing that answers and you reach up and flick the switch (a tube whining up as they come on, winding down as they go off): while they are on the world goes dim but stays readable (the sky and the fog darken with it, and the edge of the view a little), and every creature you can see within 96 blocks shows white, its armour and what it holds not drawn, and so do torches, lanterns, fires, campfires, lit furnaces and the like; one behind a wall stays hidden. No time limit, and a held button flicks them only once; others see your lenses lit. Only blows to the upper face wear them (160 of them), and taken off they switch off. Hold right-click for about a second (a ring of ticks round the crosshair fills as you hold) and they push into the stalking mode for 15 seconds: the rim of the view darkens, scan lines drift down, ice-blue brackets mark the corners and the time left runs down along the top; your steps make no sound, you move three tenths quicker, creatures do not hear your swings, rolls or sprints, and none notices you even close by (one already after you loses you, one you strike fights back; the great ones, the keepers and the crown elder, still see you); meanwhile your blows on creatures and theirs on you are doubled. You are not hidden: others see you and your lit lenses. Each use costs 10 durability and the tube needs a minute to cool after. The station sells them too, for 150 salt. **Burst and flash-blind**: goggles worn through by a blow on the face burst there (sparks, smoke, an electric pop and breaking glass) and the flash burns into the eyes: two minutes flash-blind. A white flash, then a black view in which only the edges of the still world near you float up in white lines (a wall's corner, the seams of the ground, a block's ridges, fainter further off, none behind a wall; turn and the lines catch up a beat late, like an afterimage), and a ringing in the ears. The bleached eyes answer only to a straight, still edge, and a living thing has none and is never quite still even standing, so no creature or player can be seen; nor the minimap, the other hunters' panel, markers, pings or a boss's bar. Open your pack and nothing in it shows: each kind of thing is felt for in turn while it is open (as long as a search in a cache takes), and once felt you know that kind; some cannot be told by feel and show as a black question mark on the plainest tier's colour. What has not been told cannot be taken, moved or thrown, and shows as a question mark on the quick-use wheel too. Over the last 20 seconds sight comes back. It looks the same with or without a shader pack. |
+| Mouth armour plate | A tier III plate of hardened steel buckled over the chin, worn over the lower face: lower face armour +3, 240 durability (2 string, 3 iron ingots and a leather; the recipe unlocks with your first iron ingot). A raised breathing ridge down its middle, guards round both sides of the jaw, a thin strap round the back of the head that a helmet hides. Worn with the night-vision goggles, the detector or the dockhand goggle mask. |
+| Counters | Things answer one another, so think before you use them: goggles that are on, looking at a burning flare, go white and wear their tube (worn through, they burst on your face as under a blow); firing a gun with them on, the muzzle flash whitens your own view a moment; a flare's light shows up a stalking hunter, and so does a flashbang a creature throws; a flash scorches a detector's plate, so the ores it showed go and it shows nothing for a minute; a salt bomb smothers a flare burning within 4 blocks. A target frozen stiff shatters under a blast arrow, hurt the more and thawed, and takes half again from a shock arrow; heavy body armour carries the transit station's surges half again as hard; behind a mouth armour plate stamina comes back a tenth slower. |
+| Flintlock and pistol | Taken from pirates (a captain always carries a pistol, a marksman now and then leaves a musket, the captain's chest may hold one). Hold use to raise and aim, let go to fire one paper cartridge; the musket reaches further and hits harder, the pistol comes up quicker. Paper cartridges: paper, gunpowder and an iron nugget make three; they are taken from the hotbar, the offhand, or the pockets, rig and backpack. |
+| Hunter's Guide | Placed in your hotbar the first time you join. A guide screen of its own: fifty-seven pages on the world, the mission, the rules and what you hunt, the stats, the skill tree, the recipes, supply, the bestiary and the achievements. |
+| Bestiary | The guide's Bestiary bookmark keeps twenty creatures: the shore's, the three keepers, the pirates, the rift's, Terra's, and the zombies, skeletons, spiders, creepers and others found everywhere. Once one strikes you, you strike it or it winds up at you, its name, a picture that turns after the pointer, and what it is are written down; one brought down tells its **weakness**, five its **tell** (a boss such as a keeper, the crown elder or the rift herald tells everything at once). Hunters within 24 blocks share the count. Old worlds fill in the bosses already brought down from the achievements earned. |
+| Achievements | Seventy-two of them (five hidden), from the first hunt, a monster down with each of the six branches and three hit by one heavy blow, to bringing down the Snuffer, the Sunken Bell and the Rust Wheel, taking a pirate ship, holding the shore, bringing down an elite of three affixes, the story's two endings, the end of the Path of Longing, and every step of An Epic Written. The game's toast shows at the top right and some salt is paid; they are kept on six tabs of the advancements screen: the hunt, the mist shore, survival, afar, the Path of Longing and An Epic Written. See [Achievements](#achievements). |
+| World and structures | You always start at a broken or counterfeit drop station; drop stations, salt cairns, anchor wrecks and mist watchposts with supplies are scattered across the world. |
+| Tiers | N and I–VI; names show as "◆ name" in the tier colour, and inventory cells sit on the tier colour. |
+| Gear | A helmet, mask, body armour, chest rig and backpack per tier, plus leggings and boots from N to V, and two more lines beside them, light (helmet, armour, pack) and heavy (helmet, armour, rig, pack): see [Light and heavy lines](#light-and-heavy-lines); each with its own durability, protection, capacity, layout and a two-line story. |
+| Grid inventory | Four pockets, the chest rig's and backpack's grids, and a safe box kept through death. Every item takes a footprint by kind and can be rotated. Packs, rigs and some medical supplies have sprites drawn for their footprints. Packs and rigs also show on the body; each of the seven rigs is built after its own icon: a bandolier with its row of cartridges, the dockworker's canvas belt, the tide patrol's upright pouches and signal-lamp pouch, the anchor guard's brass-snapped square pouches, the mist walker's long pouches and document pouch, the bell keepers' full vest with a small bell on every pouch flap, and the rust god's ribs, all worn over a chestplate; looking down through your own eyes, the straps over the shoulders stay out of the way. Survival and adventure use the mod's own inventory screen and seal off the 27 vanilla slots. |
+| Fog-shore lighthouses | Dead lighthouses on the coast; the lamp room at the top is held by the first keeper, **the Snuffer**, whose every move strikes a set part of the body. The fight has its own music, which turns more frantic in its dark half. |
+| Fog-bell stations | Bell towers on reefs in the shallows off the misty shore, held by the second keeper, **the Sunken Bell**. Each toll of its bell rolls a ring out along the floor and thickens the mist by a layer; a fully charged heavy blow rings its own bell and thins the mist again. See [The fog-bell station and the Sunken Bell](#the-fog-bell-station-and-the-sunken-bell). |
+| Salt works | Dead salt works inland, held by the third keeper, **the Rust Wheel**. It rolls and rams, faster with every run; its front is iron, its back is its weak spot, and a pillar in its way leaves it stuck. See [The salt works and the Rust Wheel](#the-salt-works-and-the-rust-wheel). |
+| Stats and skills | Bring back a keeper's rust god salt to learn the **slide**, the first major skill, on the guide's skills page; after that, salt buys strength, speed, constitution and intellect a point at a time. See [Stats and skills](#stats-and-skills). |
+| Languages | Taiwanese Traditional Chinese, British English and Japanese, each written and polished line by line; American English, Simplified Chinese and Hong Kong Traditional Chinese are derived from them and checked over. |
+
+| | |
+| --- | --- |
+| ![A Terra highland at noon: a crystal tillers' settlement in Cloudstair Valley, its deck plaza, hub spire, three relay pylons and workshop, a crystal drake circling far off](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/terra-settlement.jpg) | ![The homestead woken, at night: the hub, the pylons and the workshop alight with crystal, the crystal field and a turret at the deck's edge](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/terra-homestead-night.jpg) |
+| ![The Edge of Shi-da's Rift: the observatory's broken islands floating over a sea of cloud, the west way's bridge climbing from the foundation, rift light glowing under the islands beyond](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/rift-edge-west.jpg) | ![The long stair from the hub up to the observatory, Shi-da's sky lens at the top and the tear in the sky overhead](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/rift-edge-stair.jpg) |
+
+### Weapons
+
+Each of the six branches has its own swing, footprint and feel; the material sets damage, durability and tier.
+
+| Branch | Swing | Attacks per second | Reach | Footprint | Recipe (`X` material, `#` stick, `.` empty) |
+| --- | --- | --- | --- | --- | --- |
+| Blade | Diagonal slash, upper right to lower left | 1.6 | 3 | 1×3 | `..X` / `.X.` / `#..` |
+| Greatsword | Raised over the shoulder, then brought down | 0.7 | 3.5 | 1×4 | `.XX` / `.XX` / `#..` |
+| Spear | Draw back, then thrust | 1.1 | 4 | 1×4 | `..X` / `.#X` / `#..` |
+| Dagger | Two crossing cuts in one swing | 2.6 | 2.6 | 1×2 | `X` / `#` |
+| Hammer | Wound up at the side, then swept across; extra knockback | 0.8 | 3 | 2×3 | `XXX` / `XXX` / `.#.` |
+| Scythe | Two-handed, reaped up from lower left to upper right | 1.0 | 3.8 | 2×4 | `XXX` / `..#` / `.#.` |
+
+| Material | Tier | Durability | Blade | Greatsword | Spear | Dagger | Hammer | Scythe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Wood | N | 59 | 4 | 7 | 4.5 | 2.5 | 6 | 5.5 |
+| Stone | N | 131 | 5 | 8 | 5.5 | 3.5 | 7 | 6.5 |
+| Iron | I | 250 | 6 | 9 | 6.5 | 4.5 | 8 | 7.5 |
+| Diamond | IV | 1561 | 7 | 10 | 7.5 | 5.5 | 9 | 8.5 |
+| Netherite | V | 2031 | 8 | 11 | 8.5 | 6.5 | 10 | 9.5 |
+
+Materials match vanilla tools (any planks, cobblestone-like stones, iron ingots, diamonds); netherite weapons are upgraded from diamond ones at a smithing table. Named weapons:
+
+| Weapon | Swing | Damage | Attacks per second | Reach |
+| --- | --- | --- | --- | --- |
+| Anchor Blade | Diagonal slash, upper right to lower left | 7 | 1.6 | 3 |
+| Sunken Bell Greatsword | Raised over the shoulder, then brought down; tolls on hit | 12 | 0.7 | 3.5 |
+| Mistwalker Spear | Draw back, then thrust | 8 | 1.1 | 4.5 |
+| Salt Fang | Two crossing cuts in one swing | 5 | 2.6 | 2.6 |
+
+Damage is the tooltip value (including the 1 point of a bare hand).
+
+### Special weapons
+
+Four special weapons only answer a hunter who meets their requirements. Short of them, the weapon hits at half strength, swings slowly and gives no heavy blow; its tooltip lists the requirements, green when met and red when not.
+
+| Weapon | Branch | Requires | Special heavy blow | Found |
+| --- | --- | --- | --- | --- |
+| Snuffer's Hook | Scythe (8 damage) | The Snuffer brought down, strength 3 | After the reap, the farthest foe it caught is hooked to your feet and its attack broken off | Dropped by the Snuffer |
+| Mist-Lantern Staff | Spear (6 damage) | Intellect 4 | The lantern bursts ahead: everything within 3.5 blocks is hurt and set alight, for (6 + intellect) × (1 + the charge) | `..L` / `.#.` / `#..` (L soul lantern) |
+| Tide-Bell Maul | Hammer (13 damage) | Strength 5, constitution 3 | The bell tolls: everything within 4.5 blocks all around is thrown up | `IBI` / `.#.` / `.#.` (I iron block, B bell) |
+| Bell Clapper | Hammer (11 damage) | The Sunken Bell brought down, strength 4 | Rung back: a full blow rings out all round and breaks off every windup within 6 blocks, struck or not | Dropped by the Sunken Bell |
+| Rust Rim | Greatsword (12 damage) | The Rust Wheel brought down, constitution 4 | Rolling on: a full blow rolls you on some six blocks, running over everything in the path (six tenths of the blow each) and throwing it aside; a wall stops you, dazed for two seconds | Dropped by the Rust Wheel |
 
 ## Playing
 
-1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.3 (26.3.0.118 or later).
-2. Download `mistinn-neoforge-<version>.jar` from [Releases](https://github.com/keeiv/mistinn-exile-neoforge/releases) into the game folder's `mods`.
-3. Start the game. The server and every player need the same version.
+The Mistinn Launcher installs Gilded only for now; install Frostsilver with the launcher you like:
 
-The Mistinn launcher installs the Fabric version only; use the launcher you like for this one.
+1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.3 (26.3.0.118 or newer); it needs Java 25.
+2. Download `mistinn-neoforge-<version>.jar` from [Releases](https://github.com/keeiv/mistinn-exile-neoforge/releases) and put it in the game folder's `mods`.
+3. Enter a survival world. The server and every player need the same version of Mistinn (Gilded or Frostsilver alike).
 
-## How it differs from the Fabric version
+### Gilded and Frostsilver
 
-The mod does not. What the loader changes:
+Mistinn comes as a pair of editions, like two versions of one game: this NeoForge build is **Mistinn: Exile - Frostsilver**, the [Fabric build](https://github.com/keeiv/mistinn-exile) is **Mistinn: Exile - Gilded**. Both hold the same blocks, items and creatures, the same story and play; they differ only in what can be come by where:
 
-| | Fabric version | NeoForge version |
+- **Edition gear**: a Frostsilver hunter can forge the tide's, the mist's and the frost's gear (the Tide-Bell Maul, the Mistwalker Spear, the Salt Fang, the Frost Arrow), a Gilded hunter the bell's and the anchor's (the Sunken Bell Greatsword, the Anchor Blade, the Bell Lure, the Shock Arrow). This follows your own edition, not the world's; what is made works in anyone's hands, so hunters of the two trade what the other cannot make.
+- **The land**: a world remembers the edition it was made in, and what is raised on it follows that edition. A world made in Frostsilver holds frostsilver bells in place of golden ones, twice the fog-bell stations out at sea, and half the lighthouses.
+- **What the mist gives up**: what rises out of the shore's fog follows your own edition. Round a Frostsilver hunter there are more Mist Shades and fewer Lamp Thralls; every kind still comes.
+- **Playing together**: the two connect to each other, and joining a world of the other edition says which it is first. The connection is the mod's own Mistinn Network Protocol: NeoForge and Fabric only carry the bytes, and who may come in and how the state is kept in step is the mod's decision; when the two sides' protocol, mod version or content do not match, the join screen says exactly what differs.
+- **Saves**: worlds are not yet shared between the two.
+
+### Shaders
+
+The mod's shader compatibility is here too: with Iris installed, the mod's blocks, boats and handheld lights are matched to the nearest vanilla ones in the shader pack. But 26.3's Iris 1.11.7 for NeoForge takes only Sodium 0.9.2, which does not start on NeoForge 26.3.0.118, so shaders on Frostsilver wait for a newer Iris. Sodium 0.9.3 on its own works.
+
+### Playing with friends
+
+The host enters a Story or Free exploration world, presses Esc, and chooses **World & Multiplayer → Open Room**. An invite code starting with `MIST-` appears; **Copy Invite** puts it on the clipboard to send to friends. Friends paste it into **Multiplayer → Join with Invite** in game and go into the room. The host can close the room from the same screen, and the world stays on their computer.
+
+- **No router setup**: the room is opened to the internet through the public relay of [e4mc](https://modrinth.com/mod/e4mc) (MIT licence); on Frostsilver, put the NeoForge build of e4mc in `mods` yourself. The relay is run by e4mc's author, and the game's connection passes through it.
+- **Offline accounts can join**: only people with the invite get in. Each time the room opens it gets a new invite, and old ones stop working once it closes. A guest whose name is already in the room is turned away.
+- **Same version**: everyone needs the same Mistinn version; the join screen says so when they differ.
+- **Skins**: the skin set in the launcher is shown to everyone in the room.
+- **Three at most**: a world takes three hunters at most; a fourth is turned away at the door with a message saying so.
+- **Growing together**: major skills (the ones a rust god salt unlocks, such as the slide) belong to the whole team: when one hunter learns one, everyone has it, those who join later included. Minor skills and salt are still each hunter's own. Major skills already learned in an old world are handed to the others the next time they arrive.
+- **No friendly fire**: the first time a world is loaded, friendly fire is turned off (old worlds too); the host can turn it back on with `/gamerule pvp true`.
+- **Knowing who is who**: every hunter's name has a colour of its own (name tag, chat, player list), and the minimap marks the others in the same colour, pinned to its edge when they are far.
+- **Marker beacons**: a torch, an iron ingot and a stick in a column make two. Plant one to mark a place: everyone's minimap draws it, and looking its way shows its name and distance over it (within a thousand blocks). Name it at an anvil; it takes its planter's colour, and a dye right-clicked onto it changes the colour. A world keeps 64; past that the oldest goes.
+- **Marks for the team**: press `G` to mark what is under the crosshair, up to 160 blocks off. On a creature the mark rides on it and reads Enemy; on a thing on the ground, Item. The whole team sees it in your colour with how far it is and who made it, blinking on the minimap too, for twelve seconds; when it is out of view a small pointer round the crosshair shows which way. Three each at most.
+- **One story for the team**: in story mode the objective is the team's. When any hunter completes one (the salt, a place reached, the radio mended, the delivery, a keeper down, the bell rung…), everyone moves on together and gets the same lines and cards: those near see the whole scene, those far off get the lines, and the full-screen card waits until they are out of a fight. A hunter who joins late or was away catches up the moment they arrive. Everyone keeps their own copy of the tags under the cairns.
+- **The team panel**: under the minimap, every other hunter: a square in their colour before their name, a health bar under it (blinking below a third), and to the right an arrow toward them, turned with your view, and how far. A teammate who is down shows in blinking red with the seconds they have before they bleed out; one in another world (the Nether, say) says so.
+- **Where a blow came from**: hit by a creature, an arrow or a blast, a red arc lights round the crosshair on the side it came from and fades within a second and a half; a fall, fire or hunger, which come from nowhere in particular, show nothing. Alone too.
+- **Downed and rescued**: while a teammate is still standing, a killing blow puts you down instead (doubled over the wound you drop to your knees, then go over onto your back, a hand pressed to it, breathing hard, looking about for help and now and then raising an arm): you cannot move, fight or use anything, and creatures and keepers leave you be. Without help you bleed out in a minute, and every hit you take on the ground costs ten seconds of it (at most once a second). A teammate beside you **holds F** to bring you back where you lie (down on both knees at your side, both hands pressing on the wound, while you turn your head to them), or **presses H** to drag you along (H again lets go; the one dragging bends into the pull with the left hand reached back, the one dragged lies head toward them holding on, heels trailing); either takes ten seconds, and every part comes back to at least a quarter of its ceiling. Alone, with everyone down, at a finisher's last blow, in the void or with `/kill` you still die outright. Log out while down and you are still down when you come back. The keys can be changed under Mistinn in the controls.
+- **Update notes**: when an update changes how an old world plays, those who played it before read a line per change in the chat the next time they arrive, once; the last line says to press T and scroll up to read them all.
+- **When the relay cannot be reached**: the screen switches to a direct connection. Enter an address your friends can reach (a public IP, hostname or virtual LAN address). For a public IPv4 connection, forward the TCP port (default `25565`) to the host computer and allow it through the firewall. [Minecraft Java multiplayer help](https://help.minecraft.net/hc/en-us/articles/32899741198989)
+
+Story worlds remember whether the keeper has fallen and the salt block has been turned in. Friends who join later can continue their own objectives when they reach those steps.
+
+## Difficulty and Rust Anchor
+
+The Road of Rust and Hunter Training ask how hard the world will be when you create it; Normal is the default. Free exploration created on its own does not ask and is always Normal; the Path of Longing offers Rust Anchor alone; An Epic Written offers *Hunter* alone, made for the joy of the hunt; boarding the drop pod after Hunter Training, for Story or Free exploration, keeps the difficulty chosen for the course (it is kept with the world).
+
+| | Easy | Normal | Rust Anchor | Hunter (An Epic Written) |
+| --- | --- | --- | --- | --- |
+| Damage taken | x0.7 | x1 | x1.25 | x0.5 |
+| Chance of bleeding and broken bones | x0.5 | x1 | x1.5 | x0.3 |
+| Bleeding speed | x0.75 | x1 | x1.5 | x0.5 |
+| Natural healing | twice as fast | as before | half as fast | two and a half times as fast |
+| Hunger | x0.8 | x1 | x1.25 | x0.6 |
+
+**Rust Anchor** also lives by the station's rules:
+
+- **Station food only**:
+  - Vanilla food turns into red-named Damp Food the moment it is in your hands; each one eaten takes a drumstick off the hunger bar for good, down to four, and the lost ones are drawn mouldy. Cake cannot be eaten.
+  - Animals and catches drop pig, beef and mutton fat, sinew, chicken scraps and fish offal instead; cook them, or make hardtack, kelp cake, drippings porridge, bone broth, offal soup and mushroom mash.
+  - Crates hold ration biscuits and rusted cans. All twenty foods exist on every difficulty.
+- **Weapons from outside**: vanilla weapons (netherite aside) hit for half and wear 2.5 times as fast; the station's own hit 5% harder and wear 1.15 times as fast.
+- **Lost limbs**:
+  - A destroyed arm or leg struck hard again, a blow that goes clean through, or a limb left to rot under a tourniquet may be lost for good, until death.
+  - A lost leg takes the sprint, the jump, the roll and the slide; with both gone you crawl.
+  - Without your working arm you cannot dig or strike; a lost hand holds nothing, and two-handed things cannot be used.
+- **When you fall**: the gear you carried loses six tenths of its durability (never below one point), four tenths of your salt is lost, and you wake with half your health and 10 hunger.
+- **Safe box**: grows to 3x3.
+- **Creatures without mercy**:
+  - Windups are about half as long (a zombie's 7 ticks become 4).
+  - About three in ten are feints: the creature stops halfway, then strikes from a very short second windup. About one in four is held a few ticks longer, to catch a hunter who rolled on the beat.
+  - Melee blows come twice as often, every half second; skeletons shoot nearly twice as fast.
+  - Three of a pack go in at once instead of two, your noises carry half as far again, and hostile creatures run 15% faster and follow you further.
+- **Keepers without mercy**:
+  - Their tells run half as fast again, their recoveries nearly twice as fast, and their blows faster too.
+  - They see what you do almost at once and think again on the move twice as often.
+  - They feint and hold their blows more, with a longer hold besides.
+  - It takes four heavy blows in a row to rock one, and they come after you faster.
+- On the training ground, lost limbs and the heavier death do not apply.
+
+## Story mode
+
+When creating a new world from the world list, choose **Story**, **Free exploration** or **Hunter Training**. Free exploration has no mission and otherwise plays the same. Story mode holds three roads: **the Road of Rust**, **the Path of Longing** and **An Epic Written** (see [An Epic Written](#an-epic-written)). The Road of Rust has the prologue, *The Drop*, chapter 1, *Lights Out*, chapter 2, *The Salt Road*, chapter 3, *The Sunken Bell*, chapter 4, *The Salt Works*, and chapter 5, *The Anchor*, whose ending is yours to choose.
+
+Hunter Training creates a save with standard survival settings and sends you to Rust Anchor Station, a base built over the sea round a giant anchor standing slanted in the water. You wake in the barracks. The docks, the market and mess, the forge, the drill yard, the infirmary, the workshop, the archive, the bell tower and memorial wall, the radio room and the lamp hall spread over three decks, quieter the higher you go, with the drop crane alone at the top by the fog. Fifteen staff keep their posts: right-click them to talk and ask questions, and they call out as you pass; dock hands carry cargo up and down the quay, and Helm speaks over the station speakers now and then; near the forge you hear the hammer, and on the quay barrels, chains and water against the boats. Fall into the sea and you are fished out onto the nearest deck. At the end of the course the whole station gathers on the drop platform to see your bunkmate, number 3411, go down first. Then walk into the drop pod and press the console button to take your seat, and choose where to deploy in the same save: the station bell rings three times, with every ring there are fewer people on the deck, and the screen goes dark. Practice salt and gear stay at the range.
+
+![Rust Anchor Station at dusk: the giant anchor slanted in the sea, the three decks round it and the drop crane at the edge of the fog](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/rust-anchor-station.jpg)
+
+- **Guaranteed places**: a new story world builds an intact drop station about 150 to 240 blocks from spawn, looking for flat land first. It searches from the station for a beach to build the lighthouse on, or uses open ground farther out if it finds no beach.
+- **Objectives**: shown in the top-left corner with a hint and the distance, lit up when they change. The amber diamond on the minimap is where to go.
+- **The radio**: the drop station's radio has burned out. Mend it by using it with 4 redstone, and Helm, Rust Anchor's operator, starts calling; the lines appear as typed subtitles.
+- **Story cards**: chapters open and close on full-screen pixel art; click to continue, `Esc` to skip.
+- **Scenes**: when the Snuffer or the Sunken Bell falls, or the Rust Wheel stops, black bars close in and the view leaves you to circle it while it says its last words; `Esc` skips.
+- **The salt road**: after chapter 1, the first night you are out under the sky a bell sounds three times through the fog. The story builds a fog-bell station out the other way from the lighthouse, with three salt cairns on the way; under each lies an earlier hunter's tag with the last words they left.
+- **The answer**: after you ring the fog-bell station's bell, Rust Anchor lowers a supply pod onto the way inland, and its radio sends you on to a salt works. The pod and the salt works are built the first time the story gets there, so a hunter whose old save waits for word from Rust Anchor picks up chapter 4 on entering the world.
+- **Two endings**: once the Rust Wheel stops, go back to a drop station's radio. Helm asks for the Rust God's salt; number 3401 cuts in and asks you to keep it and bring it to an inn in the mist, the Mist Inn. Right-click the radio with the salt to send it up in the pod: the ending *The Anchor*. Throw it into the Mist Inn's fire: the ending *Mist Inn*. Whichever comes first is how the world ends, the same for everyone in it; the world goes on afterwards. The Mist Inn is built the first time the story reaches chapter 5.
+- **Mission journal** (`K`): the objectives so far and every call you have heard.
+
+| Chapter | Objectives |
+| --- | --- |
+| Prologue: The Drop | Gather 10 salt → find an intact drop station → repair its radio |
+| Chapter 1: Lights Out | Reach the fog-shore lighthouse → rest at the bell by its door → climb to the lamp room → bring down the Snuffer → hand the Rust God's salt block in at a drop station |
+| Chapter 2: The Salt Road | Listen for the bell at night → find the three salt cairns → go to the fog-bell station |
+| Chapter 3: The Sunken Bell | Rest at the fog-bell station's golden bell → climb to the belfry → bring down the Sunken Bell → ring the station's bell |
+| Chapter 4: The Salt Works | Find the pod that came down → go to the salt works → rest at the bell by its gate → walk into the wheel's yard → stop the Rust Wheel |
+| Chapter 5: The Anchor | Hear from Rust Anchor → send the salt, or keep it (the ending *The Anchor* or *Mist Inn*) |
+
+## An Epic Written
+
+The third road of Story mode. You are hunter No. 3412, the Rust Anchor's apostle, the one behind the thirteen falls; this time the hands are yours. There is one difficulty, *Hunter*. Confirm it and the screen goes dark, a heartbeat sounds, and the name of Udasru rises out of it. In this save, the menus' buttons click with a sound of their own.
+
+- **Udasru**: a whole bounded land, 4000×4000 blocks, made by a world type of its own, its ground drawn from a hand-made map. The sea and the fog shore lie to the south; north of the fog wall, the anchor hills, the bell plains and the Bell Capital at the centre; to the west the white salt flats a dried-up bay left behind, the salt marsh and Sunken Bell Bay; to the northwest the old mist woods, where the mountains hold the fog in; to the north the frost ridge, the world's spine; to the northeast the iron-rich rust wastes; to the east the crystal highland where the tillers live. Rivers run from the ridge's snowmelt into the Mirror Lake and on to the sea. Fifteen biomes of its own, each with its own sky, fog and water. Out of the fog, the first time you come into each part of the land its name rises across the middle of the screen with a line beneath, and a far bell sounds.
+- **And the forbidden zone**: Rust Anchor calls all of Udasru the forbidden zone and tells its hunters there is nothing in it. In truth the fog covers only the southern coast; north of the fog wall the land is alive. Where the fog came from, and why the bells must keep ringing, the keeper of the first bell tower will tell you. In this save the guide is the Great Library's copy: the page that elsewhere reads "The Zone: north of the fog wall there is nothing", its lower half torn away, here tells of Udasru and the whole land.
+- **You wake in the best of everything**: at the Mist Inn, in the best mod gear for every slot (helmet, armour, leggings, boots, mask, rig, backpack), a netherite weapon of each of the six kinds, a bow and three kinds of element arrows, all enchanted, and every skill learned. The land is wide: by the inn's door an old horse waits, tame to you and saddled.
+- **Hunter**: see the table under [Difficulty and Rust Anchor](#difficulty-and-rust-anchor). No limb is ever lost; a fall leaves no gravestone and takes nothing, and you wake at the last bell tower you rang (the Mist Inn before any). Marked monsters come more often, and the beasts guarding the bells have twice the health; the Snuffer, the Rust Wheel and the crystal elder also stand 1.6 times as tall (the Sunken Bell, under the great bell's lip, keeps its size).
+- **Where to go**: the top left says what the tale asks now, with a yellow line under it for which way and how far; the places it names are yellow dots on the minimap and the map (`M`), pinned to the edge when far off. While the four great bells are sought, the dots mark the beasts still standing, then each one's great bell once it falls.
+- **Eight bell towers**: climb one and ring its bell, and its name rises across the screen and the land around it is drawn on the map (`M`); from then on, click that tower on the map and its bell carries you there.
+- **The Bell Capital**: a royal city walled in white stone, with four gates, a market, a tea house and a field of stelae, the tallest bell tower in the land at its heart, the great library to the east and the palace to the north. Out in the land are towns such as the bell port and the rust forge town. People in the streets greet you, and you can talk to them with right-click; every building is new to this land, none taken from the fog shore.
+- **Four beasts, four great bells**: the Sunken Bell in the salt lake's temple, the Snuffer in the lighthouse in the woods, the Rust Wheel in the great forge yard, the crystal elder on the crown peak. Bring one down, then ring the great bell it guarded, in any order. Once two have rung, the sky east of the capital tears open, and the capital needs you back.
+- **Big game**: once the first tower has rung, out in the wild country of the bell plains, the anchor hills, the salt flats and marsh, the old woods, the frost ridge or the rust wastes, the land now and then sends a great quarry after you: one of that country's creatures grown huge and hard to bring down, an elite of two titles with a name and a bar of its own. A far bell rings as it comes, and you are told which way it is and how far. One at a time; not brought down within ten minutes, it wanders off. Bringing it down pays 400 salt, and the land rests a while before the next. None comes near the capital, the towns, the Mist Inn, the fog shore or the beasts' grounds, nor while the capital is held, the crown is open or the Helm stands.
+- **The Anchor's Crown**: when all five bells have rung, the southern sea draws back and the giant anchor chain lies from the fog shore out into the sea. Follow it to its end and you meet the voice that called your number over every radio. The last page's title is yours to write.
+- **Twelve unsent letters**: hidden at the tops of the bell towers, in the great library and in three towns, letters No. 3412 wrote and never sent. Right-click to read; find them all for a few more words.
+- **Music**: the open land, the capital, the hunt, the Anchor's Crown and the ending each have an orchestral piece of their own; near a beast, once it rouses, the music turns to the hunt. The pieces come round to their start without a seam, and one fades out before the next begins, never two at once.
+- **Hunters who come late**: one who joins once the tale is past the fog wall does not wake at the far inn: they come in before the rung tower nearest the others, an old horse tied beside them, and wake there after a fall.
+- **The Epic's Pack**: once the tale is written, the guide gains a *The Epic's Pack* button and you are given a Pack Seal: seal what you wear and the weapons and bow in your hotbar. In another single-player world of your own (the Road of Rust or Free exploration), open the guide to take them out a piece at a time. Only the mod's gear and weapons and a bow can travel; the pack is kept in this computer's game folder, one at a time, and sealing again replaces it.
+- **The epic's achievements**: the advancements screen gains an *An Epic Written* tab, eleven achievements from waking (*The First Line*) to writing the title (*An Epic Written*). Sealing the pack seals these in with it; in a world where the pack can be opened, they are recorded as you come in. See [Achievements](#achievements).
+
+## World and structures
+
+Rust Anchor drops its hunters into the zone from beyond the edge. Where you wake is not a real drop station but one of two: a long-abandoned **broken drop station**, or a **counterfeit drop station** someone built in Rust Anchor's image. You always start on its platform, never inside a wall, with a *Hunter's Guide* in your hotbar.
+
+| Structure | Where | What it holds |
+| --- | --- | --- |
+| Drop station | On land, uncommon | A one-time bell; a supply barrel with stone and iron weapons, rations and tier I–II gear |
+| Salt cairn | Beaches and badlands | A chest on top: salt, quartz, low-tier backpacks, sometimes a Salt Fang |
+| Anchor wreck | Beaches | A huge anchor half sunk in the sand, a chest buried beside it: iron weapons, tier I–III armour, sometimes an Anchor Blade |
+| Mist watchpost | On land, rare | The lookout's chest at the top: iron and diamond weapons, tier II–IV gear, sometimes a Mistwalker Spear or a one-time bell |
+
+| | |
+| --- | --- |
+| ![An intact drop station on the plains at dusk](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/drop-station.jpg) | ![A mist watchpost at the forest's edge](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/watchpost.jpg) |
+| ![An anchor wreck half sunk in a beach at dawn](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/anchor-wreck.jpg) | ![A salt cairn in the badlands](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/salt-cairn.jpg) |
+
+**Footsteps and landings**: on stone, wood, grass, gravel, sand, snow, wool and metal (35 kinds of block in all), steps and landings from a height are Kenney's CC0 recordings reworked, so you can hear what you walk on; hunters and monsters alike.
+
+**Acoustics**: sound is heard as the place makes it. A stone cave rings long, a timber room briefly, a woollen one hardly at all, the open barely; a far cliff answers on its own. A sound behind a wall comes dull and low, duller the thicker the wall, but finds its way round doorways and corners. After a blast close by your ears ring and the whole world sounds muffled for a while before it comes back; a blast behind a wall is only a thud. Monsters hear you by the same rules: crouched behind a stone wall you are all but silent, a closed door takes some of it, and sound leaks out through a doorway. Switch it off with Acoustics in Mistinn Settings (monsters' hearing stays as it is); on a sound device that cannot do it, nothing changes.
+
+**Wind**: the wind follows how open the place is: strong on a hilltop, over a lake and up high, stronger in rain and storm; weaker under trees, only a dull moan through the walls indoors, and gone deep in a cave. Where the place has its own wind (the Terra highlands, the shore mist) it keeps back, so the two never pile up. It follows the Ambient volume slider.
+
+**Carried light**: without a shader pack, a lantern, torch or flare in the hand lights the ground round you and moves with you, and walls stop its light; so does one in a creature's hand. Switch it off with Carried Light in Mistinn Settings; with a shader pack the pack does it.
+
+**Light gives you away; the dark hides you if you keep low**: where the place is dark of itself in a world with a sky (the open at night, a cave; what you carry does not count), crouched with no light in hand, creatures notice you from only four tenths of their usual reach (walking upright you are seen as ever; the Nether and the End give no such cover); with a lantern, torch or flare in hand you are seen as ever, and creatures further off that can see you (about 24 blocks for a lantern) come to look at the light. Seeing your way or staying hidden: the choice is yours. The night-vision goggles' stalking mode hides the light too.
+
+**Pressure**: when creatures have you as their mark, you start to hear your own heart: the more of them and the nearer, the louder and quicker it beats, and the edges of the view darken a little with each beat. Badly hurt, you hear it with nothing after you. Hunted hardest, the world's sounds dull as though heard down a tunnel (with the acoustics on). The calm music (the game's own, the Terra highlands', the Mist Inn's morning and the like) gives way to your heart too, down to a quarter; the music of a fight (a keeper, a naval battle, an expedition's extraction) plays on. Once they lose you or fall, it ebbs slowly away and the music comes back. Switch it off with Pressure in Mistinn Settings.
+
+**Breath in the cold**: where it is cold enough to snow, and anywhere cool at night, whatever breathes is seen to: every few seconds a small puff of pale mist at the mouth, drifting off ahead. It comes quicker on the run, and your own quicker still while you are hunted. The dead that walk do not breathe, so a figure in the snow with no breath about it is one to be wary of. The Particles setting thins it as it does every other.
+
+## Body parts
+
+![The lamp room at night: the Snuffer's lantern burns cold blue, the lamp stands lit again](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/snuffer-dark.jpg)
+
+| Part | Health | Protected by |
+| --- | --- | --- |
+| Head (with the face) | 80 | Crown: helmet; upper face (eyes and brow) and lower face (mouth and jaw): what each wears |
+| Torso | 80 | Body armour |
+| Left and right arm | 80 each | Nothing |
+| Left and right leg | 80 each | Leggings and boots |
+
+- **Death**: any three parts destroyed. Damage to a destroyed part spreads, weakened, over the others, so you cannot become unkillable.
+- **Where hits land**: by height and direction. High from the front is the face, from behind the crown; the middle is the torso or the arm on that side; low is the leg on that side. Falls land on both legs, drowning and starving on the torso, fire and explosions over the whole body.
+- **Recovery**: living parts that are no longer losing blood mend slowly while your food is at 6 or more. Potions and golden apples mend the most hurt living parts first. A surgery kit brings back one destroyed part at a time.
+- **Destroyed parts**: legs slow you and cut your jump; arms weaken blows, attack speed and mining; the torso makes you hungry faster; the head darkens the edges of your view and stops the minimap.
+- **HUD**: a small figure where the hearts were, each part green to red by its health; a bleeding part flashes red, a broken one shows a crack, and tourniquets and splints show too. The inventory lists each part's wounds and the time left on them.
+
+### Bleeding and broken bones
+
+| Wound | From | What it does | What to do |
+| --- | --- | --- | --- |
+| Bleeding | Creatures' blows, arrows | The part loses 0.5 a second until it is destroyed, and does not mend by itself | A **tourniquet** stops it. After 3 minutes under a tourniquet, the part starts to die. Only a surgery kit takes it off |
+| Broken bone (arms and legs) | Falls, explosions, very heavy blows | The limb works as if destroyed before it is: a broken leg cannot roll, only dive, and slows you; a broken arm weakens blows and mining | A **splint** holds it for 4 minutes, then it is broken again; a **surgery kit** sets it |
+
+- A **surgery kit** treats one part at a time, in order of priority: destroyed parts, broken bones, tourniquets, then bleeding. A destroyed part comes back with 24 health.
+- **Painkillers** temporarily suppress the effects of destroyed parts.
+
+## Vanilla monsters and executions
+
+| | |
+| --- | --- |
+| ![At sunset on the grass by a drop station, a husk twists the hunter's arm up behind their back and bends to bite the shoulder](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/execution-grapple.jpg) | ![A warden has slammed the hunter into the ground and bends over them, fists swinging](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/execution-fist-slam.jpg) |
+| ![A ravager has thrown the hunter down on the grass and bites into their belly, shaking them](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/execution-charge.jpg) | ![An enderman holds the hunter's head in both hands and lifts them off the ground, about to break the neck](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/execution-neck-twist.jpg) |
+| ![A skeleton stands with its bow drawn and looses an arrow at the hunter kneeling across from it](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/execution-headshot.jpg) | ![The mission-end screen after an execution: the word executed in crimson, and below it the heart bitten open with a knife in it](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/mission-end-execution.jpg) |
+
+- **Hearing and smell**: what a hunter does makes noise. A hostile monster nearby with nothing to chase freezes, turns its head toward the sound, then walks over to look, and gives up if it finds nothing. Heard is not seen: it only locks on once it sees you.
+
+  | Action | Carries (blocks) |
+  | --- | --- |
+  | Swing, roll, dive | 10 |
+  | Sprinting, slide | 12 |
+  | Starting a treatment | 16 |
+  | Heavy blow | 18 |
+  | Resting at a golden bell | 24 |
+
+  Crouching halves swings, rolls, slides and sprinting; treatment and the bell are as loud crouched. A bleeding hunter gives off a scent every two seconds that monsters within 20 blocks smell without seeing them, 4 blocks further for each destroyed part. Creatures that only fight when provoked (endermen, zombified piglins, wolves, polar bears) are left alone, and piglins, hoglins, wardens, breezes and the creaking hunt the vanilla way.
+- **Hunting as a pack**: when three or more melee monsters hunt the same hunter, two at most go in to strike and the rest spread round you about 4.5 blocks off, circling and watching. A striker that has struck, or taken too long, gives its turn to whichever has worked furthest round behind you, so the blows keep coming, often from where you are not looking. One or two monsters each hunt as they please; once both your legs are gone they stop taking turns, and whoever can reach you goes in.
+- **Crying out and breaking off**: a monster that first sets on a hunter cries out, and hostile monsters within 16 blocks (24 in a Rust Anchor world) with nothing to chase hear it and come to look; they still have to see you before they strike, and walls and a crouched step count as they always do. One cries at most once in 30 seconds, and those that came to a cry do not cry in turn. Spiders, cave spiders, vindicators and rift walkers keep their wits: badly hurt (down to 35% health) they back off about ten blocks crying for help, wait up to five seconds for others to come up, then go back in together; once in their life, and never when cornered, swimming, winding up a blow or caught in a finisher. The dead, archers, rift hounds, crystal lizards and pirates never break off.
+- **Still while watched**: the walking dead (zombies, husks, drowned and zombie villagers) hunting you from 12 to 32 blocks away stop dead and stare back while you look straight at them; the moment you turn away they come on, faster than they walk. A stare holds one for three seconds at most, after which it comes on whether you look or not. Within 12 blocks they hunt as before. No other monster does this.
+- **Stalking and windups**: a monster that has a hunter closes in low. Before each melee blow it winds up (zombies and spiders quickly, wardens and ravagers slowly) with a cry, then lunges. A roll or a step back during the windup avoids it; backing off too far is chased a short way.
+- **Voices**: 35 creatures (zombies, piglins, the warden, endermen, spiders, wolves with a set for each of their seven variants, polar bears and more) speak with CC0 recordings from OpenGameArt, layered and reshaped. Skeletons and the creaking have no throat; their windups are bone and wood.
+- **Executions**: when both legs are destroyed, a monster in reach pins the hunter and kills them. Each family has its own paired move:
+
+| Move | Who | How |
+| --- | --- | --- |
+| Grapple and bite | Zombies, zombie villagers, husks, drowned, zombified piglins | Twists the wrist behind the back until it breaks, forces the hunter down, bites the shoulder and tears |
+| Neck pounce | Spiders, cave spiders, wolves, silverfish, endermites, phantoms, and every young monster | Knocks the hunter flat and rides them, biting the throat |
+| Leap and slam | Slimes, magma cubes, sulfur cubes | Leaps high and flattens the hunter, bounces, slams again |
+| Fist slam | The warden, the creaking | The warden lifts the hunter overhead and slams them down; the creaking knocks them down; both arms are broken, then the ribs |
+| Charge and maul | Ravagers, hoglins, zoglins, polar bears | Throws the hunter down, bites into the belly, shakes and drags them |
+| Stomp and stab | Vindicators, piglins, piglin brutes, vexes | Kicks the hunter down, stands on the chest and drives the weapon in |
+| Slash | Wither skeletons, and skeletons without a bow | Cuts down both arms, holds the forehead and cuts the throat |
+| Neck twist | Endermen | Wrenches both wrists, lifts the hunter by the head and breaks the neck |
+| Headshot | Skeletons, strays, bogged and parched with a bow | Stands still, aims, and puts an arrow through the head |
+
+- Another hunter's blow on the monster saves the victim; the victim's own blows do not. Where the monster has no room to stand (a corridor, a cave) there is no execution and the blow is an ordinary one.
+- Bodies do not pass through each other: every move is measured against every monster, tick by tick, and no model box goes more than 0.1 blocks into another.
+
+### Elites
+
+Zombies of every kind, skeletons of every kind, spiders, endermen and wither skeletons that spawn of themselves are now and then **elites**, creatures that stayed too long in the fog: their names show gold when you look at them (say, "Swift Ironclad Zombie"), gold dust drifts about them, they have half again the life, and they carry one to three affixes. About 3% anywhere by day, 5% by night, and 1% more for every 500 blocks out from the world's spawn (4% more at most); halved on Easy, half again at Rust Anchor. A second affix comes a quarter of the time, and beyond 1500 blocks from spawn a third may. Never in a training world, on Peaceful, nor the young or a rider.
+
+| Affix | What it does |
+| --- | --- |
+| Swift | A third faster |
+| Ironclad | +8 armour, and hardly knocked back |
+| Hulking | A third larger, four fifths more life again, hits a third harder, a tenth slower; finishers are measured for the usual size, so it kills without one |
+| Bloodthirsty | Every blow opens a bleeding wound where it lands, and the damage heals it |
+| Mistwalker | Struck by a hunter, 35% of the time it goes into the fog and steps out beside or behind you (once in three seconds; never mid-windup, staggered or in a finisher) |
+| Volatile | A breath and a half after it dies it bursts: white salt gathers and hisses first, so back off |
+| Warchief | Once it is after a hunter, its kind within 12 blocks go faster and hit harder, and those with no quarry join in |
+
+- While an elite is fighting you (or you it), hunters within 24 blocks see its golden bar at the top of the screen.
+- An elite pays (its affixes + 1) times its kind's salt, counting the extra life; brought down by a hunter, each affix has a 60% chance to leave something: salt, a tourniquet, a splint, painkillers, now and then a surgery kit or a potent injector.
+
+## Death and the end of the mission
+
+![Struck down on a drop station platform at dusk, a hunter on one knee, a hand on the floor, the pod behind](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/death.jpg)
+
+- **Killed by a creature** (keepers too): every other creature vanishes and the view swings out in front of and above the hunter, who drops to one knee, holds themselves up on a shaking hand, then topples onto one side and turns to smoke, leaving the residue.
+- **Any other death** (hunger, a fall, drowning, fire): a stagger, then a fall face down, and the same smoke.
+- **The end of the mission**: the view darkens to red words saying the mission is terminated, the cause of death and a line from Rust Anchor that fits it. *Return to the mission* respawns you at your golden bell; *Rest* saves and goes back to the title screen. Below them, a heart run through by a short knife slowly stops; after an execution the heart is bitten open, and the word *executed* in the cause is crimson.
+- The gravestone rises as the body turns to smoke. If something was put down on that spot in the meantime, it rises nearby instead and the minimap mark follows.
+
+## Swings, stamina and rolls
+
+| | |
+| --- | --- |
+| ![A hunter swings a netherite hammer, the body dragged round by its weight](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/swing.jpg) | ![A hunter halfway through a sideways roll on a drop station platform](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/roll.jpg) |
+
+- **Swings**: every blow has four beats: the wind-up strains harder towards its end and the arms shake, the strike breaks loose and accelerates, the weapon's weight carries the body past the line, and the recovery hauls it back. Heavy weapons wind up and recover longer.
+- **Sword qi**: every blow leaves a cut of vanilla-style pixel light where it lands, turned to the blow and mirrored for the left hand.
+- **Heavy blows**: with a weapon in hand, **hold use** to charge (a gauge appears under the crosshair) and **let go** to strike. A heavy blow hits everything in its reach, not only what the crosshair is on, for the weapon's damage × (1 + the charge), and 4% more per point of strength; at a full charge a bell chimes, and the blow breaks off the attack a creature it hits was winding up. Let go under 30% and nothing happens. You walk slowly and cannot sprint while charging, and stamina does not come back; letting go costs the swing's stamina × (1 + the charge) and 2 durability. Speed makes the charge quicker.
+
+| Branch | Full charge | Heavy blow |
+| --- | --- | --- |
+| Dagger | 0.6 s | Two crossing cuts across 90° in front, 0.6× each |
+| Blade | 0.8 s | A diagonal cut across 110° in front |
+| Spear | 0.9 s | Straight through a whole line, 2 blocks farther than usual |
+| Scythe | 1 s | A reap across 200° in front that drags what it catches toward you |
+| Hammer | 1.2 s | A sweep across 180° in front, with heavier knockback |
+| Greatsword | 1.3 s | A chop across 50° in front, 1 block farther, and the ground shakes where it lands (half damage) |
+
+| | |
+| --- | --- |
+| ![Heavy blows seen from behind: the scythe and the hammer drawn far back to the right, the other hand off the haft, then swept round to the left with a low cut of light](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/heavy-blows.png) | ![Heavy blows' sword qi in first person: the blade's diagonal, the greatsword's chop and its ground wave, the dagger's crossing cuts, the scythe's low sweep](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/sword-qi.png) |
+
+- **View**: in first person the view turns, dips and tilts with the swing and jolts on a hit (harder for a heavy blow). Press `J` to turn this off; the setting is kept in `config/mistinn-client.properties`.
+- **Stamina**: 100 at most (3 more per point of constitution). Swings (misses too), sprinting and rolls cost it, and it starts coming back a second after you stop spending. At zero you cannot sprint or swing.
+
+| Weapon | Stamina per swing |
+| --- | --- |
+| Dagger | 7 |
+| Blade | 11 |
+| Spear | 13 |
+| Greatsword | 22 |
+| Hammer | 24 |
+| Scythe | 15 |
+| Anything else | 4 |
+
+- **Roll** (Left Alt): 22 stamina, in the direction you are moving, or a step back if you are not. You cannot be hit for 10 ticks on whole legs, fewer as they are hurt, and the roll gets shorter too.
+- **Guard** (`Z`): 10 stamina, held 0.6 seconds; the first 0.25 seconds parry (18 stamina back), later only half is stopped.
+- **The arms shape the roll**: a whole arm tucks in and pushes off; a destroyed arm hangs and is flung about, and the roll leans to that side; with both arms destroyed you roll over a shoulder.
+- **Dive**: an unsplinted broken leg or two destroyed legs without painkillers force a dive. It costs 28 stamina and gives no protection from blows. The usual landing spreads 12 points of damage over the living parts of the upper body.
+- A destroyed torso slows stamina recovery; destroyed legs make sprinting cost more.
+
+### Through your own eyes
+
+In first person you have a body: look down and there is your chest, your legs walking, your hands hanging at your sides with whatever they hold. They come up in front of you only to swing, charge, draw a bow, eat or dig, and sink back afterwards.
+
+- **The hand that holds it**: the work is done by the body's own arms, raised from its shoulders, fist closed on the grip of what it holds; a swing, a heavy blow, a drawn bow, a pick at work or food brought up is those hands moving the thing. No second pair of hands floats in front of the eye, and the body never loses its arms. While the hands work the body steps up under the eye and turns square to where you look, so they reach far enough. Each of the six weapon branches has its own swing, the hand stays in sight all the way through it, and a left-handed hunter sees it mirrored.
+- **The view moves with the body**: it rocks from foot to foot at a walk and harder at a sprint; a landing dips it, harder from higher. Below 35% stamina it heaves with your breath.
+- **Running looks like running**: at a sprint the body leans in and the arms pump, in the same stride the view rocks to. A hand with a weapon in it pumps less.
+- **Treatment with your own hands**: to inject, tie a tourniquet, splint or operate, the body's own hands come up in front of the eye: one holds the tool and the other forearm is held out for it to work on, so the hand with the needle never works on its own arm. The injector is drawn back and driven into the forearm near the wrist, the tourniquet slipped over the hand, pulled up the forearm and wrenched tight, the splint laid along the forearm, the stitches put in one after another; pills are tipped to the mouth with one hand and the head thrown back. Whatever the other hand held is put away meanwhile and taken up again after; left-handed, the sides swap. Armour and helmet repair are still done looking down at the body, pressed beat by beat.
+- **Your own voice**: the first time you enter a world you are asked for a man's voice, a girl's, or none (you can listen first), and it stays with that hunter; `V` changes it at any time. You hear yourself struck, badly wounded, straining behind a heavy blow or a roll, out of breath, landing hard and falling; others nearby hear your cries too.
+
+## The fog-shore lighthouse and the Snuffer
+
+Rust Anchor says the coasts at the world's edge are lined with dead lighthouses, each held by a keeper. Now and then a beach has a **fog-shore lighthouse**. A golden bell waits in a stone shrine by the door. The spiral stair climbs past the supplies to the lamp room, where the Snuffer waits.
+
+| | |
+| --- | --- |
+| ![The fog-shore lighthouse and the keeper's cottage](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/lighthouse.jpg) | ![The Snuffer with its long hook by the rail of the lamp room](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/snuffer.jpg) |
+
+| Move | Tell | Where it lands |
+| --- | --- | --- |
+| Sweep | The lantern flares, it leans back, and metal scrapes | Torso, or the arm on that side |
+| Slam | Salt crackles underfoot and grains rise where it will land | The shockwave takes both legs |
+| Hook | The hook is drawn back and the chain snaps taut | Drags you in, then strikes your face; only a mask helps |
+
+- 300 health, 8 armour, and a boss health bar.
+- Below half health every lamp in the room goes out and you are in darkness. Right-click the four lamp stands to light them; with all four lit it staggers for five seconds and takes half again as much damage, then snuffs them out one by one. In the dark, the ◆ marks on its health bar are the lamps lit.
+- It drops **the Rust God's salt block**, 3000 salt, and a 30% chance of one piece of tier III–IV gear.
+- In the lamp room, or within 32 blocks once it is wounded, the keeper's fight music plays. Below half health, a low bell marks the blackout and leads into the dark track. The music stops when the fight is over.
+
+## The fog-bell station and the Sunken Bell
+
+Now and then, in the shallows off the misty shore, a **fog-bell station** stands on a reef: in the old days a bell was rung here in the mist to guide the boats in. A golden bell waits in a stone shrine where the boats tied up. The square tower has three floors, the lowest half under water, a stair climbing its walls and stores that get better the higher they are; on top, in an open belfry, a great bell hangs, and the second keeper, **the Sunken Bell**, waits beneath it.
+
+The Sunken Bell is a drowned bell-ringer, his head and shoulders sealed in a cracked bronze bell grown over with verdigris and barnacles, the bell's chained tongue in his fists. He is shorter than the Snuffer but far broader, and thinks with the same brain that looks ahead and learns you.
+
+- 360 health and 10 armour; he cannot be pushed, and has a boss bar.
+- **Toll**: he strikes his own bell with the clapper and a ring rolls out along the floor. Standing on the floor where it passes takes a blow to the head; jump it or roll through it. The bell hums before a toll.
+- **Mist layers**: each toll thickens the mist of his room by a layer, and how far you see shrinks from 16 blocks down to 4.5, the map with it; a layer thins after fifteen quiet seconds. At the fourth layer he gives the **deep toll**: three tolls, each ring further than the last. The ◆ marks on his health bar are the layers of mist.
+- **Ringing it back**: a fully charged heavy blow rings his own bell at him and thins the mist a layer; three in a row throw him off balance for five seconds, taking half again as much damage, and thin the mist by two more.
+- Below half health the bell cracks: his tolls come double and the mist is slower to thin, and he leaps to bring the bell down over you: shut in under it you can neither see nor move, and he tolls with you inside. Roll out before he lands.
+- Once you are up in the belfry, the mist closes the stair behind you until he falls.
+- Left alone at night, he now and then tolls his bell by himself: it carries a long way, but no ring rolls out and no mist comes of it. Lost in the mist, you can follow the sound.
+- He drops the **Rust God's salt block**, 3500 salt, and a 30% chance of a piece of tier III–IV gear.
+
+## The salt works and the Rust Wheel
+
+| | |
+| --- | --- |
+| ![A salt works by a lake on inland plains at dusk: the Rust Wheel in the middle of its walled yard, the boiling house, salt pans and the golden bell's shrine outside](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/salt-works.jpg) | ![The low sun across the yard: the Rust Wheel at an angle in the middle, a man bent over the yoke behind its axle](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/rust-wheel.jpg) |
+
+Inland on level ground, rarer than the lighthouses, stand dead **salt works**: a round yard walled in stone, four stone pillars in it and a dry channel round its edge; outside the gate a golden bell, the boiling house with what stores are left, and the salt pans gone to crust. In the middle of the yard waits the third keeper, **the Rust Wheel**.
+
+The Rust Wheel is the great brine wheel itself, still turning: an iron-shod rim with rivets and plates, rotten buckets between the spokes, and a yoke back from the axle with a man chained across it, bent over, his feet dragging. It fights with the same brain as the other keepers, one that plans ahead and learns your habits.
+
+- 420 health, 12 armour, unshakeable, with a boss bar.
+- **Front and back**: a blow on its front lands on the iron rim for only 35% of its weight and throws sparks; a blow on its back lands on the axle and the man for half again, and a full heavy blow there counts twice toward its balance. It turns slowly; getting round to its back is the opening.
+- **Ram**: it rocks back and spins in place, grinding sparks off the floor, then rolls straight at you and runs over your legs. Every run that hits nothing builds a layer of momentum (three at most), faster and harder each time; the ◆ marks on its health bar show how much it has. It also fakes the spin-up and does something else.
+- **Stuck**: running into a wall or a pillar leaves it stuck for about two and a half seconds, its momentum gone and its back bare; one full heavy blow while it is stuck throws it off balance at once. Lure it into the pillars.
+- **Close in**: a rim sweep, a hop and slam (the shock runs along the floor; jump or roll), and a back-roll when a run overshoots. Stay at its back too long and the man lashes out with his chain; after a lash the chain rests three seconds, and the wheel comes round.
+- Below half health the man tears a chain loose and plates fall from the rim: its front takes 55% now; its runs turn toward you once halfway, its slams and crashes spill brine that slows you, and it runs a lap round the edge of the yard before cutting in.
+- Once you are in the yard, the mist closes the gate behind you until it falls.
+- It drops the **Rust God's salt block**, the special weapon **Rust Rim**, 4000 salt, and a 30% chance of a piece of tier IV–V gear.
+
+## Stats and skills
+
+| | |
+| --- | --- |
+| ![The skills page of the Hunter's Guide: the slide on the left, four rows of minor nodes for strength, speed, constitution and intellect, and the major nodes not yet open on the right](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/guide-skills.png) | ![The stats page of the Hunter's Guide: the four stats with what they do now, and the salt and rust god salt carried](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/guide-stats.png) |
+
+A hunter starts growing once a keeper falls and its rust god salt comes home. Open the **Hunter's Guide** on its Skills page: major nodes are unlocked with a rust god salt, the first being the **slide**; after that, salt buys minor nodes one at a time, each adding to one of four stats. Every node needs the one before it; click once to choose a node and again to learn it.
+
+| Stat | Per point (0 to 20) |
+| --- | --- |
+| Strength | Melee damage +3% |
+| Speed | Moving +1%, swings +1.5%, roll speed +1.5%; one more tick of roll dodge every 5 points |
+| Constitution | Each body part holds 2 more (up to 120), stamina 3 more (up to 160), bleeding and fractures 3% less likely |
+| Intellect | Treatment and repair take 2.5% less time (never less than half), surgery kits and injectors heal 3% more |
+
+- **Major nodes** take one rust god salt, from the hands, the hotbar or the grid. Besides the slide, each of the four rows ends in a major node, open once the row's five minor nodes are learned; a major node adds no stat point.
+- **Minor nodes** cost 200 salt for the first and 100 more for each one after. Each of the four branches has five.
+- **Slide** (crouch while running): feet first for about five blocks, slowing as it goes. The body leans back only about 40 degrees with the head up and looking ahead, the lead leg straight and the other folded under it, the hand on the low side taking the weight on the floor and the other out in front for balance, then it pushes off and stands; 18 stamina, a 1.2 second cooldown, and it breaks off a treatment in hand. Every hostile creature in the way is swept off its feet for 3 damage, once each. The slide gives no dodge, and two dead legs cannot slide.
+- **Thousand Weight** (strength row): heavy blows cost a quarter less stamina, and one charged all the way does a quarter more.
+- **As I Began** (speed row): No. 3412's training comes back. A perfect guard comes two ticks later; for 1.5 seconds after a blow turned aside, the next cut is a riposte, stepping in for 1.75 times the damage.
+- **Battle-Hardened** (constitution row): every hit that reaches you does 15% less.
+- **Gear Master** (intellect row): helmets and chest armour wear half as fast, legs and boots a quarter slower.
+- Skills are saved with the hunter and kept through death. The guide's Stats page shows what each stat does for you now, and the salt and rust god salt you carry.
+
+## Achievements
+
+| | |
+| --- | --- |
+| ![The hunt's tab on the game's advancements screen: lines for hunting, elites, footwork and growth spread out from the anchor blade, earned ones lit; the mist shore, survival and afar tabs above](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/advancements-tab.png) | ![The game's toast at the top right, left of the minimap: the icon and the achievement's name](https://raw.githubusercontent.com/keeiv/mistinn-exile/main/docs/images/advancement-toast.png) |
+
+Achievements are the game's own **advancements**: press `L` and the mod's achievements are on six tabs: **the Hunt**, **the Mist Shore**, **Survival**, **Afar**, **the Path of Longing**, which shows only in a world of the way or for a hunter who has walked it, and **An Epic Written**, which shows only in a world of the epic or for a hunter whose pack carries its achievements. The guide's deeds bookmark opens the hunt's tab. When you do something worth remembering, the game's toast shows at the top right (left of the minimap, so neither hides the other), a bell chimes and some salt is paid (the first time only); the chat tells everyone who earned what, as it does for the game's own advancements (hover the name for what it asks; `/gamerule show_advancement_messages false` turns it off). The Armory shows how many of the six weapon branches are done. Three hidden ones are two-sided: once earned, their words read by what you chose across your worlds, and a hunter who let others live reads the kind side. Achievements are saved and kept through death; achievements in an older save are moved into the advancements when you enter the world, without paying their salt again; bringing down the Snuffer is also what the Snuffer's Hook asks for.
+
+**The Hunt** (weapons, footwork, stats and elites)
+
+| Achievement | How | Salt |
+| --- | --- | --- |
+| First Hunt | Bring down a monster yourself | 50 |
+| Armory | Bring one down with each of the six branches: blade, greatsword, spear, dagger, hammer, scythe | 600 |
+| Three in One | Hit three or more with one heavy blow | 200 |
+| Broken Off | Break off a monster's attack with a full heavy blow | 200 |
+| Chosen | Land a special weapon's own heavy blow | 400 |
+| Close Shave | Roll through an attack | 150 |
+| Swept Away | Hit a monster with a slide | 150 |
+| Read It | Parry a blow at the very moment it lands (a perfect parry) | 200 |
+| First Skill | Learn the slide in the guide | 100 |
+| Mastery | Bring any stat to 5 | 300 |
+| All Round | At least 1 in all four stats | 200 |
+| Elite Hunter | Bring down an elite | 300 |
+| Triple Threat | Bring down an elite of three affixes | 900 |
+| Bounty Hunter | Bring down an elite the anchor station put a bounty on | 500 |
+| Salt Hail | Rock three or more monsters back with one salt bomb | 200 |
+| Naturalist | Fill the guide's bestiary with every creature in it | 800 |
+
+**The Mist Shore** (the lighthouses, the three keepers and the story's endings)
+
+| Achievement | How | Salt |
+| --- | --- | --- |
+| Snuffer Slain | The Snuffer falls with you near | 1000 |
+| Sunken Bell Silenced | The Sunken Bell falls with you near | 1200 |
+| Rust Wheel Stopped | The Rust Wheel stops with you near | 1500 |
+| The Anchor | Send the Rust God's salt up | 2000 |
+| Mist Inn | Throw the Rust God's salt into the Mist Inn's fire | 2000 |
+| Once More | Hidden and two-sided; how it is earned is not told | – |
+| Apostle of the Rust Anchor | Hidden; how it is earned is not told. Once earned, 8% less from every blow and 2 more in each of the four stats (past the cap) | 5000 |
+
+**Survival** (wounds, golden bells, residue and the fog tide)
+
+| Achievement | How | Salt |
+| --- | --- | --- |
+| The Bell | Rest at a golden bell | 50 |
+| Gathered Back | Take your residue back from your gravestone | 100 |
+| Steady Hands | Save a destroyed part with a surgery kit | 150 |
+| Salt Merchant | Carry 5000 salt | – |
+| Through the Fog Tide | Be there when a fog tide rises and hold out till dawn without falling once | 500 |
+| A Hand Up | Get a downed teammate back on their feet | 300 |
+| Sent Down | Collect a supply drop you ordered | 150 |
+| Fully Kitted | Wear a whole light or heavy set of one tier | 300 |
+
+**Afar** (the fog sea, the sky rifts and the Terra highland)
+
+| Achievement | How | Salt |
+| --- | --- | --- |
+| Prize of the Fog Sea | Take a pirate ship: its captain falls with you near | 1200 |
+| Fleet Breaker | Be near when the third pirate ship of this world is taken | 2000 |
+| Sharpshooter | Bring down a pirate with a flintlock or pistol | 300 |
+| Shore Held | Fight off a pirate landing by night | 400 |
+| Sew the Sky Shut | Be under a sky rift when it is sealed | 600 |
+| Howl Silenced | Bring down a rift alpha | 400 |
+| Call the Sky Down | Tear a sky rift open with a beacon | 300 |
+| What They Left | Open the barrel left at a lost camp | 200 |
+| Entrusted | Do one of Terra's commissions | 200 |
+| Made It Out | Get out of an expedition alive for the first time | 200 |
+| The Sky Lens | Get out of an expedition carrying Shi-da's sky lens | 500 |
+| Relic | Show an elder a relic brought home from an expedition | 300 |
+| Shatter | Bring down a crystal drake | 400 |
+| The Crown | Bring down a crown elder | 1000 |
+| Homestead | Wake the hub of a crystal tillers' settlement | 500 |
+| Familiar | Hidden and two-sided; how it is earned is not told | – |
+| Into the Spire | Be within 24 blocks when a crown elder's charge ends against stone and stuns it | 300 |
+| Fields Held | Hold a homestead against a crystal tide | 600 |
+| Full Fields | Grow a homestead to its third step (the one who gave the cores, and every hunter within 32 blocks of the hub) | 800 |
+| The Way Home | Travel from one homestead to another by the map | 200 |
+| A Lizard's Friend | Tame a crystal lizard with grit | 200 |
+| What Was Left | Open the chest in a vein ruin | 300 |
+
+**Path of Longing** (only in a world of the Path of Longing, or for a hunter who has walked it)
+
+| Achievement | How | Salt |
+| --- | --- | --- |
+| The Sea | Walk the Path of Longing out of the Terra highland to the sea | 2000 |
+| Xirang | Walk the Path of Longing to the sea with no one fallen on the way | 3000 |
+| The Land | Reach the sea on the Path of Longing over some of the fallen (its words weigh how many) | 1500 |
+| Twelve Slain | Let all twelve of the settlement fall on the Path of Longing. Having fun? | 12 |
+| Taken Up | Take up a fallen tiller's strength | 300 |
+| Back to the Fields | Hidden and two-sided; how it is earned is not told | – |
+
+**An Epic Written** (only in a world of the epic, or for a hunter whose pack carries these)
+
+| Achievement | What it asks | Salt |
+| --- | --- | --- |
+| The First Line | Wake in Udasru | 300 |
+| The Land Answers | Ring the first tower's bell | 300 |
+| Bells of the Eight Winds | Ring all eight towers' bells | 1500 |
+| Every Mountain, Every River | Walk into every named region of Udasru | 1000 |
+| The Land's Gift | Bring down a quarry the land sent | 400 |
+| Four Beasts Brought Low | Bring down all four beasts that keep the great bells | 2000 |
+| Four Bells as One | Ring all four great bells | 1500 |
+| The Capital Stands | Hold the rift torn open east of the Bell Capital | 1000 |
+| The Day the Tide Went Out | Ring the Bell Capital's great bell, and the southern sea draws back | 1000 |
+| Letters Never Sent | Read all twelve unsent letters | 1200 |
+| An Epic Written | Write the last page's title | 5000 |
+
+The epic's achievements are sealed into the pack with its gear: in a world where the pack can be opened (your own single-player Road of Rust or Free exploration), they are recorded as you come in, and their tab appears; achievements carried in this way pay no salt.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Use a golden bell | Ring it to set your respawn point and be restored |
+| Right-click a gravestone | Take back the salt and things in the residue |
+| `M` | Open the map (the land seen, homesteads, Terra, rifts, bounties and supply drops; click a homestead to travel) |
+| `N` | Minimap zoom (1, 2 or 4 blocks per pixel) |
+| `E` | Inventory (gear, chest rig, backpack and body) |
+| Right-click the helmet slot | Turn it to the upper face slot, then the lower face slot, then back to the helmet |
+| Right-click a lamp stand | Light it |
+| Use a drop station radio | Mend it with 4 redstone; in the story, hand in the Rust God's salt block |
+| `K` | Mission journal |
+| Left Alt | Roll or dive, depending on leg injuries and painkillers |
+| `Z` | Guard with a weapon in hand; a blow just as it comes up is parried |
+| Crouch while running | Slide (once learned) |
+| Hold use with a weapon | Charge; let go for a heavy blow |
+| Use the Hunter's Guide, or `B` | Open the guide: pages, stats, skills and recipes |
+| Hold `R` | Quick-use wheel: food, medicine and repair kits in the pockets and rig, used where they lie; move the mouse to pick, let go to use, or bring it back to the middle and let go to put it away; keep walking |
+| Hold `F` (by a downed teammate) | Bring them back where they lie, ten seconds |
+| `H` (by a downed teammate) | Drag them along while bringing them back, ten seconds; `H` again lets go |
+| `G` | Mark what is under the crosshair (a place, a creature or a thing) for the whole team |
+| `J` | Toggle the first-person swing view |
+| `V` | Change your voice (a man's, a girl's, none) |
+| Click a cell | Pick up or put down |
+| Drag | Move between cells, or between the grid and the hotbar or a chest |
+| `R` while carrying | Rotate |
+| `Q` over an item | Drop it |
+| Right-click | Take half; while carrying, put one down |
+| Click a different item while carrying | Swap the two |
+| Double-click | Gather the same item from the grid and the hotbar into one stack (not the safe box) |
+| The Sort button (by the backpack's and rig's titles) | Stacks of a kind merged, the largest laid first; if it all would not fit again, nothing moves |
+| `Q` over an item | Throw one; `Ctrl`+`Q` the whole stack |
+| Number keys, `F` over a cell | Swap with that hotbar slot or the offhand |
+| Shift-click | Grid item: into the open chest, armour onto the body, else to the hotbar; chest item: the hotbar first, then the grid; hotbar item: into the grid, a backpack or rig put on |
+
+## Tiers and gear
+
+| Tier | Colour | Helmet | Mask | Body armour | Leggings | Boots | Chest rig | Backpack |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| N | Rust brown | Rustleather Hood | Rustleather Face Wrap | Rustleather Vest | Rustleather Leg Wraps | Rustleather Boots | Rustleather Bandolier | Rust-Buckle Sack |
+| I | Grey | Dockhand Helm | Dockhand Goggle Mask | Dockhand Plate | Dockhand Leg Guards | Dockhand Work Boots | Dockhand Belt Rig | Dock Canvas Bag |
+| II | Green | Tidewatch Helm | Tidewatch Mask | Tidewatch Cuirass | Tidewatch Greaves | Tidewatch Waders | Tidewatch Chest Rig | Tidewatch Pack |
+| III | Blue | Anchorguard Helm | Anchorguard Jaw Guard | Anchorguard Plate | Anchorguard Greaves | Anchorguard War Boots | Anchorguard Chest Rig | Anchorguard Rucksack |
+| IV | Purple | Mistwalker Visor | Mistwalker Filter Mask | Mistwalker Harness | Mistwalker Greaves | Mistwalker Climbing Boots | Mistwalker Chest Rig | Mistwalker Pack |
+| V | Gold | Bellkeeper Crown | Bellkeeper Faceplate | Bellkeeper Mail | Bellkeeper Greaves | Bellkeeper Iron Boots | Bellkeeper Tactical Vest | Bellkeeper Frame |
+| VI | Red | Rust God's Skull | Rust God's Face | Rust God's Scales | — | — | Rust God's Harness | Rust God's Reliquary |
+
+Helmets last 70–640, masks 50–480, body armour 110–940, leggings 90–610, boots 60–430; higher tiers protect more and armour and leggings get heavier. A helmet only covers the crown, and the face only what is worn on it; body armour covers the torso, leggings and boots the legs, and nothing covers the arms. Vanilla items follow their material (iron I, gold II, emerald III, diamond IV, netherite V) or vanilla rarity. Salt repairs gear at an anvil.
+
+The face is armoured in two halves, each with its own slot: the upper face (the eyes and the brow) and the lower face (the mouth and the jaw). A blow on the face that lands low lands on the lower face (about one face hit in four), and only what is worn over that half guards it and wears. The rust-hide face wrap (N, lower face 2) and the anchor-guard jaw piece (III, lower face 3) are worn over the lower face; the dockhand goggle mask (I, upper face 2), the detector and the night-vision goggles over the upper face; the tidewatch mask, the mistwalker filter mask, the bellkeeper face plate and the rust god's bone face cover the whole face and guard both halves, but nothing more goes over the mouth while one is worn. A face wrap or jaw piece an old save has in the mask slot moves down to the lower face as you come into the world.
+
+### Light and heavy lines
+
+Beside each tier's standard issue there are two lines. Light gear stops less and holds less, but never slows you, is quieter and lets stamina come back faster; heavy gear stops more and holds more, but is slower, louder and hard on the breath. The tooltip lists what each piece costs.
+
+| Tier | Light (helmet, armour, pack) | Heavy (helmet, armour, rig, pack) |
+| --- | --- | --- |
+| N | Scavenger: Scavenger's Cloth Cap, Scavenger's Padded Coat, Scavenger's Hip Pouch (4 cells) | Scrap: Scrap Bucket Helm, Scrap Plate, Scrap Tool Harness (6 cells), Scrap Frame (11 cells, 1% slower) |
+| I | Fisher: Fisher's Oilskin Hat, Fisher's Oilskin Coat, Fisher's Sling Bag (8 cells) | Stevedore: Stevedore's Iron Helm, Stevedore's Heavy Leathers, Stevedore's Tool Vest (12 cells), Stevedore's Great Sack (17 cells, 2% slower) |
+| II | Tide Scout: Tide Scout Light Helm, Tide Scout Leathers, Tide Scout Daypack (11 cells) | Breakwater: Breakwater Heavy Helm, Breakwater Heavy Armour, Breakwater Ammo Vest (16 cells), Breakwater Supply Pack (26 cells, 2% slower) |
+| III | Anchor Scout: Anchor Scout Helm, Anchor Scout Jack, Anchor Assault Pack (16 cells) | Anchor Breacher: Anchor Breacher Helm, Anchor Breacher Plate, Anchor Assault Vest (20 cells), Anchor Siege Pack (36 cells, 3% slower) |
+| IV | Mistveil: Mistveil Hood, Mistveil Quilted Armour, Mistveil Light Pack (19 cells) | Mistwall: Mistwall Full Helm, Mistwall Plate, Mistwall Ammo Vest (24 cells), Mistwall Expedition Pack (42 cells, 3% slower) |
+| V | Bell Herald: Bell Herald Helm, Bell Herald Coat, Bell Herald's Satchel (24 cells) | Belltower: Belltower Great Helm, Belltower Heavy Mail, Belltower Heavy Vest (32 cells), Belltower Carrying Frame (53 cells, 4% slower) |
+| VI | Rustfeather: Rustfeather Crown, Rustfeather Mantle, Rustfeather Pouch (26 cells) | Rust Coffin: Rust Coffin Skull, Rust Coffin Armour, Rust Coffin Harness (34 cells), The Rust Coffin (56 cells, 5% slower) |
+
+- Light helmets: seven tenths the durability, 1 less armour; noise -5%, stamina recovery +4%. Heavy helmets: 1.4 times the durability, 1 more armour and toughness, a visor from II up (+1 face armour on both halves, on top of what is worn on the face); movement -1%, swing -3%, noise +5%, stamina recovery -4%.
+- Light body armour: three quarters the durability, 2 less armour, no slowing; noise -10%, stamina recovery +8%. Heavy: 1.4 times the durability, 2 more armour, 1.5 more toughness, 0.1 more knockback resistance and 3% slower again; swing -6%, noise +15%, stamina recovery -12%.
+- Light packs: about three fifths the room, a small footprint, no slowing; noise -5%, stamina recovery +3%. Heavy packs: about half as much room again, wide rather than tall, 1% to 5% slower; noise +8%, stamina recovery -8%. Heavy rigs: about 1.4 times the room, 0.5% to 2% slower; noise +5%, stamina recovery -3%.
+- Noise multiplies how far every action carries (never below half); stamina recovery multiplies how fast it comes back (never below two fifths); the helmet, armour, rig and pack add up.
+- Whole sets: the light helmet, armour and pack of one tier make you 15% quieter again with stamina recovering 10% faster again; the heavy helmet, armour, rig and pack of one tier make wounds and broken bones a quarter rarer.
+- All are crafted from their tier's material (the light line with string and wool, the heavy with iron or a chest) and turn up in structure chests as often as the standard issue; what a keeper leaves may be of any line, and an elite brought down leaves a piece of tier I to III (by its affixes) a quarter of the time.
+
+## Grid inventory
+
+| Backpack | Layout (top pockets + main) | Cells | Speed |
+| --- | --- | --- | --- |
+| N | 3×2 | 6 | — |
+| I | 4×3 | 12 | — |
+| II | 1×2, 1×2 + 3×4 | 16 | −1% |
+| III | 1×2, 2×2, 1×2 + 4×4 | 24 | −1% |
+| IV | 1×2, 2×2, 1×2 + 4×5 | 28 | −1% |
+| V | 1×2, 3×2, 1×2 + 5×5 | 35 | −2% |
+| VI | 1×2, 3×2, 1×2 + 5×6 | 40 | −2% |
+
+| Chest rig | Layout | Cells |
+| --- | --- | --- |
+| N | 1×2 ×2 | 4 |
+| I | 1×2 ×4 | 8 |
+| II | 2×2 + 1×2 ×4 | 12 |
+| III | 2×2 ×2 + 1×2 ×4 | 16 |
+| IV | 2×2 ×2 + 1×3 ×4 | 20 |
+| V | 2×2 ×3 + 1×3 ×4 | 24 |
+| VI | 2×3 ×2, 2×2 + 1×3 ×4 | 28 |
+
+Pockets are four 1×1 cells and the safe box is 2×2. An item takes cells by what it is and how big: diamonds and ingots 1×1, sticks and shears 1×2, tools and swords 1×3; a block by its shape, a whole block, stairs or a chest 2×2, a slab, a campfire or a trapdoor 2×1, a fence, a wall, a pane, a ladder or a gate 1×2, a lantern, a candle, a carpet, a skull or a torch 1×1, a door or a banner 1×2 and a bed 2×2; a boat 2×3, a minecart or horse armour 2×2, an armour stand 1×3, a saddle 2×1; helmets and boots 2×2, chest pieces and leggings 2×3; a whole-face mask 2×2, and a half-face mask, the night-vision goggles and the mouth plate 2×1. What an old save keeps where it no longer fits moves to another free place as you come into the world (the grid, the hotbar, last of all your feet). Pickups top up matching stacks first, then go to the hotbar, the pockets, the backpack and the chest rig, in that order. On death the pockets, chest rig, backpack and what is worn on the face go into the gravestone with everything else you carry; the safe box stays. Footprints: gems and ingots 1×1, sticks 1×2, tools and swords 1×3, ore and other blocks 2×2, armour 2×2 or 2×3; the injector, painkillers and tourniquet 1×1, the surgery kit and splint 1×2, and repair kits grow with their tier (armour: III 1×2, IV 1×3, V/VI 2×2; helmet: III/IV 1×2, V 1×3, VI 2×2). A backpack's contents live in the backpack item, so they travel with it. Backpacks and rigs never go into the pockets, a backpack, a rig or the safe box (no bags in bags): wear them, keep them on the hotbar or leave them in a chest; any an old save keeps inside are taken out when you arrive or put a bag on, onto the hotbar or at your feet. The backpack and chest rig you wear show on your body.
+
+**Sounds**: setting a thing down in the pack or lifting it out sounds like what it is made of: blades and tools knock as metal, armour from tier II clanks, cloth rustles, salt and sand settle in grains, bottles clink, books and papers turn, wood taps. Putting on a backpack, chest rig, mask, helmet or armour has a sound of its own as well: slung on, straps pulled, hook-and-loop torn, buckles shut, a breath through the filter.
+
+## How it differs from Gilded
+
+The play does not differ; the edition's own things do (see [Gilded and Frostsilver](#gilded-and-frostsilver)), and what the loader changes:
+
+| | Gilded (Fabric) | Frostsilver (NeoForge) |
 | --- | --- | --- |
 | Loader | Fabric Loader 0.20.1 + Fabric API | NeoForge 26.3.0.118 |
-| Mistinn launcher | Supported | Not supported; install it yourself |
+| Mistinn Launcher | Supported | Not yet; install it yourself |
 | Worlds | — | Not shared between the two: the mod keeps its data differently |
 | Playing together | Both ways | Both ways: Frostsilver and Gilded servers and players play together |
-| Shaders (Iris, Complementary) | Supported | The compatibility layer is there too; but 26.3's Iris 1.11.7 for NeoForge takes only Sodium 0.9.2, which does not start on NeoForge 26.3.0.118, so it waits for a newer Iris. Sodium 0.9.3 on its own works |
-| The full game test suite | Run on the Fabric version | Here: the server boots, and a stretch of play: hurt, death, respawn, saved and opened again (see the contributing guide) |
+| Shaders (Iris, Complementary) | Supported | The compatibility layer is there, waiting for an Iris that takes NeoForge 26.3's Sodium (see [Shaders](#shaders)) |
+| The full game test suite | Run on Gilded | Here: the server boots, a stretch of play (hurt, death, respawn, saved and opened again), and a cross-loader join each way |
 
-## How it works
+## How this repository works
 
-Every line of the mod is written in the Fabric repository and brought over by a sync:
+Every line of the mod is written on the Gilded side and brought over by a sync:
 
-- `scripts/sync_from_fabric.py` copies the Fabric version's sources and resources into `src/main`, pointing each use of Fabric API at the platform layer here.
+- `scripts/sync_from_fabric.py` copies Gilded's sources and resources into `src/main`, pointing each use of Fabric API at the platform layer here; it also writes this README from Gilded's (`scripts/readme_from_fabric.py`).
 - The platform layer (`life.shizune.mistinn.platform`, `life.shizune.mistinn.client.platform`) offers on NeoForge the same shapes as Fabric API: events, attachments, networking, renderers, the HUD, keys and the rest.
-- `life.shizune.mistinn.neoforge` is the NeoForge entry point and bridge: it has the mod set itself up as it always does while NeoForge's register events run, and hands NeoForge's events on to the platform's listeners.
-- The few lines that must differ because NeoForge patches the game are the sync's `PATCHES`, each with its reason; if the Fabric side changes such a line, the sync stops instead of quietly letting the patch lapse.
+- `life.shizune.mistinn.neoforge` is the NeoForge entry point and bridge: it declares this build Frostsilver, has the mod set itself up as it always does while NeoForge's register events run, and hands NeoForge's events on to the platform's listeners.
+- The few lines that must differ because NeoForge patches the game are the sync's `PATCHES`, each with its reason; if Gilded changes such a line, the sync stops instead of quietly letting the patch lapse.
 
 The details and the rules are in the [contributing guide](CONTRIBUTING.en.md).
 
-## Licence
+## Building from source
 
-The code is licensed [AGPL-3.0-only](../LICENSE); the assets' sources and licences are in [CREDITS.md](../CREDITS.md) and [NOTICE](../NOTICE), as in the Fabric version.
+JDK 25 is needed. The mod itself is brought over from Gilded by the sync, so as a rule sync first, then build:
+
+```powershell
+python scripts/sync_from_fabric.py           # sources, resources and README from ../MistinnExile
+.\build.ps1 build                            # makes mistinn-neoforge-<version>.jar
+.\build.ps1 runClient -Psmoke                # smoke run: a world made, hurt, death, saved and reopened
+.\build.ps1 runClient -PcrossServer=host:port # cross-loader join: to a Gilded server
+.\build.ps1 runServer                        # dedicated server
+```
+
+With the sources under OneDrive or a path with Chinese in it, `build.ps1` maps the folder to a drive letter; the environment variable `MISTINN_NEOFORGE_BUILD` puts Gradle's caches, output and run folders on another drive.
+
+## Project layout
+
+```text
+src/main/java/life/shizune/mistinn/
+  platform/          Fabric API's shapes on NeoForge (this repository's own)
+  client/platform/   the client's half
+  neoforge/          the NeoForge entry point, bridge, smoke and cross-loader runs, mixins
+  the rest           the mod itself, synced from Gilded; its folders are described in Gilded's README
+scripts/
+  sync_from_fabric.py     syncs sources, resources and the README
+  readme_from_fabric.py   writes this README from Gilded's
+  check_mixin_targets.py  checks every mixin's target is still there on NeoForge
+fabric.ref                the Gilded commit last synced from
+```
+
+## What comes next
+
+1. **The people of the Mist Inn**: number 3401 and the other hunters who never went home, to talk to ([design, in Chinese](https://github.com/keeiv/mistinn-exile/blob/main/docs/phase5-design.md)).
+2. **Later**: co-op.
+
+## Contributing
+
+This repository takes changes to the NeoForge layer only (the platform layer, the entry point and bridge, the sync); the mod's own code, story and art go to [the Gilded repository](https://github.com/keeiv/mistinn-exile). Read the [contributing guide](CONTRIBUTING.en.md) first.
+
+> [!IMPORTANT]
+> AI-assisted and hand-written contributions are treated alike. Pull requests must pass the security review, and textures and models must be original. See [Using AI tools](https://github.com/keeiv/mistinn-exile/blob/main/docs/CONTRIBUTING.en.md#using-ai-tools) in Gilded's contributing guide.
+
+Report problems on the [MoriTeahouse site](https://moriteahouse.shizune.life/account).
+
+## License
+
+Copyright (c) 2026 Keeiv.
+
+Licensed under the **GNU Affero General Public License v3.0 only (AGPL-3.0-only)**; see [LICENSE](../LICENSE) and [NOTICE](../NOTICE). The original textures and models share the code's license. The sound effects use edited CC0 recordings, some layered with the project's own noise synthesis. The score is arranged from CC0 instrument and metal percussion samples. Every sound file's sources are listed in [CREDITS.md](../CREDITS.md).
+
+> [!NOTE]
+> The wordmark is drawn with [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) (SIL Open Font License 1.1). Minecraft is a trademark of Mojang Studios; this mod is not affiliated with Mojang or Microsoft.
