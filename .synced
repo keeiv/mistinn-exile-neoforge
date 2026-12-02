@@ -383,6 +383,7 @@ src/main/java/life/shizune/mistinn/expedition/DamGround.java
 src/main/java/life/shizune/mistinn/expedition/DamStone.java
 src/main/java/life/shizune/mistinn/expedition/DamWorks.java
 src/main/java/life/shizune/mistinn/expedition/Expedition.java
+src/main/java/life/shizune/mistinn/expedition/ExpeditionBuilds.java
 src/main/java/life/shizune/mistinn/expedition/Grounds.java
 src/main/java/life/shizune/mistinn/expedition/Layout.java
 src/main/java/life/shizune/mistinn/expedition/Relics.java
@@ -624,8 +625,11 @@ src/main/java/life/shizune/mistinn/training/StationCeremony.java
 src/main/java/life/shizune/mistinn/training/StationMap.java
 src/main/java/life/shizune/mistinn/training/StationParts.java
 src/main/java/life/shizune/mistinn/training/TrainingGround.java
+src/main/java/life/shizune/mistinn/training/TrainingKit.java
 src/main/java/life/shizune/mistinn/training/TrainingLesson.java
+src/main/java/life/shizune/mistinn/training/TrainingPod.java
 src/main/java/life/shizune/mistinn/training/TrainingService.java
+src/main/java/life/shizune/mistinn/training/TrainingTargets.java
 src/main/java/life/shizune/mistinn/udasru/Udasru.java
 src/main/java/life/shizune/mistinn/udasru/UdasruArenas.java
 src/main/java/life/shizune/mistinn/udasru/UdasruBiomes.java
