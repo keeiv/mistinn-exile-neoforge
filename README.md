@@ -2,7 +2,14 @@
 
 [EN](docs/README.en.md) | **繁中**
 
-# 霧宿：追放（NeoForge）
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/mistinn-wordmark-light.png">
+    <img src="assets/logo/mistinn-wordmark.png" alt="霧宿：追放（NeoForge）" width="320">
+  </picture>
+  <br>
+  <sub>NeoForge</sub>
+</h1>
 
 **鏽錨站特派的追獵者，走進世界邊緣的禁區。**
 

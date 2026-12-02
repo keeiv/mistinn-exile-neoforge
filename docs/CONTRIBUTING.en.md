@@ -2,6 +2,11 @@
 
 **EN** | [繁中](../CONTRIBUTING.md)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/logo/mistinn-wordmark-en-light.png">
+  <img src="../assets/logo/mistinn-wordmark-en.png" alt="Mistinn: Exile (NeoForge)" width="226">
+</picture>
+
 </div>
 
 # Contributing

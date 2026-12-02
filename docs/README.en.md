@@ -2,7 +2,14 @@
 
 **EN** | [繁中](../README.md)
 
-# Mistinn: Exile (NeoForge)
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/logo/mistinn-wordmark-en-light.png">
+    <img src="../assets/logo/mistinn-wordmark-en.png" alt="Mistinn: Exile (NeoForge)" width="330">
+  </picture>
+  <br>
+  <sub>NeoForge</sub>
+</h1>
 
 **A hunter sent from Rust Anchor Station enters the forbidden zone at the edge of the world.**
 
