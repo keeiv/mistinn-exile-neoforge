@@ -38,6 +38,7 @@ As with two versions of one game, both hold the same blocks, items and creatures
 
 - **Edition gear**: a Frostsilver hunter can forge the Tide-Bell Maul, the Mistwalker Spear, the Salt Fang and the Frost Arrow; the Sunken Bell Greatsword, the Anchor Blade, the Bell Lure and the Shock Arrow only a Gilded hunter can. This follows your own edition; what is made works in anyone's hands, and can be traded with Gilded hunters.
 - **The land**: a world made in Frostsilver holds frostsilver bells in place of golden ones, twice the fog-bell stations out at sea, and half the lighthouses.
+- **What the mist gives up**: what rises out of the shore's fog follows your own edition. Round a Frostsilver hunter there are more Mist Shades and fewer Lamp Thralls; every kind still comes.
 - **Playing together**: Frostsilver joins Gilded worlds and Gilded joins Frostsilver ones, and joining says which edition the world is first. The connection is the mod's own Mistinn Network Protocol; NeoForge only carries the bytes.
 
 ## Playing
