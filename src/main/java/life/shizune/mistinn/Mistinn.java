@@ -91,6 +91,7 @@ public class Mistinn implements ModInitializer {
 		life.shizune.mistinn.hardship.RustAnchorWeapons.init();
 		life.shizune.mistinn.body.LostLimbs.init();
 		life.shizune.mistinn.story.StoryService.init();
+		life.shizune.mistinn.story.StoryDeep.init();
 		life.shizune.mistinn.epic.EpicService.register();
 		TrainingService.init();
 		life.shizune.mistinn.station.StationTalk.init();
@@ -113,6 +114,7 @@ public class Mistinn implements ModInitializer {
 		life.shizune.mistinn.domain.DomainService.register();
 		life.shizune.mistinn.rift.RiftService.register();
 		life.shizune.mistinn.terra.TerraService.register();
+		life.shizune.mistinn.deep.DeepService.register();
 		life.shizune.mistinn.terra.Settlements.register();
 		life.shizune.mistinn.terra.HomesteadTravel.register();
 		life.shizune.mistinn.terra.Elders.register();
