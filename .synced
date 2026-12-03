@@ -55,10 +55,12 @@ src/main/java/life/shizune/mistinn/client/ContentLevel.java
 src/main/java/life/shizune/mistinn/client/MistinnClient.java
 src/main/java/life/shizune/mistinn/client/achievement/ClientAchievements.java
 src/main/java/life/shizune/mistinn/client/achievement/TwoSided.java
+src/main/java/life/shizune/mistinn/client/anim/BlowsTaken.java
 src/main/java/life/shizune/mistinn/client/anim/CameraSwing.java
 src/main/java/life/shizune/mistinn/client/anim/Clip.java
 src/main/java/life/shizune/mistinn/client/anim/EffectVertex.java
 src/main/java/life/shizune/mistinn/client/anim/HeavyClient.java
+src/main/java/life/shizune/mistinn/client/anim/HitStop.java
 src/main/java/life/shizune/mistinn/client/anim/Motion.java
 src/main/java/life/shizune/mistinn/client/anim/Poser.java
 src/main/java/life/shizune/mistinn/client/anim/SwordQi.java
@@ -388,6 +390,9 @@ src/main/java/life/shizune/mistinn/client/wild/LanternLurkerRenderState.java
 src/main/java/life/shizune/mistinn/client/wild/LanternLurkerRenderer.java
 src/main/java/life/shizune/mistinn/client/wild/LanternToadModel.java
 src/main/java/life/shizune/mistinn/client/wild/LanternToadRenderer.java
+src/main/java/life/shizune/mistinn/client/wild/MireLeechModel.java
+src/main/java/life/shizune/mistinn/client/wild/MireLeechRenderState.java
+src/main/java/life/shizune/mistinn/client/wild/MireLeechRenderer.java
 src/main/java/life/shizune/mistinn/client/wild/OchreVultureModel.java
 src/main/java/life/shizune/mistinn/client/wild/OchreVultureRenderState.java
 src/main/java/life/shizune/mistinn/client/wild/OchreVultureRenderer.java
@@ -594,6 +599,7 @@ src/main/java/life/shizune/mistinn/residue/DeathMark.java
 src/main/java/life/shizune/mistinn/residue/Kept.java
 src/main/java/life/shizune/mistinn/residue/ResidueService.java
 src/main/java/life/shizune/mistinn/rift/Aftershock.java
+src/main/java/life/shizune/mistinn/rift/BloodPools.java
 src/main/java/life/shizune/mistinn/rift/RiftBeaconItem.java
 src/main/java/life/shizune/mistinn/rift/RiftChild.java
 src/main/java/life/shizune/mistinn/rift/RiftHerald.java
@@ -602,6 +608,7 @@ src/main/java/life/shizune/mistinn/rift/RiftService.java
 src/main/java/life/shizune/mistinn/rift/RiftShaper.java
 src/main/java/life/shizune/mistinn/rift/RiftTouched.java
 src/main/java/life/shizune/mistinn/rift/RiftWalker.java
+src/main/java/life/shizune/mistinn/rift/ScarCrystals.java
 src/main/java/life/shizune/mistinn/room/Invite.java
 src/main/java/life/shizune/mistinn/room/RoomKey.java
 src/main/java/life/shizune/mistinn/salt/SaltItem.java
@@ -735,13 +742,17 @@ src/main/java/life/shizune/mistinn/weapon/WeaponItem.java
 src/main/java/life/shizune/mistinn/weapon/WeaponMaterial.java
 src/main/java/life/shizune/mistinn/weapon/WeaponStyle.java
 src/main/java/life/shizune/mistinn/weapon/Weapons.java
+src/main/java/life/shizune/mistinn/wild/Carrion.java
+src/main/java/life/shizune/mistinn/wild/ChalkFall.java
 src/main/java/life/shizune/mistinn/wild/ChalkScorpion.java
 src/main/java/life/shizune/mistinn/wild/ChalkTortoise.java
+src/main/java/life/shizune/mistinn/wild/DustGusts.java
 src/main/java/life/shizune/mistinn/wild/DustStorm.java
 src/main/java/life/shizune/mistinn/wild/FenGas.java
 src/main/java/life/shizune/mistinn/wild/FenShaper.java
 src/main/java/life/shizune/mistinn/wild/LanternLurker.java
 src/main/java/life/shizune/mistinn/wild/LanternToad.java
+src/main/java/life/shizune/mistinn/wild/MireLeech.java
 src/main/java/life/shizune/mistinn/wild/OchreVulture.java
 src/main/java/life/shizune/mistinn/wild/SpireShaper.java
 src/main/java/life/shizune/mistinn/wild/WildService.java
@@ -4225,6 +4236,7 @@ src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker_glow.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_toad.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_toad_glow.png
+src/main/resources/assets/mistinn/textures/entity/wild/mire_leech.png
 src/main/resources/assets/mistinn/textures/entity/wild/ochre_vulture.png
 src/main/resources/assets/mistinn/textures/gui/charge.png
 src/main/resources/assets/mistinn/textures/gui/death/stabbed_heart.png
@@ -5109,6 +5121,7 @@ src/main/resources/data/mistinn/loot_table/entities/lamp_thrall.json
 src/main/resources/data/mistinn/loot_table/entities/land_shark.json
 src/main/resources/data/mistinn/loot_table/entities/lantern_lurker.json
 src/main/resources/data/mistinn/loot_table/entities/lantern_toad.json
+src/main/resources/data/mistinn/loot_table/entities/mire_leech.json
 src/main/resources/data/mistinn/loot_table/entities/mist_heron.json
 src/main/resources/data/mistinn/loot_table/entities/ochre_vulture.json
 src/main/resources/data/mistinn/loot_table/entities/pirate.json

@@ -109,9 +109,10 @@ public class MistinnClient implements ClientModInitializer {
 		KeyMapping voice = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.mistinn.voice", InputConstants.KEY_V, CATEGORY)
 		);
-		// the view jolts when one's own blow lands
+		// the view jolts, and the weapon catches a moment, when one's own blow lands
 		life.shizune.mistinn.platform.AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (level.isClientSide()) {
+				life.shizune.mistinn.client.anim.CameraSwing.strength(player.getAttackStrengthScale(0.5F));
 				life.shizune.mistinn.client.anim.CameraSwing.hit();
 			}
 			return net.minecraft.world.InteractionResult.PASS;
@@ -139,6 +140,7 @@ public class MistinnClient implements ClientModInitializer {
 		HudElementRegistry.addLast(Mistinn.id("thoughts"), new life.shizune.mistinn.client.path.Thoughts());
 		ClientTickEvents.END_CLIENT_TICK.register(life.shizune.mistinn.client.path.Thoughts::tick);
 		life.shizune.mistinn.client.anim.Tremors.register();
+		life.shizune.mistinn.client.anim.BlowsTaken.register();
 		ClientTickEvents.END_CLIENT_TICK.register(life.shizune.mistinn.client.path.InnerVoice::tick);
 		HudElementRegistry.addLast(Mistinn.id("minimap"), new MinimapHud());
 		HudElementRegistry.addLast(Mistinn.id("team"), new life.shizune.mistinn.client.team.TeamHud());
@@ -302,6 +304,10 @@ public class MistinnClient implements ClientModInitializer {
 			life.shizune.mistinn.client.wild.LanternToadModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.LANTERN_TOAD,
 			life.shizune.mistinn.client.wild.LanternToadRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.wild.MireLeechModel.LAYER,
+			life.shizune.mistinn.client.wild.MireLeechModel::createBodyLayer);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.MIRE_LEECH,
+			life.shizune.mistinn.client.wild.MireLeechRenderer::new);
 		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.wild.ChalkTortoiseModel.LAYER,
 			life.shizune.mistinn.client.wild.ChalkTortoiseModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.CHALK_TORTOISE,
