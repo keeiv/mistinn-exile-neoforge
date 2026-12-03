@@ -17,6 +17,8 @@ src/main/java/life/shizune/mistinn/block/GravestoneBlock.java
 src/main/java/life/shizune/mistinn/block/GravestoneBlockEntity.java
 src/main/java/life/shizune/mistinn/block/HubCoreBlock.java
 src/main/java/life/shizune/mistinn/block/HubSpireBlock.java
+src/main/java/life/shizune/mistinn/block/LanternMossBlock.java
+src/main/java/life/shizune/mistinn/block/LanternReedBlock.java
 src/main/java/life/shizune/mistinn/block/RedstoneSoilBlock.java
 src/main/java/life/shizune/mistinn/block/ReefPlantBlock.java
 src/main/java/life/shizune/mistinn/block/RefineryBlock.java
@@ -3532,6 +3534,17 @@ src/main/resources/assets/mistinn/sounds/gear/night_vision_stalk.ogg
 src/main/resources/assets/mistinn/sounds/gear/night_vision_stalk_end.ogg
 src/main/resources/assets/mistinn/sounds/item/guide/open_1.ogg
 src/main/resources/assets/mistinn/sounds/item/guide/open_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_3.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/tuck_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/tuck_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/ambient_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/ambient_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/ambient_3.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/death.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/hurt_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/lantern_toad/hurt_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_1.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_3.ogg
@@ -3546,6 +3559,7 @@ src/main/resources/assets/mistinn/sounds/music/epic_reveal.ogg
 src/main/resources/assets/mistinn/sounds/music/expedition.ogg
 src/main/resources/assets/mistinn/sounds/music/expedition_station.ogg
 src/main/resources/assets/mistinn/sounds/music/extract.ogg
+src/main/resources/assets/mistinn/sounds/music/fen.ogg
 src/main/resources/assets/mistinn/sounds/music/inn_morning.ogg
 src/main/resources/assets/mistinn/sounds/music/keeper.ogg
 src/main/resources/assets/mistinn/sounds/music/keeper_dark.ogg
@@ -3556,6 +3570,7 @@ src/main/resources/assets/mistinn/sounds/music/path_end.ogg
 src/main/resources/assets/mistinn/sounds/music/rift.ogg
 src/main/resources/assets/mistinn/sounds/music/rift_scar.ogg
 src/main/resources/assets/mistinn/sounds/music/shore.ogg
+src/main/resources/assets/mistinn/sounds/music/spires.ogg
 src/main/resources/assets/mistinn/sounds/music/terra.ogg
 src/main/resources/assets/mistinn/sounds/player/dive_1.ogg
 src/main/resources/assets/mistinn/sounds/player/dive_2.ogg

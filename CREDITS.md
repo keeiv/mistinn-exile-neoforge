@@ -35,6 +35,8 @@ Sound files are listed relative to `src/main/resources/assets/mistinn/sounds/`. 
 | --- | --- | --- |
 | `ambient/terra_loop.ogg` | `synth:highland wind through two moving bands of circular noise, a faint crystal shimmer and hum; a seamless stereo loop` | project synthesis |
 | `ambient/terra_chime_*.ogg` | `synth:a few crystal chimes, struck bars of six detuned partials, in a small room` | project synthesis |
+| `mob/lantern_toad/*.ogg` | `synth:low throat croaks, a buzzing tone pulsed by the throat sac; a sagging croak and breath for the death` | project synthesis |
+| `mob/chalk_tortoise/*.ogg` | `synth:a short hiss and a hollow shell thump for drawing in; a dry knock on chalk over a hollow body for a blow on the shell` | project synthesis |
 | `ambient/fen_loop.ogg` | `synth:low wet air from shaped noise, slow laps of water, a far insect trill and a few drops; a seamless stereo loop` | project synthesis |
 | `ambient/fen_croak_*.ogg` | `synth:low throat croaks, a buzzing tone pulsed by the throat sac, or a few soft bubble plops` | project synthesis |
 | `ambient/spires_loop.ogg` | `synth:dry gusting wind through moving noise bands, narrow whistles round pillar edges and a fine grit hiss; a seamless stereo loop` | project synthesis |
@@ -333,6 +335,8 @@ Sound files are listed relative to `src/main/resources/assets/mistinn/sounds/`. 
 | `music/keeper_turn.ogg` | `vsco_ce:gongscrape_mf`; `kenney_impact:impactBell_heavy_002` | CC0 1.0 sources |
 | `music/naval.ogg` | `vsco_ce:trumpet (sus)`; `vsco_ce:F horn (sus)`; `vsco_ce:tenor trombone (sus)`; `vsco_ce:cello section (spic, susvib)`; `vsco_ce:violin section (susVib)`; `vsco_ce:timpani`; `vsco_ce:bass drum`; `vsco_ce:snare`; `vsco_ce:anvil`; `vsco_ce:crash cymbals`; `vsco_ce:gong` | CC0 1.0 sources |
 | `music/terra.ogg` | `vsco_ce:violin section (susVib)`; `vsco_ce:cello section (susvib)`; `vsco_ce:F horn (sus)`; `vsco_ce:timpani`; `vsco_ce:gong`; `synth:crystal chimes, struck bars of six detuned partials` | CC0 1.0 sources + project synthesis |
+| `music/fen.ogg` | `vsco_ce:cello section (susvib)`; `vsco_ce:violin section (susVib)`; `vsco_ce:timpani`; `vsco_ce:gong`; `synth:dim lantern chimes, struck bars with the upper partials held back` | CC0 1.0 sources + project synthesis |
+| `music/spires.ogg` | `vsco_ce:cello section (spic, susvib)`; `vsco_ce:violin section (susVib)`; `vsco_ce:F horn (sus)`; `vsco_ce:timpani`; `synth:crystal chimes` | CC0 1.0 sources + project synthesis |
 | `epic/heartbeat.ogg` | `vsco_ce:timpani`; `vsco_ce:cello section (susvib)`; `vsco_ce:violin section (susVib)`; `vsco_ce:tenor trombone (sus)`; `vsco_ce:F horn (sus)`; `vsco_ce:trumpet (sus)`; `vsco_ce:gong`; `vsco_ce:crash cymbal`; `vsco_ce:bass drum`; `synth:heartbeat thump, a falling low sine` | CC0 1.0 sources + project synthesis |
 | `epic/click.ogg` | `synth:bronze bells, struck bars of six detuned partials, darkened` | CC0 1.0 sources + project synthesis |
 | `music/epic_field.ogg` | `vsco_ce:violin section (susVib)`; `vsco_ce:cello section (susvib)`; `vsco_ce:cello section (spic)`; `vsco_ce:F horn (sus)`; `vsco_ce:trumpet (sus)`; `vsco_ce:timpani`; `vsco_ce:crash cymbal` | CC0 1.0 sources + project synthesis |
