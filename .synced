@@ -369,6 +369,11 @@ src/main/java/life/shizune/mistinn/client/view/RunPose.java
 src/main/java/life/shizune/mistinn/client/view/ViewMotion.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceClient.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceScreen.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseModel.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseRenderState.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseRenderer.java
+src/main/java/life/shizune/mistinn/client/wild/LanternToadModel.java
+src/main/java/life/shizune/mistinn/client/wild/LanternToadRenderer.java
 src/main/java/life/shizune/mistinn/client/worldmap/ExploredMap.java
 src/main/java/life/shizune/mistinn/client/worldmap/ExploredMapScreen.java
 src/main/java/life/shizune/mistinn/client/worldmap/MapChrome.java
@@ -710,7 +715,9 @@ src/main/java/life/shizune/mistinn/weapon/WeaponItem.java
 src/main/java/life/shizune/mistinn/weapon/WeaponMaterial.java
 src/main/java/life/shizune/mistinn/weapon/WeaponStyle.java
 src/main/java/life/shizune/mistinn/weapon/Weapons.java
+src/main/java/life/shizune/mistinn/wild/ChalkTortoise.java
 src/main/java/life/shizune/mistinn/wild/FenShaper.java
+src/main/java/life/shizune/mistinn/wild/LanternToad.java
 src/main/java/life/shizune/mistinn/wild/SpireShaper.java
 src/main/java/life/shizune/mistinn/wild/WildService.java
 src/main/java/life/shizune/mistinn/wild/WildTravel.java
@@ -2382,7 +2389,17 @@ src/main/resources/assets/mistinn/models/item/wooden_scythe_in_hand.json
 src/main/resources/assets/mistinn/models/item/wooden_spear.json
 src/main/resources/assets/mistinn/models/item/wooden_spear_in_hand.json
 src/main/resources/assets/mistinn/sounds.json
+src/main/resources/assets/mistinn/sounds/ambient/fen_croak_1.ogg
+src/main/resources/assets/mistinn/sounds/ambient/fen_croak_2.ogg
+src/main/resources/assets/mistinn/sounds/ambient/fen_croak_3.ogg
+src/main/resources/assets/mistinn/sounds/ambient/fen_croak_4.ogg
+src/main/resources/assets/mistinn/sounds/ambient/fen_loop.ogg
 src/main/resources/assets/mistinn/sounds/ambient/shore_mist.ogg
+src/main/resources/assets/mistinn/sounds/ambient/spires_grit_1.ogg
+src/main/resources/assets/mistinn/sounds/ambient/spires_grit_2.ogg
+src/main/resources/assets/mistinn/sounds/ambient/spires_grit_3.ogg
+src/main/resources/assets/mistinn/sounds/ambient/spires_grit_4.ogg
+src/main/resources/assets/mistinn/sounds/ambient/spires_loop.ogg
 src/main/resources/assets/mistinn/sounds/ambient/station_cable_1.ogg
 src/main/resources/assets/mistinn/sounds/ambient/station_cable_2.ogg
 src/main/resources/assets/mistinn/sounds/ambient/station_cable_3.ogg
@@ -4105,6 +4122,9 @@ src/main/resources/assets/mistinn/textures/entity/udasru/townsman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/townswoman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/woodsman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/xiaoling_3409.png
+src/main/resources/assets/mistinn/textures/entity/wild/chalk_tortoise.png
+src/main/resources/assets/mistinn/textures/entity/wild/lantern_toad.png
+src/main/resources/assets/mistinn/textures/entity/wild/lantern_toad_glow.png
 src/main/resources/assets/mistinn/textures/gui/charge.png
 src/main/resources/assets/mistinn/textures/gui/death/stabbed_heart.png
 src/main/resources/assets/mistinn/textures/gui/death/torn_heart.png
@@ -4972,6 +4992,7 @@ src/main/resources/data/mistinn/loot_table/chests/spawn_station.json
 src/main/resources/data/mistinn/loot_table/chests/terra_ruin.json
 src/main/resources/data/mistinn/loot_table/chests/udasru_house.json
 src/main/resources/data/mistinn/loot_table/chests/watchpost.json
+src/main/resources/data/mistinn/loot_table/entities/chalk_tortoise.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_drake.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_elder.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_lizard.json
@@ -4981,6 +5002,7 @@ src/main/resources/data/mistinn/loot_table/entities/gilt_moth.json
 src/main/resources/data/mistinn/loot_table/entities/jade_antelope.json
 src/main/resources/data/mistinn/loot_table/entities/lamp_thrall.json
 src/main/resources/data/mistinn/loot_table/entities/land_shark.json
+src/main/resources/data/mistinn/loot_table/entities/lantern_toad.json
 src/main/resources/data/mistinn/loot_table/entities/mist_heron.json
 src/main/resources/data/mistinn/loot_table/entities/pirate.json
 src/main/resources/data/mistinn/loot_table/entities/rift_child.json
