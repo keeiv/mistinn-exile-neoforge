@@ -72,6 +72,12 @@ src/main/java/life/shizune/mistinn/client/combat/WeaponText.java
 src/main/java/life/shizune/mistinn/client/compat/ShaderIds.java
 src/main/java/life/shizune/mistinn/client/death/DeathScene.java
 src/main/java/life/shizune/mistinn/client/death/MissionEndScreen.java
+src/main/java/life/shizune/mistinn/client/deep/RustJellyModel.java
+src/main/java/life/shizune/mistinn/client/deep/RustJellyRenderState.java
+src/main/java/life/shizune/mistinn/client/deep/RustJellyRenderer.java
+src/main/java/life/shizune/mistinn/client/deep/SaltMimicModel.java
+src/main/java/life/shizune/mistinn/client/deep/SaltMimicRenderState.java
+src/main/java/life/shizune/mistinn/client/deep/SaltMimicRenderer.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
 src/main/java/life/shizune/mistinn/client/enemy/HeadshotArrowLayer.java
@@ -348,6 +354,9 @@ src/main/java/life/shizune/mistinn/client/worldmap/WorldMapScreen.java
 src/main/java/life/shizune/mistinn/deep/DeepPlaces.java
 src/main/java/life/shizune/mistinn/deep/DeepService.java
 src/main/java/life/shizune/mistinn/deep/DeepShaper.java
+src/main/java/life/shizune/mistinn/deep/DeepSpawner.java
+src/main/java/life/shizune/mistinn/deep/RustJelly.java
+src/main/java/life/shizune/mistinn/deep/SaltMimic.java
 src/main/java/life/shizune/mistinn/domain/Domain.java
 src/main/java/life/shizune/mistinn/domain/DomainService.java
 src/main/java/life/shizune/mistinn/domain/FindCommands.java
@@ -3398,8 +3407,12 @@ src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_2.png
 src/main/resources/assets/mistinn/textures/entity/rift/rift_walker_2_glow.png
 src/main/resources/assets/mistinn/textures/entity/rime_hermit.png
 src/main/resources/assets/mistinn/textures/entity/rime_hermit_glow.png
+src/main/resources/assets/mistinn/textures/entity/rust_jelly.png
+src/main/resources/assets/mistinn/textures/entity/rust_jelly_glow.png
 src/main/resources/assets/mistinn/textures/entity/rust_wheel.png
 src/main/resources/assets/mistinn/textures/entity/salt_corpse.png
+src/main/resources/assets/mistinn/textures/entity/salt_mimic.png
+src/main/resources/assets/mistinn/textures/entity/salt_mimic_glow.png
 src/main/resources/assets/mistinn/textures/entity/snuffer.png
 src/main/resources/assets/mistinn/textures/entity/snuffer_glow.png
 src/main/resources/assets/mistinn/textures/entity/snuffer_glow_soul.png
@@ -3920,6 +3933,7 @@ src/main/resources/data/mistinn/advancement/hunt/bestiary_full.json
 src/main/resources/data/mistinn/advancement/hunt/bounty.json
 src/main/resources/data/mistinn/advancement/hunt/break_windup.json
 src/main/resources/data/mistinn/advancement/hunt/camp_barrel.json
+src/main/resources/data/mistinn/advancement/hunt/chain_cut.json
 src/main/resources/data/mistinn/advancement/hunt/chime_lure.json
 src/main/resources/data/mistinn/advancement/hunt/commission_done.json
 src/main/resources/data/mistinn/advancement/hunt/drake_shattered.json
@@ -3970,6 +3984,7 @@ src/main/resources/data/mistinn/advancement/hunt/ruin_opened.json
 src/main/resources/data/mistinn/advancement/hunt/rust_wheel.json
 src/main/resources/data/mistinn/advancement/hunt/salt_bomb_three.json
 src/main/resources/data/mistinn/advancement/hunt/sea_seen.json
+src/main/resources/data/mistinn/advancement/hunt/seen_through.json
 src/main/resources/data/mistinn/advancement/hunt/sharpshooter.json
 src/main/resources/data/mistinn/advancement/hunt/shore_held.json
 src/main/resources/data/mistinn/advancement/hunt/siege_held.json
@@ -4326,6 +4341,8 @@ src/main/resources/data/mistinn/loot_table/entities/rift_herald.json
 src/main/resources/data/mistinn/loot_table/entities/rift_hound.json
 src/main/resources/data/mistinn/loot_table/entities/rift_walker.json
 src/main/resources/data/mistinn/loot_table/entities/rime_hermit.json
+src/main/resources/data/mistinn/loot_table/entities/rust_jelly.json
+src/main/resources/data/mistinn/loot_table/entities/salt_mimic.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_crate.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_locker.json
 src/main/resources/data/mistinn/loot_table/expedition/dam_safe.json
