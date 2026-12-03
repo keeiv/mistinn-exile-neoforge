@@ -306,6 +306,10 @@ public class MistinnClient implements ClientModInitializer {
 			life.shizune.mistinn.client.wild.ChalkTortoiseModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.CHALK_TORTOISE,
 			life.shizune.mistinn.client.wild.ChalkTortoiseRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.wild.LanternLurkerModel.LAYER,
+			life.shizune.mistinn.client.wild.LanternLurkerModel::createBodyLayer);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.LANTERN_LURKER,
+			life.shizune.mistinn.client.wild.LanternLurkerRenderer::new);
 		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.terra.GateSentryModel.LAYER,
 			life.shizune.mistinn.client.terra.GateSentryModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.GATE_SENTRY,
