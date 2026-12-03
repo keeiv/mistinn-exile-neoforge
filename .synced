@@ -736,6 +736,7 @@ src/main/java/life/shizune/mistinn/weapon/Weapons.java
 src/main/java/life/shizune/mistinn/wild/ChalkScorpion.java
 src/main/java/life/shizune/mistinn/wild/ChalkTortoise.java
 src/main/java/life/shizune/mistinn/wild/DustStorm.java
+src/main/java/life/shizune/mistinn/wild/FenGas.java
 src/main/java/life/shizune/mistinn/wild/FenShaper.java
 src/main/java/life/shizune/mistinn/wild/LanternLurker.java
 src/main/java/life/shizune/mistinn/wild/LanternToad.java
@@ -4213,6 +4214,7 @@ src/main/resources/assets/mistinn/textures/entity/udasru/townswoman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/woodsman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/xiaoling_3409.png
 src/main/resources/assets/mistinn/textures/entity/wild/chalk_scorpion.png
+src/main/resources/assets/mistinn/textures/entity/wild/chalk_scorpion_glow.png
 src/main/resources/assets/mistinn/textures/entity/wild/chalk_tortoise.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker_glow.png
