@@ -11,6 +11,7 @@ src/main/java/life/shizune/mistinn/block/BloodThornBlock.java
 src/main/java/life/shizune/mistinn/block/ConduitBlock.java
 src/main/java/life/shizune/mistinn/block/CrystalSproutBlock.java
 src/main/java/life/shizune/mistinn/block/FacilityGlassBlock.java
+src/main/java/life/shizune/mistinn/block/FenMireBlock.java
 src/main/java/life/shizune/mistinn/block/GoldenBellBlock.java
 src/main/java/life/shizune/mistinn/block/GrassRedstoneSoilBlock.java
 src/main/java/life/shizune/mistinn/block/GravestoneBlock.java
@@ -374,6 +375,9 @@ src/main/java/life/shizune/mistinn/client/view/RunPose.java
 src/main/java/life/shizune/mistinn/client/view/ViewMotion.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceClient.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceScreen.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionModel.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionRenderState.java
+src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionRenderer.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseModel.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseRenderState.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkTortoiseRenderer.java
@@ -723,6 +727,7 @@ src/main/java/life/shizune/mistinn/weapon/WeaponItem.java
 src/main/java/life/shizune/mistinn/weapon/WeaponMaterial.java
 src/main/java/life/shizune/mistinn/weapon/WeaponStyle.java
 src/main/java/life/shizune/mistinn/weapon/Weapons.java
+src/main/java/life/shizune/mistinn/wild/ChalkScorpion.java
 src/main/java/life/shizune/mistinn/wild/ChalkTortoise.java
 src/main/java/life/shizune/mistinn/wild/FenShaper.java
 src/main/java/life/shizune/mistinn/wild/LanternLurker.java
@@ -1511,6 +1516,7 @@ src/main/resources/assets/mistinn/blockstates/facility_frame.json
 src/main/resources/assets/mistinn/blockstates/facility_glass.json
 src/main/resources/assets/mistinn/blockstates/facility_lamp.json
 src/main/resources/assets/mistinn/blockstates/facility_panel.json
+src/main/resources/assets/mistinn/blockstates/fen_mire.json
 src/main/resources/assets/mistinn/blockstates/fen_peat.json
 src/main/resources/assets/mistinn/blockstates/frost_bell.json
 src/main/resources/assets/mistinn/blockstates/golden_bell.json
@@ -1726,6 +1732,7 @@ src/main/resources/assets/mistinn/items/facility_frame.json
 src/main/resources/assets/mistinn/items/facility_glass.json
 src/main/resources/assets/mistinn/items/facility_lamp.json
 src/main/resources/assets/mistinn/items/facility_panel.json
+src/main/resources/assets/mistinn/items/fen_mire.json
 src/main/resources/assets/mistinn/items/fen_peat.json
 src/main/resources/assets/mistinn/items/fish_offal.json
 src/main/resources/assets/mistinn/items/flare.json
@@ -1980,6 +1987,7 @@ src/main/resources/assets/mistinn/models/block/facility_frame.json
 src/main/resources/assets/mistinn/models/block/facility_glass.json
 src/main/resources/assets/mistinn/models/block/facility_lamp.json
 src/main/resources/assets/mistinn/models/block/facility_panel.json
+src/main/resources/assets/mistinn/models/block/fen_mire.json
 src/main/resources/assets/mistinn/models/block/fen_peat.json
 src/main/resources/assets/mistinn/models/block/frost_bell.json
 src/main/resources/assets/mistinn/models/block/golden_bell.json
@@ -3555,6 +3563,16 @@ src/main/resources/assets/mistinn/sounds/gear/night_vision_stalk.ogg
 src/main/resources/assets/mistinn/sounds/gear/night_vision_stalk_end.ogg
 src/main/resources/assets/mistinn/sounds/item/guide/open_1.ogg
 src/main/resources/assets/mistinn/sounds/item/guide/open_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/death.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/drop_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/drop_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/grit_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/grit_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/grit_3.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/hurt_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/hurt_2.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/sting_1.ogg
+src/main/resources/assets/mistinn/sounds/mob/chalk_scorpion/sting_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_1.ogg
 src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/chalk_tortoise/shell_3.ogg
@@ -3892,6 +3910,7 @@ src/main/resources/assets/mistinn/textures/block/facility_frame.png
 src/main/resources/assets/mistinn/textures/block/facility_glass.png
 src/main/resources/assets/mistinn/textures/block/facility_lamp.png
 src/main/resources/assets/mistinn/textures/block/facility_panel.png
+src/main/resources/assets/mistinn/textures/block/fen_mire.png
 src/main/resources/assets/mistinn/textures/block/fen_peat.png
 src/main/resources/assets/mistinn/textures/block/frost_bell.png
 src/main/resources/assets/mistinn/textures/block/golden_bell.png
@@ -4163,6 +4182,7 @@ src/main/resources/assets/mistinn/textures/entity/udasru/townsman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/townswoman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/woodsman.png
 src/main/resources/assets/mistinn/textures/entity/udasru/xiaoling_3409.png
+src/main/resources/assets/mistinn/textures/entity/wild/chalk_scorpion.png
 src/main/resources/assets/mistinn/textures/entity/wild/chalk_tortoise.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker.png
 src/main/resources/assets/mistinn/textures/entity/wild/lantern_lurker_glow.png
@@ -4957,6 +4977,7 @@ src/main/resources/data/mistinn/loot_table/blocks/crimson_moss.json
 src/main/resources/data/mistinn/loot_table/blocks/crimson_moss_carpet.json
 src/main/resources/data/mistinn/loot_table/blocks/crystal_sprout.json
 src/main/resources/data/mistinn/loot_table/blocks/dry_tussock.json
+src/main/resources/data/mistinn/loot_table/blocks/fen_mire.json
 src/main/resources/data/mistinn/loot_table/blocks/fen_peat.json
 src/main/resources/data/mistinn/loot_table/blocks/grass_redstone_soil.json
 src/main/resources/data/mistinn/loot_table/blocks/jade_fern.json
@@ -5037,6 +5058,7 @@ src/main/resources/data/mistinn/loot_table/chests/spawn_station.json
 src/main/resources/data/mistinn/loot_table/chests/terra_ruin.json
 src/main/resources/data/mistinn/loot_table/chests/udasru_house.json
 src/main/resources/data/mistinn/loot_table/chests/watchpost.json
+src/main/resources/data/mistinn/loot_table/entities/chalk_scorpion.json
 src/main/resources/data/mistinn/loot_table/entities/chalk_tortoise.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_drake.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_elder.json
