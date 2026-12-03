@@ -375,6 +375,7 @@ src/main/java/life/shizune/mistinn/client/view/RunPose.java
 src/main/java/life/shizune/mistinn/client/view/ViewMotion.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceClient.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceScreen.java
+src/main/java/life/shizune/mistinn/client/wild/AftershockClient.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionModel.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionRenderState.java
 src/main/java/life/shizune/mistinn/client/wild/ChalkScorpionRenderer.java
@@ -592,6 +593,7 @@ src/main/java/life/shizune/mistinn/registry/VanillaCreatureSounds.java
 src/main/java/life/shizune/mistinn/residue/DeathMark.java
 src/main/java/life/shizune/mistinn/residue/Kept.java
 src/main/java/life/shizune/mistinn/residue/ResidueService.java
+src/main/java/life/shizune/mistinn/rift/Aftershock.java
 src/main/java/life/shizune/mistinn/rift/RiftBeaconItem.java
 src/main/java/life/shizune/mistinn/rift/RiftChild.java
 src/main/java/life/shizune/mistinn/rift/RiftHerald.java
@@ -3908,6 +3910,9 @@ src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_1.ogg
 src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_2.ogg
 src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_3.ogg
 src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_4.ogg
+src/main/resources/assets/mistinn/sounds/weather/aftershock/rumble_1.ogg
+src/main/resources/assets/mistinn/sounds/weather/aftershock/rumble_2.ogg
+src/main/resources/assets/mistinn/sounds/weather/aftershock/rumble_3.ogg
 src/main/resources/assets/mistinn/sounds/weather/dust_storm/gust_1.ogg
 src/main/resources/assets/mistinn/sounds/weather/dust_storm/gust_2.ogg
 src/main/resources/assets/mistinn/sounds/weather/dust_storm/gust_3.ogg
