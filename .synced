@@ -370,6 +370,7 @@ src/main/java/life/shizune/mistinn/client/voice/VoiceClient.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceScreen.java
 src/main/java/life/shizune/mistinn/client/worldmap/ExploredMap.java
 src/main/java/life/shizune/mistinn/client/worldmap/ExploredMapScreen.java
+src/main/java/life/shizune/mistinn/client/worldmap/MapChrome.java
 src/main/java/life/shizune/mistinn/client/worldmap/SeenStory.java
 src/main/java/life/shizune/mistinn/client/worldmap/WorldMap.java
 src/main/java/life/shizune/mistinn/client/worldmap/WorldMapScreen.java
@@ -720,6 +721,8 @@ src/main/java/life/shizune/mistinn/world/SaltWorks.java
 src/main/java/life/shizune/mistinn/world/ShoreMist.java
 src/main/java/life/shizune/mistinn/world/Structures.java
 src/main/java/life/shizune/mistinn/world/Watchpost.java
+src/main/resources/assets/appleskin/textures/gui/sprites/tooltip_hunger_outline.png
+src/main/resources/assets/appleskin/textures/icons.png
 src/main/resources/assets/minecraft/sounds.json
 src/main/resources/assets/minecraft/textures/gui/advancements/backgrounds/adventure.png
 src/main/resources/assets/minecraft/textures/gui/advancements/backgrounds/end.png

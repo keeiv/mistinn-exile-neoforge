@@ -25,6 +25,14 @@ versionRange = "[26.3,26.4)"
 ordering = "NONE"
 side = "BOTH"
 
+# loaded after AppleSkin when it is there, so the station's hunger icons are the ones drawn
+[[dependencies.mistinn]]
+modId = "appleskin"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "CLIENT"
+
 [[mixins]]
 config = "mistinn.neoforge.mixins.json"
 
