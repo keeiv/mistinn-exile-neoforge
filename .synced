@@ -4233,6 +4233,8 @@ src/main/resources/assets/mistinn/textures/gui/guide/node_minor.png
 src/main/resources/assets/mistinn/textures/gui/guide/spread.png
 src/main/resources/assets/mistinn/textures/gui/guide/tabs.png
 src/main/resources/assets/mistinn/textures/gui/hanging_signs/mist_pine.png
+src/main/resources/assets/mistinn/textures/gui/intro/null_meridian_han.png
+src/main/resources/assets/mistinn/textures/gui/intro/null_meridian_han.png.mcmeta
 src/main/resources/assets/mistinn/textures/gui/intro/null_meridian_meridian.png
 src/main/resources/assets/mistinn/textures/gui/intro/null_meridian_meridian.png.mcmeta
 src/main/resources/assets/mistinn/textures/gui/intro/null_meridian_ring.png
