@@ -314,6 +314,10 @@ public class MistinnClient implements ClientModInitializer {
 			life.shizune.mistinn.client.wild.ChalkScorpionModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.CHALK_SCORPION,
 			life.shizune.mistinn.client.wild.ChalkScorpionRenderer::new);
+		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.wild.OchreVultureModel.LAYER,
+			life.shizune.mistinn.client.wild.OchreVultureModel::createBodyLayer);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.OCHRE_VULTURE,
+			life.shizune.mistinn.client.wild.OchreVultureRenderer::new);
 		life.shizune.mistinn.client.platform.ModelLayerRegistry.registerModelLayer(life.shizune.mistinn.client.terra.GateSentryModel.LAYER,
 			life.shizune.mistinn.client.terra.GateSentryModel::createBodyLayer);
 		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(life.shizune.mistinn.registry.MistinnEntities.GATE_SENTRY,
@@ -384,6 +388,8 @@ public class MistinnClient implements ClientModInitializer {
 			life.shizune.mistinn.client.naval.NavalClient.tick(minecraft);
 			life.shizune.mistinn.client.tide.TideClient.tick(minecraft);
 			life.shizune.mistinn.client.terra.SquallClient.tick(minecraft);
+			life.shizune.mistinn.client.wild.DustStormClient.tick(minecraft);
+			life.shizune.mistinn.client.wild.WispNightClient.tick(minecraft);
 			ExecutionView.tick(minecraft);
 			life.shizune.mistinn.client.death.DeathScene.tick(minecraft);
 			life.shizune.mistinn.client.mist.ShoreMistClient.tick(minecraft);

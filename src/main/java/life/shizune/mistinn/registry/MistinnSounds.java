@@ -267,6 +267,15 @@ public final class MistinnSounds {
 	public static final SoundEvent CHALK_SCORPION_STING = register("entity.chalk_scorpion.sting");
 	public static final SoundEvent CHALK_SCORPION_HURT = register("entity.chalk_scorpion.hurt");
 	public static final SoundEvent CHALK_SCORPION_DEATH = register("entity.chalk_scorpion.death");
+	public static final SoundEvent OCHRE_VULTURE_CRY = register("entity.ochre_vulture.cry");
+	public static final SoundEvent OCHRE_VULTURE_HISS = register("entity.ochre_vulture.hiss");
+	public static final SoundEvent OCHRE_VULTURE_FLAP = register("entity.ochre_vulture.flap");
+	public static final SoundEvent OCHRE_VULTURE_DIVE = register("entity.ochre_vulture.dive");
+	public static final SoundEvent OCHRE_VULTURE_PECK = register("entity.ochre_vulture.peck");
+	public static final SoundEvent OCHRE_VULTURE_HURT = register("entity.ochre_vulture.hurt");
+	public static final SoundEvent OCHRE_VULTURE_DEATH = register("entity.ochre_vulture.death");
+	public static final SoundEvent DUST_STORM_GUST = register("weather.dust_storm.gust");
+	public static final SoundEvent WISP_NIGHT_HUSH = register("weather.wisp_night.hush");
 
 	private MistinnSounds() {
 	}

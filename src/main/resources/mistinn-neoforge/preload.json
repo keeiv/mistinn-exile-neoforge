@@ -89,6 +89,7 @@
     "life.shizune.mistinn.weapon.HeavyService",
     "life.shizune.mistinn.weapon.ParryService",
     "life.shizune.mistinn.weapon.SkeletonAmmo",
+    "life.shizune.mistinn.wild.WildWeather",
     "life.shizune.mistinn.world.MistinnWorld",
     "life.shizune.mistinn.world.ShoreMist"
   ],
