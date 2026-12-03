@@ -128,6 +128,7 @@ src/main/java/life/shizune/mistinn/client/ledger/LedgerClient.java
 src/main/java/life/shizune/mistinn/client/ledger/SnufferScare.java
 src/main/java/life/shizune/mistinn/client/light/HeldLight.java
 src/main/java/life/shizune/mistinn/client/look/ContainerInk.java
+src/main/java/life/shizune/mistinn/client/look/LoadingMap.java
 src/main/java/life/shizune/mistinn/client/look/StationLook.java
 src/main/java/life/shizune/mistinn/client/look/ToastInk.java
 src/main/java/life/shizune/mistinn/client/look/WindowLook.java
@@ -709,6 +710,10 @@ src/main/java/life/shizune/mistinn/weapon/WeaponItem.java
 src/main/java/life/shizune/mistinn/weapon/WeaponMaterial.java
 src/main/java/life/shizune/mistinn/weapon/WeaponStyle.java
 src/main/java/life/shizune/mistinn/weapon/Weapons.java
+src/main/java/life/shizune/mistinn/wild/FenShaper.java
+src/main/java/life/shizune/mistinn/wild/SpireShaper.java
+src/main/java/life/shizune/mistinn/wild/WildService.java
+src/main/java/life/shizune/mistinn/wild/WildTravel.java
 src/main/java/life/shizune/mistinn/world/AnchorWreck.java
 src/main/java/life/shizune/mistinn/world/BellTower.java
 src/main/java/life/shizune/mistinn/world/Builder.java
@@ -1471,13 +1476,16 @@ src/main/resources/assets/mistinn/anim/use/surgery.json
 src/main/resources/assets/mistinn/anim/use/surgery_1p.json
 src/main/resources/assets/mistinn/anim/use/tourniquet.json
 src/main/resources/assets/mistinn/blockstates/anchor_iron.json
+src/main/resources/assets/mistinn/blockstates/banded_chalk.json
 src/main/resources/assets/mistinn/blockstates/bell_bronze.json
 src/main/resources/assets/mistinn/blockstates/blood_thorn.json
 src/main/resources/assets/mistinn/blockstates/chain_kelp.json
+src/main/resources/assets/mistinn/blockstates/chalk_stone.json
 src/main/resources/assets/mistinn/blockstates/charred_log.json
 src/main/resources/assets/mistinn/blockstates/crimson_moss.json
 src/main/resources/assets/mistinn/blockstates/crimson_moss_carpet.json
 src/main/resources/assets/mistinn/blockstates/crystal_sprout.json
+src/main/resources/assets/mistinn/blockstates/dry_tussock.json
 src/main/resources/assets/mistinn/blockstates/facility_conduit.json
 src/main/resources/assets/mistinn/blockstates/facility_crate.json
 src/main/resources/assets/mistinn/blockstates/facility_deck.json
@@ -1487,6 +1495,7 @@ src/main/resources/assets/mistinn/blockstates/facility_frame.json
 src/main/resources/assets/mistinn/blockstates/facility_glass.json
 src/main/resources/assets/mistinn/blockstates/facility_lamp.json
 src/main/resources/assets/mistinn/blockstates/facility_panel.json
+src/main/resources/assets/mistinn/blockstates/fen_peat.json
 src/main/resources/assets/mistinn/blockstates/frost_bell.json
 src/main/resources/assets/mistinn/blockstates/golden_bell.json
 src/main/resources/assets/mistinn/blockstates/grass_redstone_soil.json
@@ -1498,6 +1507,8 @@ src/main/resources/assets/mistinn/blockstates/jade_fern.json
 src/main/resources/assets/mistinn/blockstates/jade_grass.json
 src/main/resources/assets/mistinn/blockstates/jade_turf.json
 src/main/resources/assets/mistinn/blockstates/lamp_stand.json
+src/main/resources/assets/mistinn/blockstates/lantern_moss.json
+src/main/resources/assets/mistinn/blockstates/lantern_reed.json
 src/main/resources/assets/mistinn/blockstates/lattice_crystal.json
 src/main/resources/assets/mistinn/blockstates/lattice_crystal_dim.json
 src/main/resources/assets/mistinn/blockstates/marker_beacon.json
@@ -1517,6 +1528,7 @@ src/main/resources/assets/mistinn/blockstates/mist_pine_trapdoor.json
 src/main/resources/assets/mistinn/blockstates/mist_pine_wall_hanging_sign.json
 src/main/resources/assets/mistinn/blockstates/mist_pine_wall_sign.json
 src/main/resources/assets/mistinn/blockstates/mist_reed.json
+src/main/resources/assets/mistinn/blockstates/ochre_grit.json
 src/main/resources/assets/mistinn/blockstates/ore_bell.json
 src/main/resources/assets/mistinn/blockstates/radio.json
 src/main/resources/assets/mistinn/blockstates/redstone_soil.json
@@ -1632,6 +1644,7 @@ src/main/resources/assets/mistinn/items/backpack_light_5.json
 src/main/resources/assets/mistinn/items/backpack_light_6.json
 src/main/resources/assets/mistinn/items/backpack_light_n.json
 src/main/resources/assets/mistinn/items/backpack_n.json
+src/main/resources/assets/mistinn/items/banded_chalk.json
 src/main/resources/assets/mistinn/items/beef_sinew.json
 src/main/resources/assets/mistinn/items/beef_tallow.json
 src/main/resources/assets/mistinn/items/bell_bronze.json
@@ -1650,6 +1663,7 @@ src/main/resources/assets/mistinn/items/boots_n.json
 src/main/resources/assets/mistinn/items/broken_wiring.json
 src/main/resources/assets/mistinn/items/cannonball.json
 src/main/resources/assets/mistinn/items/chain_kelp.json
+src/main/resources/assets/mistinn/items/chalk_stone.json
 src/main/resources/assets/mistinn/items/charred_log.json
 src/main/resources/assets/mistinn/items/chicken_scraps.json
 src/main/resources/assets/mistinn/items/chime_arrow.json
@@ -1672,6 +1686,7 @@ src/main/resources/assets/mistinn/items/diamond_hammer.json
 src/main/resources/assets/mistinn/items/diamond_scythe.json
 src/main/resources/assets/mistinn/items/diamond_spear.json
 src/main/resources/assets/mistinn/items/drippings_porridge.json
+src/main/resources/assets/mistinn/items/dry_tussock.json
 src/main/resources/assets/mistinn/items/facility_conduit.json
 src/main/resources/assets/mistinn/items/facility_crate.json
 src/main/resources/assets/mistinn/items/facility_deck.json
@@ -1681,6 +1696,7 @@ src/main/resources/assets/mistinn/items/facility_frame.json
 src/main/resources/assets/mistinn/items/facility_glass.json
 src/main/resources/assets/mistinn/items/facility_lamp.json
 src/main/resources/assets/mistinn/items/facility_panel.json
+src/main/resources/assets/mistinn/items/fen_peat.json
 src/main/resources/assets/mistinn/items/fish_offal.json
 src/main/resources/assets/mistinn/items/flare.json
 src/main/resources/assets/mistinn/items/flashbang.json
@@ -1739,6 +1755,8 @@ src/main/resources/assets/mistinn/items/jade_turf.json
 src/main/resources/assets/mistinn/items/kelp_cake.json
 src/main/resources/assets/mistinn/items/lamp_oil.json
 src/main/resources/assets/mistinn/items/lamp_stand.json
+src/main/resources/assets/mistinn/items/lantern_moss.json
+src/main/resources/assets/mistinn/items/lantern_reed.json
 src/main/resources/assets/mistinn/items/lantern_staff.json
 src/main/resources/assets/mistinn/items/lattice_cell.json
 src/main/resources/assets/mistinn/items/lattice_chip.json
@@ -1788,6 +1806,7 @@ src/main/resources/assets/mistinn/items/netherite_hammer.json
 src/main/resources/assets/mistinn/items/netherite_scythe.json
 src/main/resources/assets/mistinn/items/netherite_spear.json
 src/main/resources/assets/mistinn/items/night_vision.json
+src/main/resources/assets/mistinn/items/ochre_grit.json
 src/main/resources/assets/mistinn/items/offal_soup.json
 src/main/resources/assets/mistinn/items/old_filter.json
 src/main/resources/assets/mistinn/items/old_valve.json
@@ -1905,9 +1924,11 @@ src/main/resources/assets/mistinn/lang/zh_hk.json
 src/main/resources/assets/mistinn/lang/zh_tw.json
 src/main/resources/assets/mistinn/models/block/anchor_iron.json
 src/main/resources/assets/mistinn/models/block/anchor_iron_horizontal.json
+src/main/resources/assets/mistinn/models/block/banded_chalk.json
 src/main/resources/assets/mistinn/models/block/bell_bronze.json
 src/main/resources/assets/mistinn/models/block/blood_thorn.json
 src/main/resources/assets/mistinn/models/block/chain_kelp.json
+src/main/resources/assets/mistinn/models/block/chalk_stone.json
 src/main/resources/assets/mistinn/models/block/charred_log.json
 src/main/resources/assets/mistinn/models/block/charred_log_horizontal.json
 src/main/resources/assets/mistinn/models/block/crimson_moss.json
@@ -1916,6 +1937,7 @@ src/main/resources/assets/mistinn/models/block/crystal_sprout_0.json
 src/main/resources/assets/mistinn/models/block/crystal_sprout_1.json
 src/main/resources/assets/mistinn/models/block/crystal_sprout_2.json
 src/main/resources/assets/mistinn/models/block/crystal_sprout_3.json
+src/main/resources/assets/mistinn/models/block/dry_tussock.json
 src/main/resources/assets/mistinn/models/block/facility_conduit.json
 src/main/resources/assets/mistinn/models/block/facility_conduit_lit.json
 src/main/resources/assets/mistinn/models/block/facility_crate.json
@@ -1928,6 +1950,7 @@ src/main/resources/assets/mistinn/models/block/facility_frame.json
 src/main/resources/assets/mistinn/models/block/facility_glass.json
 src/main/resources/assets/mistinn/models/block/facility_lamp.json
 src/main/resources/assets/mistinn/models/block/facility_panel.json
+src/main/resources/assets/mistinn/models/block/fen_peat.json
 src/main/resources/assets/mistinn/models/block/frost_bell.json
 src/main/resources/assets/mistinn/models/block/golden_bell.json
 src/main/resources/assets/mistinn/models/block/grass_redstone_soil.json
@@ -1945,6 +1968,9 @@ src/main/resources/assets/mistinn/models/block/jade_grass.json
 src/main/resources/assets/mistinn/models/block/jade_turf.json
 src/main/resources/assets/mistinn/models/block/lamp_stand.json
 src/main/resources/assets/mistinn/models/block/lamp_stand_lit.json
+src/main/resources/assets/mistinn/models/block/lantern_moss.json
+src/main/resources/assets/mistinn/models/block/lantern_reed_bottom.json
+src/main/resources/assets/mistinn/models/block/lantern_reed_top.json
 src/main/resources/assets/mistinn/models/block/lattice_crystal.json
 src/main/resources/assets/mistinn/models/block/lattice_crystal_dim.json
 src/main/resources/assets/mistinn/models/block/marker_beacon.json
@@ -1996,6 +2022,7 @@ src/main/resources/assets/mistinn/models/block/mist_pine_wall_hanging_sign.json
 src/main/resources/assets/mistinn/models/block/mist_pine_wall_sign.json
 src/main/resources/assets/mistinn/models/block/mist_reed_bottom.json
 src/main/resources/assets/mistinn/models/block/mist_reed_top.json
+src/main/resources/assets/mistinn/models/block/ochre_grit.json
 src/main/resources/assets/mistinn/models/block/ore_bell.json
 src/main/resources/assets/mistinn/models/block/radio.json
 src/main/resources/assets/mistinn/models/block/radio_lit.json
@@ -2162,6 +2189,7 @@ src/main/resources/assets/mistinn/models/item/diamond_scythe_in_hand.json
 src/main/resources/assets/mistinn/models/item/diamond_spear.json
 src/main/resources/assets/mistinn/models/item/diamond_spear_in_hand.json
 src/main/resources/assets/mistinn/models/item/drippings_porridge.json
+src/main/resources/assets/mistinn/models/item/dry_tussock.json
 src/main/resources/assets/mistinn/models/item/fish_offal.json
 src/main/resources/assets/mistinn/models/item/flare.json
 src/main/resources/assets/mistinn/models/item/flashbang.json
@@ -2217,6 +2245,7 @@ src/main/resources/assets/mistinn/models/item/jade_fern.json
 src/main/resources/assets/mistinn/models/item/jade_grass.json
 src/main/resources/assets/mistinn/models/item/kelp_cake.json
 src/main/resources/assets/mistinn/models/item/lamp_oil.json
+src/main/resources/assets/mistinn/models/item/lantern_reed.json
 src/main/resources/assets/mistinn/models/item/lantern_staff.json
 src/main/resources/assets/mistinn/models/item/lantern_staff_in_hand.json
 src/main/resources/assets/mistinn/models/item/lattice_cell.json
@@ -3780,10 +3809,13 @@ src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_3.ogg
 src/main/resources/assets/mistinn/sounds/weapon/salt_fang/swing_4.ogg
 src/main/resources/assets/mistinn/textures/block/anchor_iron.png
 src/main/resources/assets/mistinn/textures/block/anchor_iron_top.png
+src/main/resources/assets/mistinn/textures/block/banded_chalk.png
+src/main/resources/assets/mistinn/textures/block/banded_chalk_top.png
 src/main/resources/assets/mistinn/textures/block/bell_base.png
 src/main/resources/assets/mistinn/textures/block/bell_bronze.png
 src/main/resources/assets/mistinn/textures/block/blood_thorn.png
 src/main/resources/assets/mistinn/textures/block/chain_kelp.png
+src/main/resources/assets/mistinn/textures/block/chalk_stone.png
 src/main/resources/assets/mistinn/textures/block/charred_log.png
 src/main/resources/assets/mistinn/textures/block/charred_log_top.png
 src/main/resources/assets/mistinn/textures/block/crimson_moss.png
@@ -3791,6 +3823,7 @@ src/main/resources/assets/mistinn/textures/block/crystal_sprout_0.png
 src/main/resources/assets/mistinn/textures/block/crystal_sprout_1.png
 src/main/resources/assets/mistinn/textures/block/crystal_sprout_2.png
 src/main/resources/assets/mistinn/textures/block/crystal_sprout_3.png
+src/main/resources/assets/mistinn/textures/block/dry_tussock.png
 src/main/resources/assets/mistinn/textures/block/facility_conduit_flat.png
 src/main/resources/assets/mistinn/textures/block/facility_conduit_flat_lit.png
 src/main/resources/assets/mistinn/textures/block/facility_crate.png
@@ -3801,6 +3834,7 @@ src/main/resources/assets/mistinn/textures/block/facility_frame.png
 src/main/resources/assets/mistinn/textures/block/facility_glass.png
 src/main/resources/assets/mistinn/textures/block/facility_lamp.png
 src/main/resources/assets/mistinn/textures/block/facility_panel.png
+src/main/resources/assets/mistinn/textures/block/fen_peat.png
 src/main/resources/assets/mistinn/textures/block/frost_bell.png
 src/main/resources/assets/mistinn/textures/block/golden_bell.png
 src/main/resources/assets/mistinn/textures/block/grass_redstone_soil_side.png
@@ -3821,6 +3855,9 @@ src/main/resources/assets/mistinn/textures/block/jade_turf_side.png
 src/main/resources/assets/mistinn/textures/block/jade_turf_top.png
 src/main/resources/assets/mistinn/textures/block/lamp_stand.png
 src/main/resources/assets/mistinn/textures/block/lamp_stand_lit.png
+src/main/resources/assets/mistinn/textures/block/lantern_moss.png
+src/main/resources/assets/mistinn/textures/block/lantern_reed_bottom.png
+src/main/resources/assets/mistinn/textures/block/lantern_reed_top.png
 src/main/resources/assets/mistinn/textures/block/lattice_crystal.png
 src/main/resources/assets/mistinn/textures/block/lattice_crystal_dim.png
 src/main/resources/assets/mistinn/textures/block/marker_beacon.png
@@ -3835,6 +3872,7 @@ src/main/resources/assets/mistinn/textures/block/mist_pine_sign.png
 src/main/resources/assets/mistinn/textures/block/mist_pine_trapdoor.png
 src/main/resources/assets/mistinn/textures/block/mist_reed_bottom.png
 src/main/resources/assets/mistinn/textures/block/mist_reed_top.png
+src/main/resources/assets/mistinn/textures/block/ochre_grit.png
 src/main/resources/assets/mistinn/textures/block/ore_bell.png
 src/main/resources/assets/mistinn/textures/block/radio_front.png
 src/main/resources/assets/mistinn/textures/block/radio_front_lit.png
@@ -4844,17 +4882,23 @@ src/main/resources/data/mistinn/dimension_type/expedition_dam.json
 src/main/resources/data/mistinn/dimension_type/expedition_rift_edge.json
 src/main/resources/data/mistinn/dimension_type/expedition_station.json
 src/main/resources/data/mistinn/loot_table/blocks/anchor_iron.json
+src/main/resources/data/mistinn/loot_table/blocks/banded_chalk.json
 src/main/resources/data/mistinn/loot_table/blocks/bell_bronze.json
 src/main/resources/data/mistinn/loot_table/blocks/blood_thorn.json
 src/main/resources/data/mistinn/loot_table/blocks/chain_kelp.json
+src/main/resources/data/mistinn/loot_table/blocks/chalk_stone.json
 src/main/resources/data/mistinn/loot_table/blocks/charred_log.json
 src/main/resources/data/mistinn/loot_table/blocks/crimson_moss.json
 src/main/resources/data/mistinn/loot_table/blocks/crimson_moss_carpet.json
 src/main/resources/data/mistinn/loot_table/blocks/crystal_sprout.json
+src/main/resources/data/mistinn/loot_table/blocks/dry_tussock.json
+src/main/resources/data/mistinn/loot_table/blocks/fen_peat.json
 src/main/resources/data/mistinn/loot_table/blocks/grass_redstone_soil.json
 src/main/resources/data/mistinn/loot_table/blocks/jade_fern.json
 src/main/resources/data/mistinn/loot_table/blocks/jade_grass.json
 src/main/resources/data/mistinn/loot_table/blocks/jade_turf.json
+src/main/resources/data/mistinn/loot_table/blocks/lantern_moss.json
+src/main/resources/data/mistinn/loot_table/blocks/lantern_reed.json
 src/main/resources/data/mistinn/loot_table/blocks/lattice_crystal.json
 src/main/resources/data/mistinn/loot_table/blocks/lattice_crystal_dim.json
 src/main/resources/data/mistinn/loot_table/blocks/marker_beacon.json
@@ -4872,6 +4916,7 @@ src/main/resources/data/mistinn/loot_table/blocks/mist_pine_slab.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_pine_stairs.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_pine_trapdoor.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_reed.json
+src/main/resources/data/mistinn/loot_table/blocks/ochre_grit.json
 src/main/resources/data/mistinn/loot_table/blocks/ore_bell.json
 src/main/resources/data/mistinn/loot_table/blocks/redstone_soil.json
 src/main/resources/data/mistinn/loot_table/blocks/rift_crystal_block.json
@@ -5180,6 +5225,8 @@ src/main/resources/data/mistinn/tags/item/leggings.json
 src/main/resources/data/mistinn/tags/item/mist_pine_logs.json
 src/main/resources/data/mistinn/tags/item/repairs_hunter_gear.json
 src/main/resources/data/mistinn/tags/item/weapons.json
+src/main/resources/data/mistinn/worldgen/biome/lantern_fen.json
+src/main/resources/data/mistinn/worldgen/biome/ochre_spires.json
 src/main/resources/data/mistinn/worldgen/biome/rift_edge.json
 src/main/resources/data/mistinn/worldgen/biome/rift_open.json
 src/main/resources/data/mistinn/worldgen/biome/rift_scar.json
