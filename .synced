@@ -348,6 +348,12 @@ src/main/java/life/shizune/mistinn/client/title/StorySelectScreen.java
 src/main/java/life/shizune/mistinn/client/title/TeahouseIntroScreen.java
 src/main/java/life/shizune/mistinn/client/title/TerminalBackdrop.java
 src/main/java/life/shizune/mistinn/client/title/TerminalTile.java
+src/main/java/life/shizune/mistinn/client/title/portrait/Portrait.java
+src/main/java/life/shizune/mistinn/client/title/portrait/PortraitImages.java
+src/main/java/life/shizune/mistinn/client/title/portrait/PortraitLayer.java
+src/main/java/life/shizune/mistinn/client/title/portrait/PortraitScreen.java
+src/main/java/life/shizune/mistinn/client/title/portrait/PortraitSlider.java
+src/main/java/life/shizune/mistinn/client/title/portrait/Portraits.java
 src/main/java/life/shizune/mistinn/client/training/DropCinematic.java
 src/main/java/life/shizune/mistinn/client/training/DropScreen.java
 src/main/java/life/shizune/mistinn/client/training/StationAmbience.java
