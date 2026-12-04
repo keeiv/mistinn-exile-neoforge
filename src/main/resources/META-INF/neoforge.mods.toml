@@ -8,7 +8,7 @@ version = "${version}"
 displayName = "霧宿：追放"
 authors = "森之宿茶室 MoriTeahouse"
 displayURL = "https://moriteahouse.shizune.life/"
-iconFile = "assets/mistinn/icon.png"
+iconFile = "mistinn-neoforge/icon.png"
 description = "Mistinn: Exile. A hunter from Rust Anchor Station enters the forbidden zone at the edge of the world."
 
 [[dependencies.mistinn]]

@@ -63,6 +63,7 @@ src/main/java/life/shizune/mistinn/client/anim/HeavyClient.java
 src/main/java/life/shizune/mistinn/client/anim/HitStop.java
 src/main/java/life/shizune/mistinn/client/anim/Motion.java
 src/main/java/life/shizune/mistinn/client/anim/Poser.java
+src/main/java/life/shizune/mistinn/client/anim/SwingWhoosh.java
 src/main/java/life/shizune/mistinn/client/anim/SwordQi.java
 src/main/java/life/shizune/mistinn/client/anim/Tremors.java
 src/main/java/life/shizune/mistinn/client/anim/WeaponSwings.java
@@ -417,8 +418,10 @@ src/main/java/life/shizune/mistinn/edition/Edition.java
 src/main/java/life/shizune/mistinn/edition/Exclusives.java
 src/main/java/life/shizune/mistinn/elite/Affix.java
 src/main/java/life/shizune/mistinn/elite/EliteService.java
+src/main/java/life/shizune/mistinn/enemy/ArmourRing.java
 src/main/java/life/shizune/mistinn/enemy/CircleGoal.java
 src/main/java/life/shizune/mistinn/enemy/CryService.java
+src/main/java/life/shizune/mistinn/enemy/CrystalShards.java
 src/main/java/life/shizune/mistinn/enemy/EnemyRig.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionMove.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionService.java
