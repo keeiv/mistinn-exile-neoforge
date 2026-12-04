@@ -77,6 +77,8 @@ src/main/java/life/shizune/mistinn/client/combat/ParryClient.java
 src/main/java/life/shizune/mistinn/client/combat/RustAnchorWeaponText.java
 src/main/java/life/shizune/mistinn/client/combat/WeaponText.java
 src/main/java/life/shizune/mistinn/client/compat/ShaderIds.java
+src/main/java/life/shizune/mistinn/client/cunning/CunningPose.java
+src/main/java/life/shizune/mistinn/client/cunning/RodHookRenderer.java
 src/main/java/life/shizune/mistinn/client/death/DeathScene.java
 src/main/java/life/shizune/mistinn/client/death/MissionEndScreen.java
 src/main/java/life/shizune/mistinn/client/deep/RustJellyModel.java
@@ -405,6 +407,18 @@ src/main/java/life/shizune/mistinn/client/worldmap/MapChrome.java
 src/main/java/life/shizune/mistinn/client/worldmap/SeenStory.java
 src/main/java/life/shizune/mistinn/client/worldmap/WorldMap.java
 src/main/java/life/shizune/mistinn/client/worldmap/WorldMapScreen.java
+src/main/java/life/shizune/mistinn/cunning/Arming.java
+src/main/java/life/shizune/mistinn/cunning/Budget.java
+src/main/java/life/shizune/mistinn/cunning/Cunning.java
+src/main/java/life/shizune/mistinn/cunning/Guard.java
+src/main/java/life/shizune/mistinn/cunning/Laid.java
+src/main/java/life/shizune/mistinn/cunning/Mason.java
+src/main/java/life/shizune/mistinn/cunning/Moves.java
+src/main/java/life/shizune/mistinn/cunning/Omens.java
+src/main/java/life/shizune/mistinn/cunning/Rod.java
+src/main/java/life/shizune/mistinn/cunning/RodHook.java
+src/main/java/life/shizune/mistinn/cunning/Tell.java
+src/main/java/life/shizune/mistinn/cunning/Wits.java
 src/main/java/life/shizune/mistinn/deep/DeepPlaces.java
 src/main/java/life/shizune/mistinn/deep/DeepService.java
 src/main/java/life/shizune/mistinn/deep/DeepShaper.java
