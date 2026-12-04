@@ -617,6 +617,7 @@ src/main/java/life/shizune/mistinn/net/Mirror.java
 src/main/java/life/shizune/mistinn/net/Mnp.java
 src/main/java/life/shizune/mistinn/net/Synced.java
 src/main/java/life/shizune/mistinn/path/ApostleMove.java
+src/main/java/life/shizune/mistinn/path/ApostleTerms.java
 src/main/java/life/shizune/mistinn/path/PathChronicle.java
 src/main/java/life/shizune/mistinn/path/PathMemorials.java
 src/main/java/life/shizune/mistinn/path/PathService.java
@@ -1427,6 +1428,11 @@ src/main/resources/assets/mistinn/anim/down/aid.json
 src/main/resources/assets/mistinn/anim/down/drag.json
 src/main/resources/assets/mistinn/anim/down/dragged.json
 src/main/resources/assets/mistinn/anim/down/fall.json
+src/main/resources/assets/mistinn/anim/duel/apostle/camera.json
+src/main/resources/assets/mistinn/anim/duel/apostle/foe.json
+src/main/resources/assets/mistinn/anim/duel/apostle/hunter.json
+src/main/resources/assets/mistinn/anim/duel/apostle/portrait.json
+src/main/resources/assets/mistinn/anim/duel/apostle/script.json
 src/main/resources/assets/mistinn/anim/duel/bell/camera.json
 src/main/resources/assets/mistinn/anim/duel/bell/foe.json
 src/main/resources/assets/mistinn/anim/duel/bell/hunter.json
@@ -3685,6 +3691,8 @@ src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_1.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_3.ogg
 src/main/resources/assets/mistinn/sounds/music/content_warning.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/apostle.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/apostle_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/bell.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/bell_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/list.ogg
