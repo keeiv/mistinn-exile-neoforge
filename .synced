@@ -1437,6 +1437,11 @@ src/main/resources/assets/mistinn/anim/duel/snuffer/foe.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/hunter.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/portrait.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/script.json
+src/main/resources/assets/mistinn/anim/duel/wheel/camera.json
+src/main/resources/assets/mistinn/anim/duel/wheel/foe.json
+src/main/resources/assets/mistinn/anim/duel/wheel/hunter.json
+src/main/resources/assets/mistinn/anim/duel/wheel/portrait.json
+src/main/resources/assets/mistinn/anim/duel/wheel/script.json
 src/main/resources/assets/mistinn/anim/enemy/hunt_beast.json
 src/main/resources/assets/mistinn/anim/enemy/hunt_brute.json
 src/main/resources/assets/mistinn/anim/enemy/hunt_enderman.json
@@ -3685,6 +3690,8 @@ src/main/resources/assets/mistinn/sounds/music/duel/bell_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/list.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/snuffer.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/snuffer_intro.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/wheel.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/wheel_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/elder.ogg
 src/main/resources/assets/mistinn/sounds/music/epic_capital.ogg
 src/main/resources/assets/mistinn/sounds/music/epic_end.ogg
