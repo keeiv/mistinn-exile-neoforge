@@ -82,7 +82,11 @@ public class MistinnClient implements ClientModInitializer {
 		life.shizune.mistinn.client.platform.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			life.shizune.mistinn.client.anim.HeavyClient.forgetAll();
 			life.shizune.mistinn.client.combat.ParryClient.forgetAll();
+			life.shizune.mistinn.client.gear.SmokeRingClient.forgetAll();
 		});
+		life.shizune.mistinn.client.platform.ClientPlayNetworking.registerGlobalReceiver(life.shizune.mistinn.gear.SmokeRing.RingPayload.TYPE,
+			(payload, context) -> life.shizune.mistinn.client.gear.SmokeRingClient.received(payload));
+		life.shizune.mistinn.client.platform.ClientTickEvents.END_CLIENT_TICK.register(life.shizune.mistinn.client.gear.SmokeRingClient::tick);
 		life.shizune.mistinn.achievement.AchievementService.clientHas = life.shizune.mistinn.client.achievement.ClientAchievements::has;
 		life.shizune.mistinn.weapon.HeavyService.clientBusy = life.shizune.mistinn.client.move.RollClient::busy;
 		life.shizune.mistinn.client.platform.ClientPlayNetworking.registerGlobalReceiver(life.shizune.mistinn.stamina.RollService.RollAnimPayload.TYPE,
