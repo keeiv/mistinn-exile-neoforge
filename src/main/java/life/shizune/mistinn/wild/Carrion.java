@@ -37,7 +37,8 @@ public final class Carrion {
 				return;
 			}
 			Domain domain = DomainService.at(level.getServer(), entity.getX(), entity.getZ());
-			if (domain != null && domain.kind() == Domain.Kind.SPIRES) {
+			// only what lies under the open sky: a bat smothered in a cave is nothing to a bird overhead
+			if (domain != null && domain.kind() == Domain.Kind.SPIRES && level.canSeeSky(entity.blockPosition().above())) {
 				fell(entity.blockPosition());
 			}
 		});
@@ -61,6 +62,11 @@ public final class Carrion {
 				it.remove();
 			}
 		}
+	}
+
+	/** What fell here has been picked clean: the place is forgotten. */
+	public static void eaten(final BlockPos pos) {
+		SPOTS.removeIf(spot -> spot.pos().distManhattan(pos) <= 2);
 	}
 
 	/** The nearest place something has lately fallen, within this reach across the ground, if any. */
