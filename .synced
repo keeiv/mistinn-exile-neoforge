@@ -1427,6 +1427,11 @@ src/main/resources/assets/mistinn/anim/down/aid.json
 src/main/resources/assets/mistinn/anim/down/drag.json
 src/main/resources/assets/mistinn/anim/down/dragged.json
 src/main/resources/assets/mistinn/anim/down/fall.json
+src/main/resources/assets/mistinn/anim/duel/bell/camera.json
+src/main/resources/assets/mistinn/anim/duel/bell/foe.json
+src/main/resources/assets/mistinn/anim/duel/bell/hunter.json
+src/main/resources/assets/mistinn/anim/duel/bell/portrait.json
+src/main/resources/assets/mistinn/anim/duel/bell/script.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/camera.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/foe.json
 src/main/resources/assets/mistinn/anim/duel/snuffer/hunter.json
@@ -3675,6 +3680,8 @@ src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_1.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_2.ogg
 src/main/resources/assets/mistinn/sounds/mob/rift_hound/howl_3.ogg
 src/main/resources/assets/mistinn/sounds/music/content_warning.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/bell.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/bell_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/list.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/snuffer.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/snuffer_intro.ogg
