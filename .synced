@@ -229,6 +229,7 @@ src/main/java/life/shizune/mistinn/client/mixin/OwnBodyHandsMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/OwnBodyModelMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/OwnHandHeightMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/OwnHandMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/OwnerIdentityMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/PlayerInfoSkinMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/QuickWheelMouseMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/RecipeBookGridMixin.java
@@ -651,6 +652,7 @@ src/main/java/life/shizune/mistinn/rift/RiftShaper.java
 src/main/java/life/shizune/mistinn/rift/RiftTouched.java
 src/main/java/life/shizune/mistinn/rift/RiftWalker.java
 src/main/java/life/shizune/mistinn/rift/ScarCrystals.java
+src/main/java/life/shizune/mistinn/room/Identity.java
 src/main/java/life/shizune/mistinn/room/Invite.java
 src/main/java/life/shizune/mistinn/room/RoomKey.java
 src/main/java/life/shizune/mistinn/salt/SaltItem.java

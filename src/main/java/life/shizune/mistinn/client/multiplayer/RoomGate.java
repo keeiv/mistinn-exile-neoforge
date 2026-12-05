@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import life.shizune.mistinn.client.mixin.HandshakeServerDataAccessor;
+import life.shizune.mistinn.room.Identity;
 import life.shizune.mistinn.room.Invite;
 import life.shizune.mistinn.room.RoomKey;
 import life.shizune.mistinn.client.platform.ClientLoginNetworking;
@@ -49,6 +50,27 @@ public final class RoomGate {
 			FriendlyByteBuf question = new FriendlyByteBuf(Unpooled.buffer());
 			question.writeBytes(challenge);
 			sender.sendPacket(RoomKey.CHANNEL, question);
+			// and who they were before, if anyone: a guest without the question (an older mod) is who they say they are
+			sender.sendPacket(Identity.CHANNEL, new FriendlyByteBuf(Unpooled.buffer()));
+		});
+		ServerLoginNetworking.registerGlobalReceiver(Identity.CHANNEL, (server, handler, understood, buf, synchronizer, responseSender) -> {
+			if (!understood || buf.readableBytes() == 0 || !((RoomHosting.Login) handler).mistinn$isGuest()) {
+				return;
+			}
+			@Nullable String earlier = Identity.name(buf.readUtf(16));
+			if (earlier != null) {
+				((RoomHosting.Login) handler).mistinn$claim(earlier);
+			}
+		});
+		ClientLoginNetworking.registerGlobalReceiver(Identity.CHANNEL, (client, handler, buf, listenerAdder) -> {
+			FriendlyByteBuf answer = new FriendlyByteBuf(Unpooled.buffer());
+			// only a room this player holds an invite to is told: any other server asking gets nothing
+			ServerData target = ((HandshakeServerDataAccessor) handler).mistinn$serverData();
+			@Nullable String earlier = target == null || Invites.forAddress(target.ip) == null ? null : Identity.hiddenName();
+			if (earlier != null) {
+				answer.writeUtf(earlier, 16);
+			}
+			return CompletableFuture.completedFuture(answer);
 		});
 		ServerLoginNetworking.registerGlobalReceiver(RoomKey.CHANNEL, (server, handler, understood, buf, synchronizer, responseSender) -> {
 			byte[] challenge = CHALLENGES.remove(handler);
