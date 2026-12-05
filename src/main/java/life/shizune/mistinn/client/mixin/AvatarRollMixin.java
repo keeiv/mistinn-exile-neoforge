@@ -62,11 +62,35 @@ public abstract class AvatarRollMixin {
 		life.shizune.mistinn.client.team.DownPose.State down = death == null && execution == null
 			? life.shizune.mistinn.client.team.DownPose.sample(entity, partialTicks) : null;
 		state.setData(life.shizune.mistinn.client.team.DownPose.KEY, down);
+		// their blade held, they stand as the holding has them, squared to the one who holds it
+		life.shizune.mistinn.client.path.FlooredPose.Shown bound = death == null && execution == null && entity instanceof net.minecraft.world.entity.player.Player held
+			? life.shizune.mistinn.client.path.BoundPose.sample(held, partialTicks) : null;
+		state.setData(life.shizune.mistinn.client.path.BoundPose.KEY, bound);
+		if (bound != null && down == null) {
+			state.bodyRot = life.shizune.mistinn.path.BladeBind.get((net.minecraft.world.entity.player.Player) entity).yaw();
+			state.yRot = 0.0F;
+			state.xRot = 0.0F;
+			state.isCrouching = false;
+			state.walkAnimationSpeed = 0.0F;
+		}
 		if (down != null) {
 			state.swimAmount = 0.0F;
 			state.isCrouching = false;
 			// dragged, they turn to lie head toward the rescuer
 			state.bodyRot = life.shizune.mistinn.client.team.DownPose.facing(down, state.bodyRot);
+			// put on their back in a fight they lie the way they went over, wherever they look
+			life.shizune.mistinn.path.Floored.State floored = entity instanceof net.minecraft.world.entity.player.Player lying
+				&& !life.shizune.mistinn.team.DownService.isDown(lying) ? life.shizune.mistinn.path.Floored.get(lying) : null;
+			if (floored != null) {
+				state.bodyRot = floored.yaw();
+				state.yRot = 0.0F;
+				state.xRot = 0.0F;
+				if (entity == net.minecraft.client.Minecraft.getInstance().player && life.shizune.mistinn.client.path.FlooredView.active()) {
+					// through their own eyes the hand lying on their chest would hold what it carries up against the eye
+					state.rightHandItemState.clear();
+					state.leftHandItemState.clear();
+				}
+			}
 		}
 		// a rescuer dragging someone bends into the pull
 		boolean dragging = down == null && death == null && execution == null && life.shizune.mistinn.client.team.DragPose.dragging(entity);
@@ -174,7 +198,7 @@ public abstract class AvatarRollMixin {
 	 */
 	@Inject(method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V", at = @At("TAIL"))
 	private void mistinn$standBack(final AvatarRenderState state, final PoseStack pose, final float bodyRot, final float entityScale, final CallbackInfo ci) {
-		if (Boolean.TRUE.equals(state.getData(OwnBody.KEY))) {
+		if (Boolean.TRUE.equals(state.getData(OwnBody.KEY)) && state.getData(life.shizune.mistinn.client.team.DownPose.KEY) == null) {
 			Float raised = state.getData(OwnBody.RAISED);
 			pose.translate(0.0F, 0.0F, OwnBody.back(raised == null ? 0.0F : raised, state.xRot) * entityScale);
 		}
@@ -221,6 +245,11 @@ public abstract class AvatarRollMixin {
 		life.shizune.mistinn.client.team.DownPose.State down = state.getData(life.shizune.mistinn.client.team.DownPose.KEY);
 		if (down != null) {
 			life.shizune.mistinn.client.team.DownPose.root(down, pose, entityScale);
+			return;
+		}
+		life.shizune.mistinn.client.path.FlooredPose.Shown bound = state.getData(life.shizune.mistinn.client.path.BoundPose.KEY);
+		if (bound != null) {
+			life.shizune.mistinn.client.path.FlooredPose.root(bound, pose, entityScale);
 			return;
 		}
 		life.shizune.mistinn.client.team.AidPose.State aid = state.getData(life.shizune.mistinn.client.team.AidPose.KEY);

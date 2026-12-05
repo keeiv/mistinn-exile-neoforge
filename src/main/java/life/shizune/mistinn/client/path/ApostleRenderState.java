@@ -29,7 +29,7 @@ public class ApostleRenderState extends HumanoidRenderState {
 	/** The weapon turned about its own length, so a cut leads with the edge rather than the flat. */
 	public static final int ROLL = 12;
 	/** The rest of the body ({@code limbs.*}). */
-	public static final String[] LIMBS = {"head_x", "head_y", "body_z", "right_leg_z", "left_leg_z"};
+	public static final String[] LIMBS = {"head_x", "head_y", "body_z", "right_leg_z", "left_leg_z", "head_z", "right_leg_y", "left_leg_y"};
 	/** The whole body ({@code root.*}). */
 	public static final String[] ROOT = {"x", "y", "z", "yaw", "roll", "pitch"};
 
@@ -51,11 +51,31 @@ public class ApostleRenderState extends HumanoidRenderState {
 	public final float[] limbs = new float[LIMBS.length];
 	public final float[] root = new float[ROOT.length];
 	public float pivot = 0.9F;
+	/** Whether they stand on a hunter they have brought down: what they do there has its own take ({@code <move>_on}). */
+	public boolean over;
+	/** How much of each part is felt, 0 to 1, by the part's place among the body's parts ({@link ApostleWounds}). */
+	public final float[] wounds = new float[6];
+	/** Whether a hunter they knocked over lies near them: what they do, they do with their eyes and their point down at that one. */
+	public boolean beside;
+	/** Whether the move plants the feet itself: nothing of a walk is laid under it. */
+	public boolean planted;
+	/** A take drawn in the move's place at its own point (0 to 1), when what they do depends on another: null, and the move's own is. */
+	public @Nullable Clip take;
+	public float takeAt;
+	/** The take they are coming out of, where in it they were, and how far what is drawn now has taken over from it (0 to 1). */
+	public @Nullable Clip before;
+	public float beforeAt;
+	public float carried = 1.0F;
 
 	/** Works the pose out: the stance, breathing, with the move over it. */
 	public void pose() {
 		Clip stance = this.style == null ? null : Clip.find(this.drawn ? folder + "ready_" + this.style.id : folder + "carry");
-		Clip clip = this.move == null ? null : Clip.find(folder + this.move.id);
+		Clip clip = this.take != null ? this.take : this.move == null ? null : Clip.find(folder + this.move.id);
+		if (clip != null && this.take == null && (this.over || this.beside)) {
+			Clip there = Clip.find(folder + this.move.id + (this.over ? "_on" : "_by"));
+			clip = there != null ? there : clip;
+		}
+		this.planted = clip != null && clip.flag("planted");
 		this.posed = stance != null || clip != null;
 		java.util.Arrays.fill(this.root, 0.0F);
 		if (!this.posed) {
@@ -66,7 +86,34 @@ public class ApostleRenderState extends HumanoidRenderState {
 			float length = stance.number("length", 60.0F);
 			breath = this.ageInTicks % length / length;
 		}
-		float p = clip == null ? 0.0F : Mth.clamp(this.moveTicks / this.move.length, 0.0F, 1.0F);
+		float p = clip == null ? 0.0F : this.take != null ? this.takeAt : Mth.clamp(this.moveTicks / this.move.length, 0.0F, 1.0F);
+		if (clip != null && this.before != null && this.carried < 1.0F) {
+			// out of one take into another: both worked out whole, and the one let go of as the other takes hold
+			this.lay(stance, breath, this.before, this.beforeAt);
+			float[] arm = this.arms.clone();
+			float[] limb = this.limbs.clone();
+			float[] whole = this.root.clone();
+			float turned = this.pivot;
+			java.util.Arrays.fill(this.root, 0.0F);
+			this.lay(stance, breath, clip, p);
+			for (int i = 0; i < ARMS.length; i++) {
+				this.arms[i] = Mth.lerp(this.carried, arm[i], this.arms[i]);
+			}
+			for (int i = 0; i < LIMBS.length; i++) {
+				this.limbs[i] = Mth.lerp(this.carried, limb[i], this.limbs[i]);
+			}
+			for (int i = 0; i < ROOT.length; i++) {
+				this.root[i] = Mth.lerp(this.carried, whole[i], this.root[i]);
+			}
+			this.pivot = Mth.lerp(this.carried, turned, this.pivot);
+		} else {
+			this.lay(stance, breath, clip, p);
+		}
+		ApostleWounds.lay(this);
+	}
+
+	/** One take laid over the stance, whole. */
+	private void lay(final @Nullable Clip stance, final float breath, final @Nullable Clip clip, final float p) {
 		// a move done with its own branch owns the whole pose from first to last; a move done with whatever is in
 		// hand (a step, a flick) takes over from the stance and hands back to it, over the ticks it names when it names them
 		float w = clip == null ? 0.0F : clip.flag("own") ? 1.0F : clip.number("blend_in", 0.0F) > 0.0F ? clip.owns(this.moveTicks, true) : clip.weight(p);
