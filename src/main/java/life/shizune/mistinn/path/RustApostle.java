@@ -4,11 +4,8 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.UUID;
 import life.shizune.mistinn.registry.MistinnItems;
-import life.shizune.mistinn.story.StoryService;
 import life.shizune.mistinn.weapon.WeaponMaterial;
 import life.shizune.mistinn.weapon.WeaponStyle;
-import life.shizune.mistinn.platform.ServerPlayNetworking;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,7 +13,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -65,10 +61,15 @@ public class RustApostle extends PathfinderMob {
 	/** The move being run, as its index plus one (0: none), and the game time it began, for the client. */
 	private static final EntityDataAccessor<Byte> DATA_MOVE = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Integer> DATA_MOVE_START = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.INT);
+	/** How far the body is thrown by the move in hand: told to those who watch, who draw it on its way themselves. */
+	public static final EntityDataAccessor<org.joml.Vector3fc> DATA_LUNGE = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.VECTOR3);
+	/** Where a lunge was thrown from, as those who watch saw it; null when none is on its way. */
+	public @Nullable Vec3 lungeFrom;
 	/** Whether the blade is out, for the client: before it they carry it low. */
 	private static final EntityDataAccessor<Boolean> DATA_DRAWN = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.BOOLEAN);
 	/** Whether this is the Helm, hunter No. 0001, the epic's last opponent, rather than 3412 (on either side). */
 	private static final EntityDataAccessor<Boolean> DATA_HELM = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> DATA_FELT = SynchedEntityData.defineId(RustApostle.class, EntityDataSerializers.INT);
 	/** What a blow takes from the Helm, of what it would take; the Helm's strength; how much bigger the Helm stands. */
 	public static final float HELM_TAKEN = 0.6F;
 	public static final double HELM_HEALTH = 1000.0;
@@ -94,6 +95,10 @@ public class RustApostle extends PathfinderMob {
 	private int nextMutter = MUTTER;
 	private @Nullable UUID quarry;
 	final ApostleTerms terms = new ApostleTerms();
+	/** Their six parts, kept in a fight between equals. */
+	public final ApostleBody flesh = new ApostleBody();
+	public final ApostleMedic medic = new ApostleMedic(this);
+	public final ApostleBind bind = new ApostleBind(this);
 	/** Ticks left before they are gone, once the work is done; -1 while it is not. */
 	private int leaving = -1;
 	private final ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("entity.mistinn.rust_apostle"),
@@ -127,8 +132,10 @@ public class RustApostle extends PathfinderMob {
 		super.defineSynchedData(builder);
 		builder.define(DATA_MOVE, (byte) 0);
 		builder.define(DATA_MOVE_START, 0);
+		builder.define(DATA_LUNGE, new org.joml.Vector3f());
 		builder.define(DATA_DRAWN, false);
 		builder.define(DATA_HELM, false);
+		builder.define(DATA_FELT, 0);
 	}
 
 	/** Whether this is the Helm (on either side). */
@@ -143,15 +150,7 @@ public class RustApostle extends PathfinderMob {
 	public void becomeHelm() {
 		this.entityData.set(DATA_HELM, true);
 		this.terms.fair(HELM_TAKEN, "epic_helm", HELM_MUTTERINGS, 0.5F);
-		net.minecraft.world.entity.ai.attributes.AttributeInstance health = this.getAttribute(Attributes.MAX_HEALTH);
-		if (health != null) {
-			health.setBaseValue(HELM_HEALTH);
-		}
-		this.setHealth(this.getMaxHealth());
-		net.minecraft.world.entity.ai.attributes.AttributeInstance scale = this.getAttribute(Attributes.SCALE);
-		if (scale != null) {
-			scale.setBaseValue(HELM_SCALE);
-		}
+		ApostleActs.grown(this, HELM_HEALTH, HELM_SCALE);
 		this.bar.setName(Component.translatable("entity.mistinn.helm"));
 		this.bar.setColor(BossEvent.BossBarColor.RED);
 	}
@@ -199,6 +198,19 @@ public class RustApostle extends PathfinderMob {
 		return this.entityData.get(DATA_MOVE_START);
 	}
 
+	/** Which of their wounds they feel, as the client was told ({@link ApostleBody#felt}). */
+	public int felt() {
+		return this.entityData.get(DATA_FELT);
+	}
+
+	@Override
+	public void onSyncedDataUpdated(final EntityDataAccessor<?> key) {
+		super.onSyncedDataUpdated(key);
+		if (DATA_LUNGE.equals(key)) {
+			this.lungeFrom = this.entityData.get(DATA_LUNGE).lengthSquared() > 0.0F ? this.position() : null;
+		}
+	}
+
 	/** The branch in hand. */
 	public @Nullable WeaponStyle held() {
 		return WeaponStyle.of(this.getMainHandItem());
@@ -216,9 +228,13 @@ public class RustApostle extends PathfinderMob {
 	 * Makes this a practice fight between equals, met in a hunter's own head: they take this share of a blow, can be
 	 * brought down, turn earnest under this share of their health, say their own few things, and stand blade out.
 	 */
-	public void spar(final ServerPlayer hunter, final float share, final float earnest, final life.shizune.mistinn.hardship.Ferocity fierce) {
+	public void spar(final ServerPlayer hunter, final float share, final float earnest, final life.shizune.mistinn.hardship.Ferocity fierce,
+		final BladeBind.@Nullable Terms binds) {
 		this.terms.fair(share, "apostle_duel", SPAR_MUTTERINGS, earnest);
 		this.mind.temper(fierce);
+		this.flesh.wake(this);
+		this.medic.wake(share);
+		this.bind.wake(binds);
 		this.hunt(hunter);
 		this.draw();
 	}
@@ -285,6 +301,15 @@ public class RustApostle extends PathfinderMob {
 	}
 
 	@Override
+	protected void actuallyHurt(final ServerLevel level, final DamageSource source, final float amount) {
+		float before = this.getHealth();
+		super.actuallyHurt(level, source, amount);
+		// what the blow took from them is taken from the body, where it fell
+		this.flesh.took(this, source, before - this.getHealth());
+		this.medic.struck(before - this.getHealth());
+	}
+
+	@Override
 	public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
 		return source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || source.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING) || super.isInvulnerableTo(level, source);
 	}
@@ -301,6 +326,8 @@ public class RustApostle extends PathfinderMob {
 	protected void customServerAiStep(final ServerLevel level) {
 		super.customServerAiStep(level);
 		ServerPlayer target = this.quarry();
+		this.flesh.tick(this, level.getGameTime());
+		this.entityData.set(DATA_FELT, this.flesh.felt(level.getGameTime()));
 		this.bar.setProgress(this.getHealth() / this.getMaxHealth());
 		if (target == null) {
 			// the work done: the move in hand finished, then home, walking (the Helm stays on its crown)
@@ -377,11 +404,12 @@ public class RustApostle extends PathfinderMob {
 		this.begin(next);
 	}
 
-	private void begin(final ApostleMove next) {
+	void begin(final ApostleMove next) {
 		this.move = next;
 		this.moveTicks = 0;
 		this.entityData.set(DATA_MOVE, (byte) (next.ordinal() + 1));
 		this.entityData.set(DATA_MOVE_START, (int) this.level().getGameTime());
+		this.entityData.set(DATA_LUNGE, new org.joml.Vector3f());
 		this.lockedYaw = this.getYRot();
 		this.getNavigation().stop();
 		this.getMoveControl().strafe(0.0F, 0.0F);
@@ -404,7 +432,7 @@ public class RustApostle extends PathfinderMob {
 		this.hold(Mth.approachDegrees(this.getYRot(), yaw, step));
 	}
 
-	private void hold(final float yaw) {
+	void hold(final float yaw) {
 		this.setYRot(yaw);
 		this.yBodyRot = yaw;
 		this.yHeadRot = yaw;
@@ -430,40 +458,20 @@ public class RustApostle extends PathfinderMob {
 				this.syncVelocity = true;
 			}
 		}
-		switch (current) {
-			case SWAP -> {
-				if (t == 1) {
-					level.playSound(null, this.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.HOSTILE, 0.7F, 1.4F);
-				}
-				if (t == ApostleMove.SWAP_AT && this.queued != null && this.queued.style != null) {
-					this.arm(this.queued.style);
-					level.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.HOSTILE, 0.8F, 1.6F);
-				}
-			}
-			case DRAW -> {
-				if (t == 2) {
-					level.playSound(null, this.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.HOSTILE, 0.7F, 1.6F);
-				}
-				if (t == 8 || t == 14) {
-					level.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 0.45F, 1.8F);
-				}
-				if (t == 24) {
-					level.playSound(null, this.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.HOSTILE, 0.8F, 1.2F);
-				}
-			}
-			case FLICK -> {
-				if (t == 6) {
-					level.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 0.5F, 2.0F);
-				}
-			}
-			case LEAP_CLEAVE -> this.leap(level, target, t, forward);
-			case IAI -> {
-				if (target != null) {
-					this.iai(level, target, t);
-				}
-			}
-			default -> {
-			}
+		if (this.medic.run(target, current, t, this.mind.seen())) {
+			this.begin(ApostleMove.TREAT_BROKEN);
+			return;
+		}
+		if (this.bind.run(level, target, current, t, forward)) {
+			return;
+		}
+		ApostleActs.sounds(level, this, current, t);
+		if (current == ApostleMove.SWAP && t == ApostleMove.SWAP_AT && this.queued != null && this.queued.style != null) {
+			this.arm(this.queued.style);
+		} else if (current == ApostleMove.LEAP_CLEAVE) {
+			ApostleActs.leap(level, this, target, t, forward);
+		} else if (current == ApostleMove.IAI && target != null) {
+			this.lockedYaw = ApostleActs.iai(level, this, target, t, this.lockedYaw);
 		}
 		for (ApostleMove.Hit hit : current.hits) {
 			if (hit.tick() == t) {
@@ -485,7 +493,8 @@ public class RustApostle extends PathfinderMob {
 			return;
 		}
 		// on them again, out again, or a flick of the blade: by how the blow went
-		ApostleMove then = this.mind.after(finished, this.serious, this.held() == WeaponStyle.SLASH);
+		ApostleMove tended = this.medic.then(finished, this.quarry());
+		ApostleMove then = tended != null ? tended : this.mind.after(finished, this.serious, this.held() == WeaponStyle.SLASH);
 		if (then != null) {
 			this.begin(then);
 		}
@@ -494,106 +503,24 @@ public class RustApostle extends PathfinderMob {
 	/** A blow lands, or misses: the sound and the cut in the air either way. */
 	private void strike(final ServerLevel level, final @Nullable ServerPlayer target, final ApostleMove.Hit hit, final Vec3 forward) {
 		WeaponStyle style = this.held();
-		if (style != null) {
+		if (style != null && (this.move == null || !this.move.floors())) {
 			this.struckWith.add(style);
 			level.playSound(null, this.blockPosition(), style.swingSound(), SoundSource.HOSTILE, 1.0F, 0.95F + this.random.nextFloat() * 0.1F);
 		}
-		// the cut in the air: a sweep in front, or all round for a turn
-		int sweeps = hit.arc() >= 360.0F ? 6 : 2;
-		for (int i = 0; i < sweeps; i++) {
-			float angle = hit.arc() >= 360.0F ? i * 60.0F : (i - 0.5F) * 30.0F;
-			Vec3 dir = forward.yRot((float) Math.toRadians(angle));
-			level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + dir.x * 1.7, this.getY() + 1.0, this.getZ() + dir.z * 1.7, 1, 0.0, 0.0, 0.0, 0.0);
+		if (this.move == null || !this.move.floors()) {
+			ApostleActs.sweep(level, this, hit.arc(), forward);
 		}
-		this.mind.cut(target != null && this.covers(target, hit.reach(), hit.arc(), forward)
-			&& this.land(level, target, hit.damage(), hit.knockback(), hit.pull()));
-	}
-
-	/** 大劍・飛び込み: off the ground toward the thing in one long low bound, and down through it. */
-	private void leap(final ServerLevel level, final @Nullable ServerPlayer target, final int t, final Vec3 forward) {
-		if (t == 2) {
-			level.playSound(null, this.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.HOSTILE, 0.8F, 0.7F);
-		}
-		if (t == ApostleMove.LEAP_OFF && target != null) {
-			Vec3 to = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
-			double reach = Math.min(Math.max(to.length() - 1.6, 0.0), 9.0);
-			Vec3 run = forward.scale(reach / (ApostleMove.LEAP_DOWN - ApostleMove.LEAP_OFF) * 1.18);
-			this.setDeltaMovement(run.x, 0.56, run.z);
-			this.syncVelocity = true;
-			level.playSound(null, this.blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.HOSTILE, 1.0F, 0.8F);
-			level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.1, this.getZ(), 10, 0.3, 0.05, 0.3, 0.02);
-		}
-		if (t == ApostleMove.LEAP_DOWN + 2) {
-			level.playSound(null, this.blockPosition(), SoundEvents.MACE_SMASH_GROUND, SoundSource.HOSTILE, 1.0F, 1.1F);
-			Vec3 at = this.position().add(forward.scale(1.8));
-			level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.1, at.z, 18, 0.7, 0.05, 0.7, 0.04);
+		boolean found = target != null && ApostleActs.covers(this, target, hit.reach(), hit.arc(), forward)
+			&& this.land(level, target, hit.damage(), hit.knockback(), hit.pull());
+		this.mind.cut(found);
+		if (found && this.move != null) {
+			this.medic.landed(target, this.move, this.moveTicks);
 		}
 	}
 
-	/** 居合: still and low, then through and past; a breath; it falls. */
-	private void iai(final ServerLevel level, final ServerPlayer target, final int t) {
-		if (t == 1) {
-			level.playSound(null, this.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.HOSTILE, 0.8F, 0.6F);
-		}
-		if (t == 20) {
-			level.playSound(null, this.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.HOSTILE, 0.6F, 0.6F);
-		}
-		if (t == ApostleMove.IAI_THROUGH) {
-			// through the thing and past it, already turned the way the cut carried them
-			Vec3 from = this.position();
-			Vec3 dir = target.position().subtract(from).multiply(1.0, 0.0, 1.0);
-			dir = dir.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, this.getYRot()) : dir.normalize();
-			Vec3 past = target.position().add(dir.scale(2.4));
-			for (int i = 0; i <= 10; i++) {
-				Vec3 p = from.lerp(past, i / 10.0);
-				level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.x, p.y + 1.1, p.z, 1, 0.0, 0.0, 0.0, 0.0);
-				level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 0.6, p.z, 2, 0.1, 0.2, 0.1, 0.01);
-			}
-			this.teleportTo(past.x, target.getY(), past.z);
-			this.lockedYaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-			this.hold(this.lockedYaw);
-			level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.4F, 0.6F);
-			level.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.HOSTILE, 0.9F, 1.4F);
-		}
-		if (t == ApostleMove.IAI_FALLS && this.terms.mortal) {
-			// between those who can both fall the draw-cut is a blow like the rest: a hard one
-			if (target != null) {
-				this.land(level, target, 26.0F, 1.2, 0.0);
-			}
-		} else if (t == ApostleMove.IAI_FALLS) {
-			// no thing walks on after this
-			level.playSound(null, this.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.HOSTILE, 1.0F, 1.5F);
-			Thirteenth.finishing(target);
-			target.hurtServer(level, this.damageSources().mobAttack(this), 4000.0F);
-			if (target.isAlive()) {
-				target.kill(level);
-			}
-		}
-	}
-
-	private boolean covers(final LivingEntity target, final double reach, final float arc, final Vec3 forward) {
-		Vec3 to = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
-		double distance = to.length() - target.getBbWidth() / 2.0;
-		if (distance > reach || Math.abs(target.getY() - this.getY()) > 2.5) {
-			return false;
-		}
-		if (arc >= 360.0F || to.length() < 0.8) {
-			return true;
-		}
-		return to.normalize().dot(forward) >= Math.cos(Math.toRadians(arc / 2.0));
-	}
-
-	private boolean land(final ServerLevel level, final ServerPlayer target, final float damage, final double knockback, final double pull) {
-		boolean hurt = target.hurtServer(level, this.damageSources().mobAttack(this), damage * (this.serious ? 1.25F : 1.0F));
-		Vec3 away = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
-		away = away.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, this.getYRot()) : away.normalize();
-		if (knockback > 0.0) {
-			target.setDeltaMovement(away.x * knockback, 0.3, away.z * knockback);
-			target.syncVelocity = true;
-		} else if (pull > 0.0) {
-			target.setDeltaMovement(-away.x * pull, 0.1, -away.z * pull);
-			target.syncVelocity = true;
-		}
+	boolean land(final ServerLevel level, final ServerPlayer target, final float damage, final double knockback, final double pull) {
+		boolean hurt = target.hurtServer(level, this.damageSources().mobAttack(this), damage * (this.serious ? 1.25F : 1.0F) * this.flesh.hurt().power());
+		ApostleActs.sent(this, target, knockback, pull);
 		return hurt;
 	}
 
@@ -607,11 +534,7 @@ public class RustApostle extends PathfinderMob {
 
 	/** Says a line, under the screen, to everyone near. */
 	public void say(final String sequence) {
-		if (this.level() instanceof ServerLevel level) {
-			for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < 64.0 * 64.0)) {
-				ServerPlayNetworking.send(player, new StoryService.LinesPayload(sequence, -1, ""));
-			}
-		}
+		ApostleActs.say(this, sequence);
 	}
 
 	// ── The bar ───────────────────────────────────────────────────

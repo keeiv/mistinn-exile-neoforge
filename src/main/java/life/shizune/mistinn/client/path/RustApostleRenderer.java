@@ -68,6 +68,96 @@ public class RustApostleRenderer extends HumanoidMobRenderer<RustApostle, Apostl
 		return new ApostleRenderState();
 	}
 
+	/**
+	 * Where one thrown at a hunter is drawn: along the way they were thrown, to arrive as the blow does. What is
+	 * {@code heard} of where they are comes a few ticks late, and would leave them short of the one they strike; once
+	 * landed it catches up, and they are let go to it.
+	 */
+	public static net.minecraft.world.phys.Vec3 thrown(final RustApostle entity, final @Nullable ApostleMove move, final float moveTicks,
+		final net.minecraft.world.phys.Vec3 heard) {
+		if (move == null || !move.floors() || entity.lungeFrom == null) {
+			return heard;
+		}
+		int from = move.impulses.getFirst().tick();
+		int lands = move.hits.getFirst().tick();
+		float flown = (moveTicks + 1.0F - from) / (lands - from);
+		if (flown <= 0.0F) {
+			return heard;
+		}
+		float u = Math.min(flown, 1.0F);
+		org.joml.Vector3fc by = entity.getEntityData().get(RustApostle.DATA_LUNGE);
+		net.minecraft.world.phys.Vec3 at = entity.lungeFrom.add(new net.minecraft.world.phys.Vec3(by.x(), by.y(), by.z()).scale(1.0 - (1.0 - u) * (1.0 - u)));
+		if (move == ApostleMove.POUNCE) {
+			at = at.add(0.0, 4.0 * life.shizune.mistinn.path.ApostleMedic.ARC * u * (1.0 - u), 0.0);
+		}
+		return at.lerp(heard, net.minecraft.util.Mth.clamp((moveTicks - 1.0F - lands) / 4.0F, 0.0F, 1.0F));
+	}
+
+	/** The hunter this one stands on, having brought them down; null when there is none. */
+	private static net.minecraft.world.entity.player.@Nullable Player pinned(final RustApostle entity) {
+		for (net.minecraft.world.entity.player.Player player : entity.level().players()) {
+			life.shizune.mistinn.path.Floored.State lying = life.shizune.mistinn.path.Floored.get(player);
+			if (lying != null && lying.pinned() && lying.by() == entity.getId()) {
+				return player;
+			}
+		}
+		return null;
+	}
+
+	private static life.shizune.mistinn.path.Floored.@Nullable State stoodOn(final RustApostle entity) {
+		net.minecraft.world.entity.player.Player player = pinned(entity);
+		return player == null ? null : life.shizune.mistinn.path.Floored.get(player);
+	}
+
+	/**
+	 * Where they are drawn. Stood on a hunter they brought down, they are where that hunter is seen to be, so that
+	 * nothing lags between the two; thrown at one, along the way they were thrown ({@link #thrown}); otherwise where
+	 * they are {@code heard} to be.
+	 */
+	public static net.minecraft.world.phys.Vec3 drawn(final RustApostle entity, final @Nullable ApostleMove move, final float moveTicks,
+		final net.minecraft.world.phys.Vec3 heard, final float partialTicks) {
+		net.minecraft.world.entity.player.Player player = pinned(entity);
+		if (player != null) {
+			life.shizune.mistinn.path.Floored.State lying = life.shizune.mistinn.path.Floored.get(player);
+			return life.shizune.mistinn.path.Floored.over(player.getPosition(partialTicks), lying, entity.level().getGameTime() - lying.since() + partialTicks);
+		}
+		return thrown(entity, move, moveTicks, heard);
+	}
+
+	/**
+	 * Holding a hunter's blade, they are drawn by that hunter's clock: the take of what is asked now at how far its time
+	 * has run, come into out of the one before; and how it went, come into out of where the asking stood.
+	 */
+	private static void bound(final RustApostle entity, final ApostleRenderState state, final float partialTicks) {
+		if (state.move == null || !state.move.binds() || state.move == ApostleMove.BIND) {
+			return;
+		}
+		for (net.minecraft.world.entity.player.Player player : entity.level().players()) {
+			life.shizune.mistinn.path.BladeBind.State held = life.shizune.mistinn.path.BladeBind.get(player);
+			if (held == null || held.by() != entity.getId()) {
+				continue;
+			}
+			String folder = ApostleRenderState.folder + "bind_";
+			life.shizune.mistinn.client.anim.Clip asked = life.shizune.mistinn.client.anim.Clip.find(folder + BoundPose.ASKED[held.wanted() % BoundPose.ASKED.length]);
+			float now = entity.level().getGameTime() + partialTicks;
+			if (held.outcome() != life.shizune.mistinn.path.BladeBind.HELD) {
+				if (state.move != ApostleMove.BIND_HOLD) {
+					state.before = asked;
+					state.beforeAt = BoundPose.settledAt(held);
+					state.carried = net.minecraft.util.Mth.clamp(state.moveTicks / BoundPose.CROSS, 0.0F, 1.0F);
+				}
+			} else if (state.move == ApostleMove.BIND_HOLD && asked != null) {
+				state.take = asked;
+				state.takeAt = BoundPose.pressed(held, now);
+				state.before = held.index() > 0 ? life.shizune.mistinn.client.anim.Clip.find(folder + BoundPose.ASKED[held.key(held.index() - 1) % BoundPose.ASKED.length])
+					: life.shizune.mistinn.client.anim.Clip.find(ApostleRenderState.folder + ApostleMove.BIND.id);
+				state.beforeAt = held.index() > 0 ? BoundPose.answeredAt(held) : (float) life.shizune.mistinn.path.ApostleBind.CATCH / ApostleMove.BIND.length;
+				state.carried = net.minecraft.util.Mth.clamp((now - held.asked()) / BoundPose.CROSS, 0.0F, 1.0F);
+			}
+			return;
+		}
+	}
+
 	@Override
 	public void extractRenderState(final RustApostle entity, final ApostleRenderState state, final float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
@@ -85,7 +175,35 @@ public class RustApostleRenderer extends HumanoidMobRenderer<RustApostle, Apostl
 			state.style = previewStyle;
 			state.drawn = true;
 		}
+		ApostleWounds.feel(entity.getId(), entity.felt(), state.ageInTicks, state.wounds);
+		state.over = false;
+		state.beside = false;
+		state.take = null;
+		state.before = null;
+		state.carried = 1.0F;
+		if (previewMove == null) {
+			for (net.minecraft.world.entity.player.Player player : entity.level().players()) {
+				life.shizune.mistinn.path.Floored.State lying = life.shizune.mistinn.path.Floored.get(player);
+				state.beside |= lying != null && !lying.pinned() && lying.by() == entity.getId() && player.distanceToSqr(entity) < 16.0;
+			}
+			bound(entity, state, partialTicks);
+			life.shizune.mistinn.path.Floored.State under = stoodOn(entity);
+			net.minecraft.world.phys.Vec3 at = drawn(entity, state.move, state.moveTicks, new net.minecraft.world.phys.Vec3(state.x, state.y, state.z), partialTicks);
+			state.x = at.x;
+			state.y = at.y;
+			state.z = at.z;
+			if (under != null) {
+				state.bodyRot = under.yaw() + 180.0F;
+				state.yRot = 0.0F;
+				state.over = true;
+			}
+		}
 		state.pose();
+		if (state.planted) {
+			state.walkAnimationSpeed = 0.0F;
+			state.yRot = 0.0F;
+			state.xRot = 0.0F;
+		}
 		if (previewArms != null) {
 			System.arraycopy(previewArms, 0, state.arms, 0, previewArms.length);
 			state.posed = true;
