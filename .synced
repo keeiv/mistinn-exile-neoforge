@@ -39,7 +39,9 @@ src/main/java/life/shizune/mistinn/body/WoundService.java
 src/main/java/life/shizune/mistinn/body/Wounds.java
 src/main/java/life/shizune/mistinn/boss/BossBrain.java
 src/main/java/life/shizune/mistinn/boss/BossMove.java
+src/main/java/life/shizune/mistinn/boss/Habits.java
 src/main/java/life/shizune/mistinn/boss/HitShape.java
+src/main/java/life/shizune/mistinn/boss/Lesson.java
 src/main/java/life/shizune/mistinn/boss/MoveRunner.java
 src/main/java/life/shizune/mistinn/boss/MoveSet.java
 src/main/java/life/shizune/mistinn/boss/Observation.java
@@ -49,6 +51,7 @@ src/main/java/life/shizune/mistinn/boss/PlayerAction.java
 src/main/java/life/shizune/mistinn/boss/PlayerModel.java
 src/main/java/life/shizune/mistinn/boss/PlayerTrace.java
 src/main/java/life/shizune/mistinn/boss/Response.java
+src/main/java/life/shizune/mistinn/boss/Timings.java
 src/main/java/life/shizune/mistinn/bounty/BountyService.java
 src/main/java/life/shizune/mistinn/client/ClientSettings.java
 src/main/java/life/shizune/mistinn/client/ContentLevel.java
