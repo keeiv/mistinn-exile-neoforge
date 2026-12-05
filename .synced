@@ -51,6 +51,7 @@ src/main/java/life/shizune/mistinn/boss/PlayerAction.java
 src/main/java/life/shizune/mistinn/boss/PlayerModel.java
 src/main/java/life/shizune/mistinn/boss/PlayerTrace.java
 src/main/java/life/shizune/mistinn/boss/Response.java
+src/main/java/life/shizune/mistinn/boss/Study.java
 src/main/java/life/shizune/mistinn/boss/Timings.java
 src/main/java/life/shizune/mistinn/bounty/BountyService.java
 src/main/java/life/shizune/mistinn/client/ClientSettings.java
@@ -621,6 +622,8 @@ src/main/java/life/shizune/mistinn/net/Atlas.java
 src/main/java/life/shizune/mistinn/net/Mirror.java
 src/main/java/life/shizune/mistinn/net/Mnp.java
 src/main/java/life/shizune/mistinn/net/Synced.java
+src/main/java/life/shizune/mistinn/path/ApostleChoice.java
+src/main/java/life/shizune/mistinn/path/ApostleMind.java
 src/main/java/life/shizune/mistinn/path/ApostleMove.java
 src/main/java/life/shizune/mistinn/path/ApostleTerms.java
 src/main/java/life/shizune/mistinn/path/PathChronicle.java
