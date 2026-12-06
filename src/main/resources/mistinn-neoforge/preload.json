@@ -9,6 +9,7 @@
     "life.shizune.mistinn.cunning.Tell",
     "life.shizune.mistinn.deep.DeepService",
     "life.shizune.mistinn.domain.DomainService",
+    "life.shizune.mistinn.duel.DuelLoadout",
     "life.shizune.mistinn.duel.DuelService",
     "life.shizune.mistinn.edition.Edition",
     "life.shizune.mistinn.elite.EliteService",

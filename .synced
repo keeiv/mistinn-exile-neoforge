@@ -96,10 +96,13 @@ src/main/java/life/shizune/mistinn/client/deep/SaltMimicRenderer.java
 src/main/java/life/shizune/mistinn/client/duel/DuelClient.java
 src/main/java/life/shizune/mistinn/client/duel/DuelCutscene.java
 src/main/java/life/shizune/mistinn/client/duel/DuelCutsceneScreen.java
+src/main/java/life/shizune/mistinn/client/duel/DuelLoadoutScreen.java
+src/main/java/life/shizune/mistinn/client/duel/DuelLoadoutStore.java
 src/main/java/life/shizune/mistinn/client/duel/DuelMusic.java
 src/main/java/life/shizune/mistinn/client/duel/DuelScript.java
 src/main/java/life/shizune/mistinn/client/duel/DuelSelectScreen.java
 src/main/java/life/shizune/mistinn/client/duel/DuelStage.java
+src/main/java/life/shizune/mistinn/client/duel/DuelSteps.java
 src/main/java/life/shizune/mistinn/client/duel/SheathLayer.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
@@ -457,6 +460,7 @@ src/main/java/life/shizune/mistinn/duel/DuelArena.java
 src/main/java/life/shizune/mistinn/duel/DuelGround.java
 src/main/java/life/shizune/mistinn/duel/DuelKit.java
 src/main/java/life/shizune/mistinn/duel/DuelLevel.java
+src/main/java/life/shizune/mistinn/duel/DuelLoadout.java
 src/main/java/life/shizune/mistinn/duel/DuelService.java
 src/main/java/life/shizune/mistinn/edition/Edition.java
 src/main/java/life/shizune/mistinn/edition/Exclusives.java
