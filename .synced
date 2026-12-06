@@ -632,6 +632,7 @@ src/main/java/life/shizune/mistinn/path/ApostleActs.java
 src/main/java/life/shizune/mistinn/path/ApostleBind.java
 src/main/java/life/shizune/mistinn/path/ApostleBody.java
 src/main/java/life/shizune/mistinn/path/ApostleChoice.java
+src/main/java/life/shizune/mistinn/path/ApostleEyes.java
 src/main/java/life/shizune/mistinn/path/ApostleHurt.java
 src/main/java/life/shizune/mistinn/path/ApostleKit.java
 src/main/java/life/shizune/mistinn/path/ApostleMedic.java
@@ -1418,7 +1419,9 @@ src/main/resources/assets/mistinn/anim/apostle/blade_string.json
 src/main/resources/assets/mistinn/anim/apostle/carry.json
 src/main/resources/assets/mistinn/anim/apostle/cross_cut.json
 src/main/resources/assets/mistinn/anim/apostle/dagger_dance.json
+src/main/resources/assets/mistinn/anim/apostle/dazzled.json
 src/main/resources/assets/mistinn/anim/apostle/draw.json
+src/main/resources/assets/mistinn/anim/apostle/flash.json
 src/main/resources/assets/mistinn/anim/apostle/flick.json
 src/main/resources/assets/mistinn/anim/apostle/guard.json
 src/main/resources/assets/mistinn/anim/apostle/hilt_check.json
