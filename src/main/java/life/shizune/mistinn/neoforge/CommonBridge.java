@@ -2,6 +2,7 @@ package life.shizune.mistinn.neoforge;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import life.shizune.mistinn.Mistinn;
@@ -32,9 +33,14 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.packs.PackType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.resource.JarContentsPackResources;
+import net.neoforged.neoforgespi.language.IModInfo;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Block;
@@ -317,15 +323,28 @@ public final class CommonBridge {
 		}
 	}
 
+	/** Where the mod's built-in packs come from: shown as built in, and never switched on without being asked for. */
+	private static final PackSource OFFERED = PackSource.create(name -> Component.translatable("pack.nameAndSource", name, Component.translatable("pack.source.builtin")), false);
+
 	private static void attributes(final EntityAttributeCreationEvent event) {
 		hand("attributes", FabricDefaultAttributeRegistry.all().size());
 		FabricDefaultAttributeRegistry.all().forEach(event::put);
 	}
 
+	/**
+	 * The mod's built-in packs (the practice grounds' data), offered under the names the mod asks for them by. They are
+	 * made here rather than with the event's own helper: that names a pack {@code mod/<location>}, which the mod's worlds
+	 * do not ask for, and the game's built-in source puts a pack into every new world, which made every new world a
+	 * practice ground. No known-pack mark either, so a client of another loader is sent the pack's data like any other.
+	 */
 	private static void packs(final AddPackFindersEvent event) {
+		IModInfo mod = ModList.get().getModContainerById(Mistinn.MOD_ID).orElseThrow().getModInfo();
 		for (ResourceLoader.BuiltinPack pack : ResourceLoader.packs()) {
-			for (PackType type : PackType.values()) {
-				event.addPackFinders(Mistinn.id("resourcepacks/" + pack.id().getPath()), type, pack.title(), PackSource.BUILT_IN, false, Pack.Position.TOP);
+			Pack made = Pack.readMetaAndCreate(new PackLocationInfo(pack.id().toString(), pack.title(), OFFERED, Optional.empty()),
+				new JarContentsPackResources.JarContentsResourcesSupplier(mod.getOwningFile().getFile().getContents(), "resourcepacks/" + pack.id().getPath()),
+				event.getPackType(), new PackSelectionConfig(false, Pack.Position.TOP, false));
+			if (made != null) {
+				event.addRepositorySource(packs -> packs.accept(made));
 			}
 		}
 	}
