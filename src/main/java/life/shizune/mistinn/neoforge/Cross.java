@@ -66,15 +66,13 @@ final class Cross {
 			return;
 		}
 		if (waited++ == 0) {
-			// a run nobody watches: no window in the way, no sound
-			try {
-				// LWJGL is there when the game runs, though not when this is built
-				Class.forName("org.lwjgl.glfw.GLFW", true, com.mojang.blaze3d.platform.Window.class.getClassLoader()).getMethod("glfwHideWindow", long.class)
-					.invoke(null, mc.getWindow().handle());
-			} catch (ReflectiveOperationException | LinkageError e) {
-				Mistinn.LOGGER.info("[mistinn neoforge] cross: the window could not be hidden ({})", e.toString());
-			}
-			mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
+			quiet(mc);
+		}
+		if (mc.gui.screen() instanceof life.shizune.mistinn.client.title.ContentWarningScreen) {
+			// a new version warns once before the title screen: answered here as a player would, then on to the title
+			life.shizune.mistinn.client.title.ContentWarning.answer(life.shizune.mistinn.client.ContentLevel.NORMAL);
+			mc.gui.setScreen(new life.shizune.mistinn.client.title.MistinnTitleScreen());
+			return;
 		}
 		if (mc.gui.screen() instanceof DisconnectedScreen screen) {
 			finish(mc, "at " + step + ", the server at " + server + " turned the hunter away: " + reason(screen));
@@ -82,7 +80,8 @@ final class Cross {
 		}
 		if (step == Step.JOIN && (mc.level == null || mc.player == null)) {
 			if (waited > PATIENCE) {
-				finish(mc, "never got into the world at " + server);
+				finish(mc, "never got into the world at " + server + ", last on "
+					+ (mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getName()));
 			}
 			return;
 		}
@@ -156,6 +155,19 @@ final class Cross {
 		return false;
 	}
 
+	/** A run nobody watches: no window in the way, no sound, and no pausing because nobody is looking. */
+	static void quiet(final Minecraft mc) {
+		try {
+			// LWJGL is there when the game runs, though not when this is built
+			Class.forName("org.lwjgl.sdl.SDLVideo", true, com.mojang.blaze3d.platform.Window.class.getClassLoader()).getMethod("SDL_HideWindow", long.class)
+				.invoke(null, mc.getWindow().handle());
+		} catch (ReflectiveOperationException | LinkageError e) {
+			Mistinn.LOGGER.info("[mistinn neoforge] cross: the window could not be hidden ({})", e.toString());
+		}
+		mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
+		mc.options.pauseOnLostFocus = false;
+	}
+
 	private static void next(final Step now) {
 		step = now;
 		ticks = 0;
@@ -171,7 +183,7 @@ final class Cross {
 		mc.stop();
 	}
 
-	private static String reason(final DisconnectedScreen screen) {
+	static String reason(final DisconnectedScreen screen) {
 		try {
 			Field field = DisconnectedScreen.class.getDeclaredField("details");
 			field.setAccessible(true);

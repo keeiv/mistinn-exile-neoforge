@@ -77,6 +77,7 @@ final class Smoke {
 	private static int blows;
 	private static final int BLOWS = 10;
 	private static boolean finished;
+	private static boolean quieted;
 	private static final List<String> FAILED = new ArrayList<>();
 
 	private Smoke() {
@@ -100,6 +101,13 @@ final class Smoke {
 	}
 
 	private static void tick(final Minecraft mc) {
+		if (!quieted) {
+			quieted = true;
+			if (System.getenv("CI") == null) {
+				// at somebody's own computer the run stays out of sight and makes no sound; CI has no screen to be seen on
+				Cross.quiet(mc);
+			}
+		}
 		boolean inWorld = mc.level != null && mc.player != null;
 		if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.BackupConfirmScreen asked) {
 			// the mod's own dimensions are stable: opening its world must not ask about backing it up
@@ -133,6 +141,20 @@ final class Smoke {
 					shaders();
 					ask(server -> {
 						player(server).setAttached(ApostleService.APOSTLE, true);
+						WorldMode mode = WorldMode.of(server);
+						if (mode != WorldMode.FREE) {
+							// a practice ground's data pack in a world that never asked for it makes it that ground's
+							return "a new free-roaming world came out in mode " + mode.id;
+						}
+						for (String pack : List.of(life.shizune.mistinn.training.TrainingGround.PACK_ID, life.shizune.mistinn.duel.DuelGround.PACK_ID)) {
+							// offered under the name the mod's own worlds ask for, and left out of a world that did not ask
+							if (!server.getPackRepository().getAvailableIds().contains(pack)) {
+								return "the data pack " + pack + " is not on offer";
+							}
+							if (server.getPackRepository().getSelectedIds().contains(pack)) {
+								return "the data pack " + pack + " got into a world that never asked for it";
+							}
+						}
 						return features(server);
 					});
 					next(Step.HURT);

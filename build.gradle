@@ -54,6 +54,15 @@ neoForge {
 			if (project.hasProperty("crossServer")) {
 				jvmArgument("-Dmistinn.neoforge.cross=${project.crossServer}")
 			}
+			// -PcrossHost=<file> / -PcrossInvite=<file>: the same for a room, as friends play. The host opens a new world as
+			// a room and writes its invite to the file; the guest waits for the file and comes in with the invite in it.
+			// Each logs "room: ok" or "room: FAILED"
+			if (project.hasProperty("crossHost")) {
+				jvmArgument("-Dmistinn.neoforge.crossHost=${project.crossHost}")
+			}
+			if (project.hasProperty("crossInvite")) {
+				jvmArgument("-Dmistinn.neoforge.crossInvite=${project.crossInvite}")
+			}
 			if (project.hasProperty("quickPlay")) {
 				programArguments.addAll("--quickPlaySingleplayer", project.quickPlay.toString())
 			}

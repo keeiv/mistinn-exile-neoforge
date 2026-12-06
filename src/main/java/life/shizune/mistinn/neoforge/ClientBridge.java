@@ -107,6 +107,13 @@ public final class ClientBridge {
 		if (cross != null && !cross.isBlank()) {
 			Cross.register(game, cross.trim());
 		}
+		String roomHost = System.getProperty("mistinn.neoforge.crossHost");
+		String roomInvite = System.getProperty("mistinn.neoforge.crossInvite");
+		if (roomHost != null && !roomHost.isBlank()) {
+			CrossRoom.register(game, roomHost.trim(), null);
+		} else if (roomInvite != null && !roomInvite.isBlank()) {
+			CrossRoom.register(game, null, roomInvite.trim());
+		}
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
 		game.addListener((GameShuttingDownEvent event) -> ClientLifecycleEvents.CLIENT_STOPPING.listeners().forEach(l -> l.onClientStopping(Minecraft.getInstance())));
