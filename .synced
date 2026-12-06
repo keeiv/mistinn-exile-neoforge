@@ -728,6 +728,7 @@ src/main/java/life/shizune/mistinn/supply/SupplyService.java
 src/main/java/life/shizune/mistinn/team/DownService.java
 src/main/java/life/shizune/mistinn/team/MarkerBeaconBlock.java
 src/main/java/life/shizune/mistinn/team/MarkerService.java
+src/main/java/life/shizune/mistinn/team/PartyScale.java
 src/main/java/life/shizune/mistinn/team/PingService.java
 src/main/java/life/shizune/mistinn/team/TeamPayload.java
 src/main/java/life/shizune/mistinn/team/TeamService.java
@@ -757,6 +758,7 @@ src/main/java/life/shizune/mistinn/terra/TerraShaper.java
 src/main/java/life/shizune/mistinn/terra/Tiller.java
 src/main/java/life/shizune/mistinn/terra/TillerRoutine.java
 src/main/java/life/shizune/mistinn/terra/TillerTools.java
+src/main/java/life/shizune/mistinn/tide/CorpseRoad.java
 src/main/java/life/shizune/mistinn/tide/TideService.java
 src/main/java/life/shizune/mistinn/tier/Tier.java
 src/main/java/life/shizune/mistinn/tier/Tiers.java

@@ -3582,6 +3582,11 @@
   "title.mistinn.tide.sub": "Tonight the fog will not lift",
   "message.mistinn.tide.rise": "A bell tolls far off. The fog rolls in on every side: a fog tide. Hold out till dawn.",
   "message.mistinn.tide.fall": "Dawn. The fog ebbs.",
+  "message.mistinn.corpse_road.appear": "A low bell tolls in the mist. A silent column of salt corpses is crossing the road ahead — stay low and keep back to let them pass, or break their march.",
+  "message.mistinn.corpse_road.alert": "The column halts. The corpses of the road turn to face you.",
+  "message.mistinn.corpse_road.escort_down": "An escort falls; the marching column falters.",
+  "message.mistinn.corpse_road.cleared": "The corpse road is cleared. You take %s salt and salvaged supplies.",
+  "message.mistinn.corpse_road.passed": "The column fades into the mist and the road falls quiet. You gather %s salt and supplies, your stride light in the fog.",
   "elite.mistinn.name": "%1$s %2$s",
   "elite.mistinn.separator": " ",
   "elite.mistinn.affix.swift": "Swift",
@@ -3712,5 +3717,7 @@
   "duel.mistinn.apostle.pretext.under": "Behind closed eyes. Someone got there first, blade already in hand",
   "duel.mistinn.apostle.epithet": "The One No Hand Has Held",
   "duel.mistinn.apostle.desc": "You held one No. 3412, and walked a road with them to its end. Nobody has held this one. They live at the inn in the mist; their left boot lets in water; the innkeeper asked their name and they said they were still thinking. They have come to weigh that hand for themselves.",
-  "entity.mistinn.rust_apostle.under": "The One No Hand Has Held"
+  "entity.mistinn.rust_apostle.under": "The One No Hand Has Held",
+  "message.mistinn.party.scale": "More footsteps in the fog: %s hunters walk together, and the keepers and tides grow heavier.",
+  "message.mistinn.party.solo": "The fog falls quiet again: you walk alone."
 }

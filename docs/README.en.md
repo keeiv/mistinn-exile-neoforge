@@ -202,7 +202,9 @@ Four special weapons only answer a hunter who meets their requirements. Short of
 
 ## Playing
 
-The Mistinn Launcher installs Gilded only for now; install Frostsilver with the launcher you like:
+The easiest way is the [Mistinn Launcher](https://github.com/keeiv/mistinn-launcher/releases): download it, choose **Frostsilver**, and it installs Minecraft, NeoForge, the mod and its companion mods for you, keeping them up to date.
+
+To install manually with your own launcher:
 
 1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.3 (26.3.0.118 or newer); it needs Java 25.
 2. Download `mistinn-neoforge-<version>.jar` from [Releases](https://github.com/keeiv/mistinn-exile-neoforge/releases) and put it in the game folder's `mods`.
@@ -225,9 +227,9 @@ The mod's shader compatibility is here too: with Iris installed, the mod's block
 
 ### Playing with friends
 
-The host enters a Story or Free exploration world, presses Esc, and chooses **World & Multiplayer → Open Room**. An invite code starting with `MIST-` appears; **Copy Invite** puts it on the clipboard to send to friends. Friends paste it into **Multiplayer → Join with Invite** in game and go into the room. The host can close the room from the same screen, and the world stays on their computer.
+The host enters a Story or Free exploration world, presses Esc, and chooses **World & Multiplayer → Open Room**. An invite code starting with `MIST-` appears; **Copy Invite** puts it on the clipboard to send to friends. Friends paste it into **Join a Friend** in the Mistinn Launcher and go straight into the room, or use **Multiplayer → Join with Invite** in game. The host can close the room from the same screen, and the world stays on their computer.
 
-- **No router setup**: the room is opened to the internet through the public relay of [e4mc](https://modrinth.com/mod/e4mc) (MIT licence); on Frostsilver, put the NeoForge build of e4mc in `mods` yourself. The relay is run by e4mc's author, and the game's connection passes through it.
+- **No router setup**: the room is opened to the internet through the public relay of [e4mc](https://modrinth.com/mod/e4mc) (MIT licence), which the Mistinn Launcher installs. The relay is run by e4mc's author, and the game's connection passes through it.
 - **Offline accounts can join**: only people with the invite get in. Each time the room opens it gets a new invite, and old ones stop working once it closes. A guest whose name is already in the room is turned away.
 - **Same version**: everyone needs the same Mistinn version; the join screen says so when they differ.
 - **Skins**: the skin set in the launcher is shown to everyone in the room.
@@ -817,7 +819,7 @@ The play does not differ; the edition's own things do (see [Gilded and Frostsilv
 | | Gilded (Fabric) | Frostsilver (NeoForge) |
 | --- | --- | --- |
 | Loader | Fabric Loader 0.20.1 + Fabric API | NeoForge 26.3.0.118 |
-| Mistinn Launcher | Supported | Not yet; install it yourself |
+| Mistinn Launcher | Supported | Supported |
 | Worlds | — | Not shared between the two: the mod keeps its data differently |
 | Playing together | Both ways | Both ways: Frostsilver and Gilded servers and players play together |
 | Shaders (Iris, Complementary) | Supported | The compatibility layer is there, waiting for an Iris that takes NeoForge 26.3's Sodium (see [Shaders](#shaders)) |
