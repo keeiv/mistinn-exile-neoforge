@@ -1,34 +1,91 @@
 name: Release
 
-# Pushing a tag vX.Y.Z builds that commit and publishes a GitHub Release with the NeoForge JAR, but only once the commit
-# has passed what a pull request must pass: the build, and the game started both as a dedicated server and as a client
-# (boot.yml). The tag must match `version` in gradle.properties (the Fabric side's, which the sync brings over), and the
-# JAR must say the same version inside. If anything fails, nothing is published.
+# Publishes a GitHub Release with the NeoForge JAR, but only once the commit has passed what a pull request must pass:
+# the build, and the game started both as a dedicated server and as a client (boot.yml). The JAR must say its version
+# inside. If anything fails, nothing is published.
+#
+# It follows the gilded (Fabric) edition by itself. Whenever main changes, and every quarter of an hour besides, it
+# looks at `version` in gradle.properties (the Fabric side's, which the sync brings over): if the gilded edition has
+# released that version, this repository has not, and fabric.ref names the very commit the gilded release was made
+# from, main is released as that version. The two editions only play together on the same version, and the launcher
+# fetches the frostsilver JAR of the gilded version it carries, so a release missing here is a frostsilver edition that
+# cannot start. Pushing a tag vX.Y.Z by hand still works, and must match the version.
 on:
   push:
     tags: ["v*.*.*"]
+    branches: [main]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  gate:
+    name: Is there a release to make
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare with the gilded edition's releases
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GILDED: keeiv/mistinn-exile
+        run: |
+          version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::v$version is already released here. Nothing to do, which is the usual answer."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! gh release view "v$version" --repo "$GILDED" >/dev/null 2>&1; then
+            echo "::notice::The gilded edition has not released v$version yet, so neither does this one."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gilded="$(gh api "repos/$GILDED/commits/v$version" --jq .sha)"
+          synced="$(cat fabric.ref)"
+          if [ "$gilded" != "$synced" ]; then
+            echo "::warning file=fabric.ref::The gilded edition released v$version from $gilded, but fabric.ref says this was synced from $synced. Releasing that as v$version would give two editions that refuse each other at login, so nothing is released: check the Fabric repository out at v$version, run scripts/sync_from_fabric.py again and merge it."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      version: ${{ steps.read.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - name: Check the tag against the version
         id: version
+        if: github.ref_type == 'tag'
         run: |
           version="$(grep -E '^version=' gradle.properties | cut -d= -f2)"
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME, but gradle.properties says version=$version. One of them is wrong, and the release will not guess which: sync the Fabric side's version through a pull request, or push the tag v$version."
             exit 1
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Read the version
+        id: read
+        run: echo "version=$(grep -E '^version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -38,7 +95,7 @@ jobs:
         run: ./gradlew build --no-daemon
       - name: Check the version inside the JAR
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ steps.read.outputs.version }}
         run: |
           jar="build/libs/mistinn-neoforge-$VERSION.jar"
           inside="$(unzip -p "$jar" META-INF/neoforge.mods.toml | sed -n 's/^version *= *"\(.*\)"/\1/p' | head -1)"
@@ -49,11 +106,13 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: release-jar
-          path: build/libs/mistinn-neoforge-${{ steps.version.outputs.version }}.jar
+          path: build/libs/mistinn-neoforge-${{ steps.read.outputs.version }}.jar
           if-no-files-found: error
 
   boot:
     name: Boot
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     uses: ./.github/workflows/boot.yml
 
   publish:
@@ -72,8 +131,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "mistinn-neoforge-$VERSION.jar" \
+          # the tag is made here, on the commit that was built, when nobody pushed one
+          gh release create "v$VERSION" "mistinn-neoforge-$VERSION.jar" \
             --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
             --title "Mistinn: Exile $VERSION (NeoForge)" \
-            --generate-notes \
-            --verify-tag
+            --generate-notes
