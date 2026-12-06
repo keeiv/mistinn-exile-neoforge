@@ -6,6 +6,7 @@ import java.util.List;
 import life.shizune.mistinn.domain.Domain;
 import life.shizune.mistinn.domain.DomainService;
 import life.shizune.mistinn.platform.ServerLivingEntityEvents;
+import life.shizune.mistinn.platform.ServerLifecycleEvents;
 import life.shizune.mistinn.platform.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -43,6 +44,7 @@ public final class Carrion {
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(Carrion::tick);
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> SPOTS.clear());
 	}
 
 	/** Something has fallen here. */

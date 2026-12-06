@@ -10,8 +10,10 @@ import life.shizune.mistinn.Mistinn;
 import life.shizune.mistinn.medical.TreatmentItem;
 import life.shizune.mistinn.medical.TreatmentService;
 import life.shizune.mistinn.registry.MistinnAttachments;
+import life.shizune.mistinn.platform.ServerLifecycleEvents;
 import life.shizune.mistinn.platform.ServerTickEvents;
 import life.shizune.mistinn.platform.PayloadTypeRegistry;
+import life.shizune.mistinn.platform.ServerPlayConnectionEvents;
 import life.shizune.mistinn.platform.ServerPlayNetworking;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -221,6 +223,8 @@ public final class QuickUse {
 		PayloadTypeRegistry.serverboundPlay().register(QuickUsePayload.TYPE, QuickUsePayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(QuickUsePayload.TYPE, (payload, context) -> request(context.player(), payload.spot()));
 		ServerTickEvents.END_SERVER_TICK.register(QuickUse::tick);
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> stopEating(handler.getPlayer()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> EATING.clear());
 	}
 
 	/** The wheel's pick. */
