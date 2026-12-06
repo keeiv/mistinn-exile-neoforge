@@ -14,9 +14,11 @@ import life.shizune.mistinn.registry.MistinnSounds;
 import life.shizune.mistinn.platform.AttachmentRegistry;
 import life.shizune.mistinn.platform.AttachmentSyncPredicate;
 import life.shizune.mistinn.platform.AttachmentType;
+import life.shizune.mistinn.platform.ServerLifecycleEvents;
 import life.shizune.mistinn.platform.ServerTickEvents;
 import life.shizune.mistinn.platform.PayloadTypeRegistry;
 import life.shizune.mistinn.platform.PlayerLookup;
+import life.shizune.mistinn.platform.ServerPlayConnectionEvents;
 import life.shizune.mistinn.platform.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -111,6 +113,8 @@ public final class NightVision {
 		PayloadTypeRegistry.serverboundPlay().register(StalkPayload.TYPE, StalkPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(StalkPayload.TYPE, (payload, context) -> stalk(context.player()));
 		ServerTickEvents.END_SERVER_TICK.register(NightVision::tick);
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> STALKERS.remove(handler.getPlayer().getUUID()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> STALKERS.clear());
 	}
 
 	public static boolean is(final ItemStack stack) {
