@@ -114,7 +114,9 @@ ZH = {
     "toc_add": "- [和鎏金的差別](#和鎏金的差別)\n- [它怎麼運作](#它怎麼運作)\n",
     "play": "## 開始遊玩",
     "play_body": """
-霧宿啟動器目前只會安裝鎏金，霜銀請用你習慣的啟動器自己安裝：
+最簡單的做法是用 [霧宿啟動器](https://github.com/keeiv/mistinn-launcher/releases)：下載安裝後選擇**霜銀**版，啟動器會自動裝好 Minecraft、NeoForge、模組與連線所需元件，之後有新版也會自動更新。
+
+如果想用自己的啟動器手動安裝：
 
 1. 安裝 Minecraft 26.3 的 [NeoForge](https://neoforged.net/)（26.3.0.118 或更新），需要 Java 25。
 2. 從 [Releases](https://github.com/keeiv/mistinn-exile-neoforge/releases) 下載 `mistinn-neoforge-<版本>.jar`，放進遊戲資料夾的 `mods`。
@@ -138,11 +140,7 @@ ZH = {
 模組的光影相容層在霜銀也一樣在：裝了 Iris 時，模組的方塊、船與手持光源會對應到光影包裡最接近的原版方塊。不過 26.3 目前的 Iris 1.11.7（NeoForge 版）只接受 Sodium 0.9.2，而 Sodium 0.9.2 在 NeoForge 26.3.0.118 上無法啟動，所以要等 Iris 出了新版才能在霜銀用光影。Sodium 0.9.3 單獨使用沒有問題。
 
 """,
-    "friends": [
-        ("好友在霧宿啟動器按 **加入好友** 貼上邀請碼，就會直接進到房間；在遊戲裡也可以從 **多人遊戲 → 用邀請碼加入** 貼上。",
-         "好友在遊戲裡從 **多人遊戲 → 用邀請碼加入** 貼上邀請碼，就會進到房間。"),
-        ("，霧宿啟動器會自動裝好它。", "；在霜銀上要自己把 NeoForge 版的 e4mc 放進 `mods`。"),
-    ],
+    "friends": [],
     "build": "## 從原始碼建置",
     "new": [
         ("## 和鎏金的差別", """
@@ -151,7 +149,7 @@ ZH = {
 | 項目 | 鎏金（Fabric） | 霜銀（NeoForge） |
 | --- | --- | --- |
 | 載入器 | Fabric Loader 0.20.1 + Fabric API | NeoForge 26.3.0.118 |
-| 霧宿啟動器 | 支援 | 還不支援，請自行安裝 |
+| 霧宿啟動器 | 支援 | 支援 |
 | 存檔 | — | 兩版的存檔不互通，模組的資料存法不同 |
 | 連線 | 兩版互通 | 兩版互通：霜銀與鎏金的伺服器、玩家可以一起玩 |
 | 光影（Iris、Complementary） | 支援 | 相容層一樣在，但要等 Iris 支援 NeoForge 26.3 的 Sodium（見[光影](#光影)） |
@@ -233,7 +231,9 @@ EN = {
     "toc_add": "- [How it differs from Gilded](#how-it-differs-from-gilded)\n- [How this repository works](#how-this-repository-works)\n",
     "play": "## Playing",
     "play_body": """
-The Mistinn Launcher installs Gilded only for now; install Frostsilver with the launcher you like:
+The easiest way is the [Mistinn Launcher](https://github.com/keeiv/mistinn-launcher/releases): download it, choose **Frostsilver**, and it installs Minecraft, NeoForge, the mod and its companion mods for you, keeping them up to date.
+
+To install manually with your own launcher:
 
 1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.3 (26.3.0.118 or newer); it needs Java 25.
 2. Download `mistinn-neoforge-<version>.jar` from [Releases](https://github.com/keeiv/mistinn-exile-neoforge/releases) and put it in the game folder's `mods`.
@@ -257,11 +257,7 @@ Mistinn comes as a pair of editions, like two versions of one game: this NeoForg
 The mod's shader compatibility is here too: with Iris installed, the mod's blocks, boats and handheld lights are matched to the nearest vanilla ones in the shader pack. But 26.3's Iris 1.11.7 for NeoForge takes only Sodium 0.9.2, which does not start on NeoForge 26.3.0.118, so shaders on Frostsilver wait for a newer Iris. Sodium 0.9.3 on its own works.
 
 """,
-    "friends": [
-        ("Friends paste it into **Join a Friend** in the Mistinn Launcher and go straight into the room, or use **Multiplayer → Join with Invite** in game.",
-         "Friends paste it into **Multiplayer → Join with Invite** in game and go into the room."),
-        (", which the Mistinn Launcher installs.", "; on Frostsilver, put the NeoForge build of e4mc in `mods` yourself."),
-    ],
+    "friends": [],
     "build": "## Building from source",
     "new": [
         ("## How it differs from Gilded", """
@@ -270,7 +266,7 @@ The play does not differ; the edition's own things do (see [Gilded and Frostsilv
 | | Gilded (Fabric) | Frostsilver (NeoForge) |
 | --- | --- | --- |
 | Loader | Fabric Loader 0.20.1 + Fabric API | NeoForge 26.3.0.118 |
-| Mistinn Launcher | Supported | Not yet; install it yourself |
+| Mistinn Launcher | Supported | Supported |
 | Worlds | — | Not shared between the two: the mod keeps its data differently |
 | Playing together | Both ways | Both ways: Frostsilver and Gilded servers and players play together |
 | Shaders (Iris, Complementary) | Supported | The compatibility layer is there, waiting for an Iris that takes NeoForge 26.3's Sodium (see [Shaders](#shaders)) |

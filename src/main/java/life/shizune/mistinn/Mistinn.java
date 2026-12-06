@@ -104,6 +104,7 @@ public class Mistinn implements ModInitializer {
 
 		life.shizune.mistinn.team.UpdateNotice.register();
 		life.shizune.mistinn.team.TeamService.register();
+		life.shizune.mistinn.team.PartyScale.register();
 		life.shizune.mistinn.team.DownService.register();
 		life.shizune.mistinn.team.MarkerService.register();
 		life.shizune.mistinn.team.PingService.register();
@@ -116,6 +117,7 @@ public class Mistinn implements ModInitializer {
 		life.shizune.mistinn.enemy.CrystalShards.register();
 		life.shizune.mistinn.enemy.ArmourRing.register();
 		life.shizune.mistinn.tide.TideService.register();
+		life.shizune.mistinn.tide.CorpseRoad.register();
 		life.shizune.mistinn.tool.ThrowService.register();
 		life.shizune.mistinn.bounty.BountyService.register();
 		life.shizune.mistinn.supply.SupplyService.register();
