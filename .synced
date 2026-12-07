@@ -637,6 +637,7 @@ src/main/java/life/shizune/mistinn/net/Mirror.java
 src/main/java/life/shizune/mistinn/net/Mnp.java
 src/main/java/life/shizune/mistinn/net/Synced.java
 src/main/java/life/shizune/mistinn/path/ApostleActs.java
+src/main/java/life/shizune/mistinn/path/ApostleApproach.java
 src/main/java/life/shizune/mistinn/path/ApostleBind.java
 src/main/java/life/shizune/mistinn/path/ApostleBody.java
 src/main/java/life/shizune/mistinn/path/ApostleChoice.java
