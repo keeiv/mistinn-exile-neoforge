@@ -123,6 +123,7 @@ src/main/java/life/shizune/mistinn/client/gear/FlashBlindClient.java
 src/main/java/life/shizune/mistinn/client/gear/FlashbangClient.java
 src/main/java/life/shizune/mistinn/client/gear/GearLayer.java
 src/main/java/life/shizune/mistinn/client/gear/GearLines.java
+src/main/java/life/shizune/mistinn/client/gear/LanternArm.java
 src/main/java/life/shizune/mistinn/client/gear/MaskLayer.java
 src/main/java/life/shizune/mistinn/client/gear/NightVisionClient.java
 src/main/java/life/shizune/mistinn/client/gear/NightVisionFlames.java
@@ -206,6 +207,7 @@ src/main/java/life/shizune/mistinn/client/mixin/HideCreaturesMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HudFoodMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidDetectorMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidHeavyMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/HumanoidLanternMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidParryMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidRollMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidRunMixin.java
@@ -216,6 +218,7 @@ src/main/java/life/shizune/mistinn/client/mixin/IntegratedServerRoomMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/ItemLayerAccessor.java
 src/main/java/life/shizune/mistinn/client/mixin/ItemLayersAccessor.java
 src/main/java/life/shizune/mistinn/client/mixin/KeeperMusicMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/LanternInHandMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/LevelLoadingLookMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/LightTextMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/LostLimbArmorMixin.java
@@ -521,6 +524,7 @@ src/main/java/life/shizune/mistinn/gear/FlashBlind.java
 src/main/java/life/shizune/mistinn/gear/Flashbang.java
 src/main/java/life/shizune/mistinn/gear/Gear.java
 src/main/java/life/shizune/mistinn/gear/GearBurden.java
+src/main/java/life/shizune/mistinn/gear/LanternHold.java
 src/main/java/life/shizune/mistinn/gear/MouthPlate.java
 src/main/java/life/shizune/mistinn/gear/NightVision.java
 src/main/java/life/shizune/mistinn/gear/SmokeRing.java
