@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -84,7 +86,7 @@ public final class TerraShaper implements DomainService.Shaper {
 		life.shizune.mistinn.platform.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (player instanceof net.minecraft.server.level.ServerPlayer hunter
 				&& level.getBlockEntity(hit.getBlockPos()) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity box) {
-				if (box instanceof net.minecraft.world.level.block.entity.ChestBlockEntity && RUIN_LOOT.equals(box.getLootTable())) {
+				if (box instanceof ChestBlockEntity && RUIN_LOOT.equals(box.getLootTable())) {
 					life.shizune.mistinn.achievement.AchievementService.grant(hunter, life.shizune.mistinn.achievement.AchievementService.RUIN_OPENED);
 				}
 				if (box instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity
@@ -124,6 +126,17 @@ public final class TerraShaper implements DomainService.Shaper {
 		if (chunk.getInhabitedTime() > TerraLake.LIVED_IN || TerraLake.inLake(level, domain, x, z)) {
 			return;
 		}
+		turn(level, chunk, domain, x, z, distance, true);
+	}
+
+	/** A vein ruin's chest, until it is opened. */
+	@Override
+	public boolean own(final BlockEntity thing) {
+		return thing instanceof ChestBlockEntity chest && RUIN_LOOT.equals(chest.getLootTable());
+	}
+
+	/** Turns one column, and, unless it is ground the lake left standing, steps it into the valley's terraces. */
+	static void turn(final ServerLevel level, final LevelChunk chunk, final Domain domain, final int x, final int z, final double distance, final boolean steps) {
 		Zone zone = zone(domain, x, z, distance);
 		int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
@@ -201,7 +214,7 @@ public final class TerraShaper implements DomainService.Shaper {
 				surface |= depth == 0;
 			}
 		}
-		if (surface && zone == Zone.TERRACES) {
+		if (surface && steps && zone == Zone.TERRACES) {
 			ground = terrace(level, chunk, domain, x, ground, z);
 			if (chunk.getBlockState(new BlockPos(x, ground, z)).is(Blocks.WATER)) {
 				return;
@@ -273,7 +286,7 @@ public final class TerraShaper implements DomainService.Shaper {
 	}
 
 	/** The ground under a column, looking past trees, crystal and growth. */
-	private static int groundAt(final ServerLevel level, final int x, final int z) {
+	static int groundAt(final ServerLevel level, final int x, final int z) {
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
 		for (int i = 0; i < TREE; i++, at.move(Direction.DOWN)) {
 			BlockState state = level.getBlockState(at);

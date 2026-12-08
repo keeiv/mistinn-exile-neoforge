@@ -7,6 +7,7 @@ import life.shizune.mistinn.client.anim.HeavyClient;
 import life.shizune.mistinn.client.medical.TreatmentClient;
 import life.shizune.mistinn.client.view.OwnArms;
 import life.shizune.mistinn.client.view.OwnBody;
+import life.shizune.mistinn.client.view.OwnNear;
 import life.shizune.mistinn.gear.LanternHold;
 import life.shizune.mistinn.client.platform.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
@@ -39,8 +40,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * 提灯: a lantern in a hunter's off hand is held out level in front of them by the ring at its top, and drawn as the
  * thing itself, hanging straight down from the fist however the arm is turned, swinging a little as they walk. The arm
- * gives way to anything else that wants it: a swim, a glide, sleep, a weapon that takes both hands, a heavy blow, a
- * wound being treated, and (posed after this) a roll, a fall or being carried.
+ * gives way to anything else that wants it (not to what the other hand does alone: eating, a shield raised): a swim, a glide,
+ * sleep, a weapon that takes both hands, a heavy blow, a wound being treated, and (posed after this) a roll, a fall or being carried.
  */
 public final class LanternArm {
 	/** How far the arm is raised: level, and a touch below it so the fist is not in front of the eye. */
@@ -61,6 +62,9 @@ public final class LanternArm {
 	/** How far round the lantern is turned in their own view, so two of its sides are seen, and how much less it swings there. */
 	private static final float OWN_TURN = 0.45F;
 	private static final float OWN_SWING = 0.35F;
+	/** How far in front of the fist the lantern's own front is in their own view, and how far to the side the arm is seen, in blocks. */
+	private static final float DEEP = 0.2F;
+	private static final float WIDE = 1.0F;
 	/** How much of the stride still shows in the raised arm. */
 	private static final float STRIDE = 0.06F;
 	/** How far the lantern swings at a full walk, in radians each way. */
@@ -80,12 +84,13 @@ public final class LanternArm {
 	/**
 	 * The place in front of a hunter to hold something still in: from the space of their eye turned as it is but looking
 	 * level, the bob of their walk taken out, to their body model's; and how much nearer the eye a thing is held to look as large and as far to the side as it would
-	 * at a field of view of 70 degrees, so the widening of a sprint does not move it.
+	 * at a field of view of 70 degrees, so the widening of a sprint does not move it. {@code near} is how small and how close to the
+	 * eye it is all drawn, against its own size and place: 1 in the open, less with a block near ({@link OwnNear}).
 	 */
-	public record Steady(Matrix4f toModel, float depth) {
+	public record Steady(Matrix4f toModel, float depth, float near) {
 		private static final float PLAIN = 1.428148F;
 
-		public static Steady of(final CameraRenderState camera, final Matrix4fc toView) {
+		public static Steady of(final CameraRenderState camera, final Matrix4fc toView, final float room) {
 			Matrix4f toModel = new Matrix4f(toView).invert();
 			if (Minecraft.getInstance().options.bobView().get() && camera.entityRenderState.isPlayer) {
 				// as the game sways the view with each step, undone
@@ -98,7 +103,8 @@ public final class LanternArm {
 			// as far as the eye looks down or up, undone
 			Vector3f ahead = new Matrix4f(camera.viewRotationMatrix).invert().transformDirection(new Vector3f(0.0F, 0.0F, -1.0F));
 			toModel.rotateX((float) -Math.asin(Mth.clamp(ahead.y, -1.0F, 1.0F)));
-			return new Steady(toModel, Mth.clamp(Math.abs(camera.projectionMatrix.m11()) / PLAIN, 0.5F, 1.5F));
+			float depth = Mth.clamp(Math.abs(camera.projectionMatrix.m11()) / PLAIN, 0.5F, 1.5F);
+			return new Steady(toModel, depth, OwnNear.scale(room, Math.max(WIDE, DEEP - OWN_FIST.z() * depth)));
 		}
 	}
 
@@ -137,13 +143,17 @@ public final class LanternArm {
 			return;
 		}
 		int side = arm == HumanoidArm.LEFT ? 1 : -1;
-		Vector3f fist = steady.toModel().transformPosition(new Vector3f(side * OWN_FIST.x(), OWN_FIST.y(), OWN_FIST.z() * steady.depth()));
+		float near = steady.near();
+		Vector3f fist = steady.toModel().transformPosition(new Vector3f(side * OWN_FIST.x(), OWN_FIST.y(), OWN_FIST.z() * steady.depth()).mul(near));
 		Vector3f way = steady.toModel().transformDirection(new Vector3f(side * OWN_WAY.x(), OWN_WAY.y(), OWN_WAY.z())).normalize();
 		Vector3f up = steady.toModel().transformDirection(new Vector3f(0.0F, 1.0F, 0.0F)).normalize();
 		Vector3f shoulder = new Vector3f(part.x, part.y, part.z).div(16.0F);
 		Vector3f now = OwnArms.aim(part, -side, way.add(shoulder), new Vector3f(0.0F, 0.0F, -1.0F), up, 1.0F);
 		// the shoulder goes wherever puts the fist there
-		now.sub(shoulder);
+		now.sub(shoulder).mul(near);
+		part.xScale = near;
+		part.yScale = near;
+		part.zScale = near;
 		part.setPos((fist.x - now.x) * 16.0F, (fist.y - now.y) * 16.0F, (fist.z - now.z) * 16.0F);
 	}
 
@@ -152,6 +162,11 @@ public final class LanternArm {
 		HumanoidArm arm = state.mainArm.getOpposite();
 		ItemStack stack = arm == HumanoidArm.LEFT ? state.leftHandItemStack : state.rightHandItemStack;
 		return carries(state, arm, stack) && !busy(state) ? arm : null;
+	}
+
+	/** Whether this arm holds a lantern out, and so is not raised to whatever the other hand is doing. */
+	public static boolean holds(final HumanoidRenderState state, final HumanoidArm arm) {
+		return held(state) == arm;
 	}
 
 	/** What the fist is held still by; null for a body seen from outside. */
@@ -169,7 +184,7 @@ public final class LanternArm {
 	}
 
 	private static boolean busy(final HumanoidRenderState state) {
-		return !upright(state) || state.isUsingItem || state.getArmPose(state.mainArm).isTwoHanded() || state.getArmPose(state.mainArm).affectsOffhandPose()
+		return !upright(state) || state.getArmPose(state.mainArm).isTwoHanded() || state.getArmPose(state.mainArm).affectsOffhandPose()
 			|| state.getData(HeavyClient.KEY) != null || state.getData(TreatmentClient.KEY) != null;
 	}
 

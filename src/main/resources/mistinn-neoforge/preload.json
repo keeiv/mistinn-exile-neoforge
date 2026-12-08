@@ -14,6 +14,7 @@
     "life.shizune.mistinn.edition.Edition",
     "life.shizune.mistinn.elite.EliteService",
     "life.shizune.mistinn.enemy.ExecutionService",
+    "life.shizune.mistinn.enemy.FallService",
     "life.shizune.mistinn.enemy.Hunted",
     "life.shizune.mistinn.enemy.StaggerService",
     "life.shizune.mistinn.enemy.WindupService",
