@@ -455,6 +455,7 @@ src/main/java/life/shizune/mistinn/deep/DeepShaper.java
 src/main/java/life/shizune/mistinn/deep/DeepSpawner.java
 src/main/java/life/shizune/mistinn/deep/RustJelly.java
 src/main/java/life/shizune/mistinn/deep/SaltMimic.java
+src/main/java/life/shizune/mistinn/domain/ChunkGate.java
 src/main/java/life/shizune/mistinn/domain/Domain.java
 src/main/java/life/shizune/mistinn/domain/DomainService.java
 src/main/java/life/shizune/mistinn/domain/FindCommands.java
@@ -571,6 +572,7 @@ src/main/java/life/shizune/mistinn/medical/Treatment.java
 src/main/java/life/shizune/mistinn/medical/TreatmentItem.java
 src/main/java/life/shizune/mistinn/medical/TreatmentService.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
+src/main/java/life/shizune/mistinn/mixin/ChunkSendMixin.java
 src/main/java/life/shizune/mistinn/mixin/DarkHidesMixin.java
 src/main/java/life/shizune/mistinn/mixin/EditionCrafterMixin.java
 src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
@@ -642,6 +644,8 @@ src/main/java/life/shizune/mistinn/path/ApostleBind.java
 src/main/java/life/shizune/mistinn/path/ApostleBody.java
 src/main/java/life/shizune/mistinn/path/ApostleChoice.java
 src/main/java/life/shizune/mistinn/path/ApostleEyes.java
+src/main/java/life/shizune/mistinn/path/ApostleFeet.java
+src/main/java/life/shizune/mistinn/path/ApostleGuile.java
 src/main/java/life/shizune/mistinn/path/ApostleHurt.java
 src/main/java/life/shizune/mistinn/path/ApostleKit.java
 src/main/java/life/shizune/mistinn/path/ApostleMedic.java
@@ -762,6 +766,7 @@ src/main/java/life/shizune/mistinn/terra/Settlements.java
 src/main/java/life/shizune/mistinn/terra/Siege.java
 src/main/java/life/shizune/mistinn/terra/Squall.java
 src/main/java/life/shizune/mistinn/terra/TerraFauna.java
+src/main/java/life/shizune/mistinn/terra/TerraGrowth.java
 src/main/java/life/shizune/mistinn/terra/TerraLake.java
 src/main/java/life/shizune/mistinn/terra/TerraService.java
 src/main/java/life/shizune/mistinn/terra/TerraShaper.java
