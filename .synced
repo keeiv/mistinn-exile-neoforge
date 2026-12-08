@@ -63,10 +63,12 @@ src/main/java/life/shizune/mistinn/client/achievement/TwoSided.java
 src/main/java/life/shizune/mistinn/client/anim/BlowsTaken.java
 src/main/java/life/shizune/mistinn/client/anim/CameraSwing.java
 src/main/java/life/shizune/mistinn/client/anim/Clip.java
+src/main/java/life/shizune/mistinn/client/anim/Ease.java
 src/main/java/life/shizune/mistinn/client/anim/EffectVertex.java
 src/main/java/life/shizune/mistinn/client/anim/HeavyClient.java
 src/main/java/life/shizune/mistinn/client/anim/HitStop.java
 src/main/java/life/shizune/mistinn/client/anim/Motion.java
+src/main/java/life/shizune/mistinn/client/anim/PoseCarry.java
 src/main/java/life/shizune/mistinn/client/anim/Poser.java
 src/main/java/life/shizune/mistinn/client/anim/SwingWhoosh.java
 src/main/java/life/shizune/mistinn/client/anim/SwordQi.java
@@ -106,8 +108,10 @@ src/main/java/life/shizune/mistinn/client/duel/DuelSteps.java
 src/main/java/life/shizune/mistinn/client/duel/SheathLayer.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
+src/main/java/life/shizune/mistinn/client/enemy/FallPose.java
 src/main/java/life/shizune/mistinn/client/enemy/HeadshotArrowLayer.java
 src/main/java/life/shizune/mistinn/client/enemy/Pressure.java
+src/main/java/life/shizune/mistinn/client/enemy/WindupPose.java
 src/main/java/life/shizune/mistinn/client/epic/EpicClient.java
 src/main/java/life/shizune/mistinn/client/epic/EpicHud.java
 src/main/java/life/shizune/mistinn/client/epic/EpicMap.java
@@ -193,6 +197,7 @@ src/main/java/life/shizune/mistinn/client/mixin/EnemyModelFeatureMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/EnemyStateMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/EpicClickMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/ExperienceLevelLookMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/FallMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/FirstPersonDetectorMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/FirstPersonHeavyMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/FirstPersonParryMixin.java
@@ -261,6 +266,7 @@ src/main/java/life/shizune/mistinn/client/mixin/ToastTextLookMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/TutorialToastLookMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/WindowIconMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/WindowTitleMixin.java
+src/main/java/life/shizune/mistinn/client/move/EarlyPress.java
 src/main/java/life/shizune/mistinn/client/move/RollClient.java
 src/main/java/life/shizune/mistinn/client/multiplayer/HostRoomScreen.java
 src/main/java/life/shizune/mistinn/client/multiplayer/InviteJoinScreen.java
@@ -279,6 +285,7 @@ src/main/java/life/shizune/mistinn/client/naval/NavalIntro.java
 src/main/java/life/shizune/mistinn/client/naval/PirateRenderer.java
 src/main/java/life/shizune/mistinn/client/naval/SailingShipRenderer.java
 src/main/java/life/shizune/mistinn/client/net/MnpClient.java
+src/main/java/life/shizune/mistinn/client/path/ApostleCarry.java
 src/main/java/life/shizune/mistinn/client/path/ApostleModel.java
 src/main/java/life/shizune/mistinn/client/path/ApostleRenderState.java
 src/main/java/life/shizune/mistinn/client/path/ApostleWounds.java
@@ -406,6 +413,7 @@ src/main/java/life/shizune/mistinn/client/view/Breath.java
 src/main/java/life/shizune/mistinn/client/view/OwnArms.java
 src/main/java/life/shizune/mistinn/client/view/OwnBody.java
 src/main/java/life/shizune/mistinn/client/view/OwnHand.java
+src/main/java/life/shizune/mistinn/client/view/OwnNear.java
 src/main/java/life/shizune/mistinn/client/view/RunPose.java
 src/main/java/life/shizune/mistinn/client/view/ViewMotion.java
 src/main/java/life/shizune/mistinn/client/voice/VoiceClient.java
@@ -477,6 +485,7 @@ src/main/java/life/shizune/mistinn/enemy/CrystalShards.java
 src/main/java/life/shizune/mistinn/enemy/EnemyRig.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionMove.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionService.java
+src/main/java/life/shizune/mistinn/enemy/FallService.java
 src/main/java/life/shizune/mistinn/enemy/Hunted.java
 src/main/java/life/shizune/mistinn/enemy/InvestigateGoal.java
 src/main/java/life/shizune/mistinn/enemy/NoiseService.java
@@ -654,6 +663,7 @@ src/main/java/life/shizune/mistinn/path/ApostleMove.java
 src/main/java/life/shizune/mistinn/path/ApostleTerms.java
 src/main/java/life/shizune/mistinn/path/BladeBind.java
 src/main/java/life/shizune/mistinn/path/Floored.java
+src/main/java/life/shizune/mistinn/path/HelmPost.java
 src/main/java/life/shizune/mistinn/path/PathChronicle.java
 src/main/java/life/shizune/mistinn/path/PathMemorials.java
 src/main/java/life/shizune/mistinn/path/PathService.java
@@ -767,6 +777,7 @@ src/main/java/life/shizune/mistinn/terra/Siege.java
 src/main/java/life/shizune/mistinn/terra/Squall.java
 src/main/java/life/shizune/mistinn/terra/TerraFauna.java
 src/main/java/life/shizune/mistinn/terra/TerraGrowth.java
+src/main/java/life/shizune/mistinn/terra/TerraKeep.java
 src/main/java/life/shizune/mistinn/terra/TerraLake.java
 src/main/java/life/shizune/mistinn/terra/TerraService.java
 src/main/java/life/shizune/mistinn/terra/TerraShaper.java

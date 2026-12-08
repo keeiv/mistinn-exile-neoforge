@@ -1,6 +1,7 @@
 package life.shizune.mistinn.client.view;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import life.shizune.mistinn.client.gear.LanternArm;
 import life.shizune.mistinn.client.mixin.ItemLayerAccessor;
 import life.shizune.mistinn.client.mixin.ItemLayersAccessor;
 import life.shizune.mistinn.client.platform.RenderStateDataKey;
@@ -188,6 +189,9 @@ public final class OwnArms {
 				continue;
 			}
 			HumanoidArm arm = arm(state, hand);
+			if (LanternArm.holds(state, arm)) {
+				continue;
+			}
 			ModelPart part = model.getArm(arm);
 			int sign = arm == HumanoidArm.RIGHT ? 1 : -1;
 			Vector3f shoulderView = toView.transformPosition(shoulder(part));
@@ -234,7 +238,7 @@ public final class OwnArms {
 		// the item will be set in the hand as it is when seen from outside: that is undone, and its own place taken
 		PoseStack.Pose display = new PoseStack.Pose();
 		((ItemLayerAccessor) layers.mistinn$layers()[0]).mistinn$applyTransform(display);
-		Matrix4f there = new Matrix4f(fromView).mul(placed).mul(new Matrix4f(display.pose()).invert());
+		Matrix4f there = new Matrix4f(fromView).scale(OwnNear.arms(state)).mul(placed).mul(new Matrix4f(display.pose()).invert());
 		Matrix4f here = poseStack.last().pose();
 		Matrix4f wanted = blend(here, there, placedWeight);
 		poseStack.mulPose(new Matrix4f(here).invert().mul(wanted));
