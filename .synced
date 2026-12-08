@@ -106,6 +106,7 @@ src/main/java/life/shizune/mistinn/client/duel/DuelSelectScreen.java
 src/main/java/life/shizune/mistinn/client/duel/DuelStage.java
 src/main/java/life/shizune/mistinn/client/duel/DuelSteps.java
 src/main/java/life/shizune/mistinn/client/duel/SheathLayer.java
+src/main/java/life/shizune/mistinn/client/enemy/Dying.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
 src/main/java/life/shizune/mistinn/client/enemy/FallPose.java
@@ -122,6 +123,8 @@ src/main/java/life/shizune/mistinn/client/epic/Legacy.java
 src/main/java/life/shizune/mistinn/client/epic/LegacyScreen.java
 src/main/java/life/shizune/mistinn/client/expedition/ExpeditionHud.java
 src/main/java/life/shizune/mistinn/client/expedition/SearchScreen.java
+src/main/java/life/shizune/mistinn/client/faction/FactionRenderer.java
+src/main/java/life/shizune/mistinn/client/faction/TerritoryMap.java
 src/main/java/life/shizune/mistinn/client/gear/DetectorClient.java
 src/main/java/life/shizune/mistinn/client/gear/FlashBlindClient.java
 src/main/java/life/shizune/mistinn/client/gear/FlashbangClient.java
@@ -302,6 +305,8 @@ src/main/java/life/shizune/mistinn/client/path/PathSkins.java
 src/main/java/life/shizune/mistinn/client/path/PsycheText.java
 src/main/java/life/shizune/mistinn/client/path/RustApostleRenderer.java
 src/main/java/life/shizune/mistinn/client/path/ThirteenthClient.java
+src/main/java/life/shizune/mistinn/client/path/ThoughtClient.java
+src/main/java/life/shizune/mistinn/client/path/ThoughtCode.java
 src/main/java/life/shizune/mistinn/client/path/Thoughts.java
 src/main/java/life/shizune/mistinn/client/rift/RiftChildModel.java
 src/main/java/life/shizune/mistinn/client/rift/RiftChildRenderState.java
@@ -486,6 +491,7 @@ src/main/java/life/shizune/mistinn/enemy/EnemyRig.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionMove.java
 src/main/java/life/shizune/mistinn/enemy/ExecutionService.java
 src/main/java/life/shizune/mistinn/enemy/FallService.java
+src/main/java/life/shizune/mistinn/enemy/GreatDeath.java
 src/main/java/life/shizune/mistinn/enemy/Hunted.java
 src/main/java/life/shizune/mistinn/enemy/InvestigateGoal.java
 src/main/java/life/shizune/mistinn/enemy/NoiseService.java
@@ -524,6 +530,15 @@ src/main/java/life/shizune/mistinn/expedition/SearchMenu.java
 src/main/java/life/shizune/mistinn/expedition/StationGround.java
 src/main/java/life/shizune/mistinn/expedition/StationStone.java
 src/main/java/life/shizune/mistinn/expedition/StationWorks.java
+src/main/java/life/shizune/mistinn/faction/Bandit.java
+src/main/java/life/shizune/mistinn/faction/Bands.java
+src/main/java/life/shizune/mistinn/faction/Faction.java
+src/main/java/life/shizune/mistinn/faction/FactionFighter.java
+src/main/java/life/shizune/mistinn/faction/FactionLook.java
+src/main/java/life/shizune/mistinn/faction/Hold.java
+src/main/java/life/shizune/mistinn/faction/Rivals.java
+src/main/java/life/shizune/mistinn/faction/StationAid.java
+src/main/java/life/shizune/mistinn/faction/Territory.java
 src/main/java/life/shizune/mistinn/food/DampFoodItem.java
 src/main/java/life/shizune/mistinn/food/HungerCap.java
 src/main/java/life/shizune/mistinn/food/RustAnchorFood.java
@@ -587,6 +602,7 @@ src/main/java/life/shizune/mistinn/mixin/EditionCrafterMixin.java
 src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java
 src/main/java/life/shizune/mistinn/mixin/GiantSoundMixin.java
+src/main/java/life/shizune/mistinn/mixin/GreatDeathMixin.java
 src/main/java/life/shizune/mistinn/mixin/HoglinWindupMixin.java
 src/main/java/life/shizune/mistinn/mixin/InventoryCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/InventoryMixin.java
@@ -661,6 +677,7 @@ src/main/java/life/shizune/mistinn/path/ApostleMedic.java
 src/main/java/life/shizune/mistinn/path/ApostleMind.java
 src/main/java/life/shizune/mistinn/path/ApostleMove.java
 src/main/java/life/shizune/mistinn/path/ApostleTerms.java
+src/main/java/life/shizune/mistinn/path/ApostleThoughts.java
 src/main/java/life/shizune/mistinn/path/BladeBind.java
 src/main/java/life/shizune/mistinn/path/Floored.java
 src/main/java/life/shizune/mistinn/path/HelmPost.java
@@ -670,6 +687,8 @@ src/main/java/life/shizune/mistinn/path/PathService.java
 src/main/java/life/shizune/mistinn/path/PathTraits.java
 src/main/java/life/shizune/mistinn/path/RustApostle.java
 src/main/java/life/shizune/mistinn/path/Thirteenth.java
+src/main/java/life/shizune/mistinn/path/Thought.java
+src/main/java/life/shizune/mistinn/path/ThoughtPayload.java
 src/main/java/life/shizune/mistinn/registry/MistinnAttachments.java
 src/main/java/life/shizune/mistinn/registry/MistinnBlockEntities.java
 src/main/java/life/shizune/mistinn/registry/MistinnBlocks.java
@@ -1490,6 +1509,7 @@ src/main/resources/assets/mistinn/anim/bell/bell_ram.json
 src/main/resources/assets/mistinn/anim/bell/chain_lash.json
 src/main/resources/assets/mistinn/anim/bell/clapper_smash.json
 src/main/resources/assets/mistinn/anim/bell/clapper_sweep.json
+src/main/resources/assets/mistinn/anim/bell/death.json
 src/main/resources/assets/mistinn/anim/bell/deep_toll.json
 src/main/resources/assets/mistinn/anim/bell/double_toll.json
 src/main/resources/assets/mistinn/anim/bell/fake_toll.json
@@ -1616,6 +1636,7 @@ src/main/resources/assets/mistinn/anim/keeper/chain_pull.json
 src/main/resources/assets/mistinn/anim/keeper/chain_sweep.json
 src/main/resources/assets/mistinn/anim/keeper/circle.json
 src/main/resources/assets/mistinn/anim/keeper/crouch.json
+src/main/resources/assets/mistinn/anim/keeper/death.json
 src/main/resources/assets/mistinn/anim/keeper/delayed_slam.json
 src/main/resources/assets/mistinn/anim/keeper/double_sweep.json
 src/main/resources/assets/mistinn/anim/keeper/fake_hook.json
@@ -1672,6 +1693,7 @@ src/main/resources/assets/mistinn/anim/use/tourniquet.json
 src/main/resources/assets/mistinn/anim/wheel/back_roll.json
 src/main/resources/assets/mistinn/anim/wheel/chain_lash.json
 src/main/resources/assets/mistinn/anim/wheel/circuit.json
+src/main/resources/assets/mistinn/anim/wheel/death.json
 src/main/resources/assets/mistinn/anim/wheel/fake_ram.json
 src/main/resources/assets/mistinn/anim/wheel/grind_back.json
 src/main/resources/assets/mistinn/anim/wheel/grind_left.json
@@ -4274,6 +4296,15 @@ src/main/resources/assets/mistinn/textures/entity/equipment/humanoid_leggings/hu
 src/main/resources/assets/mistinn/textures/entity/equipment/humanoid_leggings/hunter_4.png
 src/main/resources/assets/mistinn/textures/entity/equipment/humanoid_leggings/hunter_5.png
 src/main/resources/assets/mistinn/textures/entity/equipment/humanoid_leggings/hunter_n.png
+src/main/resources/assets/mistinn/textures/entity/faction/bandit_1.png
+src/main/resources/assets/mistinn/textures/entity/faction/bandit_2.png
+src/main/resources/assets/mistinn/textures/entity/faction/bandit_3.png
+src/main/resources/assets/mistinn/textures/entity/faction/militia_1.png
+src/main/resources/assets/mistinn/textures/entity/faction/militia_2.png
+src/main/resources/assets/mistinn/textures/entity/faction/militia_3.png
+src/main/resources/assets/mistinn/textures/entity/faction/patrol_1.png
+src/main/resources/assets/mistinn/textures/entity/faction/patrol_2.png
+src/main/resources/assets/mistinn/textures/entity/faction/patrol_3.png
 src/main/resources/assets/mistinn/textures/entity/gear/backpack_1.png
 src/main/resources/assets/mistinn/textures/entity/gear/backpack_2.png
 src/main/resources/assets/mistinn/textures/entity/gear/backpack_3.png
@@ -5296,6 +5327,7 @@ src/main/resources/data/mistinn/loot_table/chests/spawn_station.json
 src/main/resources/data/mistinn/loot_table/chests/terra_ruin.json
 src/main/resources/data/mistinn/loot_table/chests/udasru_house.json
 src/main/resources/data/mistinn/loot_table/chests/watchpost.json
+src/main/resources/data/mistinn/loot_table/entities/bandit.json
 src/main/resources/data/mistinn/loot_table/entities/chalk_scorpion.json
 src/main/resources/data/mistinn/loot_table/entities/chalk_tortoise.json
 src/main/resources/data/mistinn/loot_table/entities/crystal_drake.json
