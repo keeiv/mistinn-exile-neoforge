@@ -598,6 +598,7 @@ src/main/java/life/shizune/mistinn/medical/TreatmentService.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/ChunkSendMixin.java
 src/main/java/life/shizune/mistinn/mixin/DarkHidesMixin.java
+src/main/java/life/shizune/mistinn/mixin/DrillRecipeBookMixin.java
 src/main/java/life/shizune/mistinn/mixin/EditionCrafterMixin.java
 src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import life.shizune.mistinn.registry.MistinnEntities;
+import life.shizune.mistinn.registry.MistinnSounds;
 import life.shizune.mistinn.terra.Settlements;
 import life.shizune.mistinn.platform.ServerEntityEvents;
 import life.shizune.mistinn.platform.ServerLifecycleEvents;
@@ -13,6 +14,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -48,8 +52,18 @@ public final class Bands {
 	/** Ticks on ground that is not theirs before it counts for something, and before a fight for a square is called off. */
 	private static final int STAYS = 1200;
 	private static final int LONGEST = 2400;
+	/** Seconds without getting nearer before a band gives a place up for somewhere it can reach. */
+	private static final int HALTED = 15;
+	/** The ways round tried, in degrees off the straight line, when the straight line has nothing to stand on. */
+	private static final int[] ROUND = {0, 35, -35, 70, -70, 105, -105};
 	/** How far from a hunter's bed or a homestead's hub they keep. */
 	private static final double HOMES = 48.0;
+	/** How many sections off a village's houses and work places those who would fight its people keep. */
+	private static final int VILLAGE_SECTIONS = 2;
+	/** How loud a band's call is: a sound carries sixteen blocks for each one of it, so this is heard from where bands come in. */
+	private static final float CARRIES = 4.5F;
+	/** Seconds without a hunter in sight before sighting one is called out again. */
+	private static final int QUIET = 30;
 
 	/** A band: whose, who is in it, where it is bound, and the square it is fighting for, if any. */
 	private static final class Band {
@@ -58,6 +72,11 @@ public final class Bands {
 		BlockPos bound;
 		@Nullable Clash clash;
 		int stood;
+		/** The nearest its leader has been to where it is bound, and the seconds gone since it last got nearer. */
+		double nearest = Double.MAX_VALUE;
+		int halted;
+		/** Seconds since any of them had a hunter in their eye; they call out when one comes into it after a while without. */
+		int unseen = QUIET;
 
 		Band(final Faction faction, final BlockPos bound) {
 			this.faction = faction;
@@ -135,6 +154,25 @@ public final class Bands {
 		};
 	}
 
+	/**
+	 * What is heard of a faction's band before it is seen: the rift's hound, the bandits' horn, the village bell, the 窳民's
+	 * raid horn, the crackle of the station's radio.
+	 */
+	public static SoundEvent call(final Faction faction) {
+		return switch (faction) {
+			case RIFT -> MistinnSounds.RIFT_HOUND_HOWL;
+			case BANDIT -> SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(2).value();
+			case VILLAGE -> SoundEvents.BELL_BLOCK;
+			case ILLAGER -> SoundEvents.RAID_HORN.value();
+			case STATION -> MistinnSounds.RADIO_STATIC;
+		};
+	}
+
+	/** A band come into the world is heard from where it stands, as far off as it was set down: heard first, then looked for. */
+	private static void heard(final ServerLevel level, final Band band, final BlockPos at) {
+		level.playSound(null, at, call(band.faction), SoundSource.HOSTILE, CARRIES, 0.9F + level.getRandom().nextFloat() * 0.15F);
+	}
+
 	/** A band of {@code size} set down at {@code at}, bound for {@code bound}; returns its people. */
 	public static List<Mob> raise(final ServerLevel level, final Faction faction, final BlockPos at, final BlockPos bound, final int size) {
 		return raised(level, faction, at, bound, size).people;
@@ -183,15 +221,18 @@ public final class Bands {
 			&& level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty() ? at : null;
 	}
 
-	/** Open ground round a hunter, between {@code near} and {@code far} off, out of everyone's way and everyone's home, and in this square if one is given; or null. */
-	private static @Nullable BlockPos spot(final ServerLevel level, final ServerPlayer player, final double near, final double far, final @Nullable Hold in) {
+	/**
+	 * Open ground round a hunter, between {@code near} and {@code far} off, out of everyone's way and everyone's home (and out of the
+	 * villages, for a faction that would fight their people), and in this square if one is given; or null.
+	 */
+	private static @Nullable BlockPos spot(final ServerLevel level, final ServerPlayer player, final double near, final double far, final @Nullable Hold in, final Faction faction) {
 		RandomSource random = level.getRandom();
 		for (int i = 0; i < 32; i++) {
 			double angle = random.nextDouble() * Math.PI * 2.0;
 			double out = near + random.nextDouble() * (far - near);
 			BlockPos at = ground(level, Mth.floor(player.getX() + Math.cos(angle) * out), Mth.floor(player.getZ() + Math.sin(angle) * out));
 			if (at != null && Math.abs(at.getY() - player.getBlockY()) < 24 && level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), near * 0.8, false) == null
-				&& (in == null || Hold.square(at.getX()) == in.x() && Hold.square(at.getZ()) == in.z()) && !home(level, at)) {
+				&& (in == null || Hold.square(at.getX()) == in.x() && Hold.square(at.getZ()) == in.z()) && !keepsOff(level, at, faction)) {
 				return at;
 			}
 		}
@@ -209,6 +250,14 @@ public final class Bands {
 		return Settlements.homesteads(level.getServer()).stream().anyMatch(home -> home.hub().closerThan(at, HOMES));
 	}
 
+	/**
+	 * Whether a band of this faction keeps off this place: everyone keeps off where people live, and those who would fight a
+	 * village's people keep off the village too, so that the villagers a hunter trades with are not caught in someone else's war.
+	 */
+	public static boolean keepsOff(final ServerLevel level, final BlockPos at, final Faction faction) {
+		return home(level, at) || faction.hostile(Faction.VILLAGE) && level.isCloseToVillage(at, VILLAGE_SECTIONS);
+	}
+
 	/** An attack on {@code hold}, if a hunter is on it to see: two bands sent to one place. False when nobody is, or there is no room. */
 	static boolean clash(final ServerLevel level, final Faction attack, final Hold hold) {
 		for (ServerPlayer player : level.players()) {
@@ -221,8 +270,9 @@ public final class Bands {
 
 	/** The same, before this hunter. */
 	public static boolean clash(final ServerLevel level, final Faction attack, final Hold hold, final ServerPlayer witness) {
-		BlockPos middle = spot(level, witness, 24.0, 34.0, hold);
-		if (middle == null) {
+		BlockPos middle = spot(level, witness, 24.0, 34.0, hold, attack);
+		Faction defence = hold.owner().orElseThrow();
+		if (middle == null || keepsOff(level, middle, defence)) {
 			return false;
 		}
 		// across the hunter's view of it, not over their head
@@ -231,12 +281,13 @@ public final class Bands {
 		double out = Math.max(1.0, Math.hypot(dx, dz));
 		BlockPos one = ground(level, Mth.floor(middle.getX() - dz / out * 18.0), Mth.floor(middle.getZ() + dx / out * 18.0));
 		BlockPos other = ground(level, Mth.floor(middle.getX() + dz / out * 18.0), Mth.floor(middle.getZ() - dx / out * 18.0));
-		if (one == null || other == null) {
+		if (one == null || other == null || keepsOff(level, one, attack) || keepsOff(level, other, defence)) {
 			return false;
 		}
-		Faction defence = hold.owner().orElseThrow();
 		Band first = raised(level, attack, one, middle, 4);
 		Band second = raised(level, defence, other, middle, hold.strength() >= 4 ? 4 : 3);
+		heard(level, first, one);
+		heard(level, second, other);
 		Clash clash = new Clash(hold.x(), hold.z(), first, second, level.getGameTime());
 		first.clash = clash;
 		second.clash = clash;
@@ -259,9 +310,16 @@ public final class Bands {
 		int aside = random.nextInt(3) == 0 ? Hold.SIDE : 0;
 		Hold whose = Territory.at(level, player.getX() + (random.nextBoolean() ? aside : -aside), player.getZ() + (random.nextBoolean() ? aside : -aside));
 		if (whose != null && whose.owner().isPresent()) {
-			BlockPos at = spot(level, player, NEAR, FAR, null);
+			Faction faction = whose.owner().get();
+			BlockPos at = spot(level, player, NEAR, FAR, null, faction);
+			// bound for ground by the hunter: a hunter in a boat or on a roof is not somewhere a band can walk to
+			BlockPos by = spot(level, player, 0.0, 10.0, null, faction);
+			if (by == null && keepsOff(level, player.blockPosition(), faction)) {
+				// a hunter among villagers is not walked to by those who would fight them
+				return false;
+			}
 			if (at != null) {
-				raised(level, whose.owner().get(), at, player.blockPosition(), 3 + random.nextInt(2));
+				heard(level, raised(level, faction, at, by != null ? by : player.blockPosition(), 3 + random.nextInt(2)), at);
 				return true;
 			}
 		}
@@ -331,6 +389,8 @@ public final class Bands {
 		if (band.clash == null) {
 			stay(level, band, leader);
 		}
+		halted(level, band, leader);
+		sighted(level, band);
 		if (band.people.stream().anyMatch(mob -> mob instanceof FactionFighter fighter && StationAid.patient(fighter) != null)) {
 			// one of them is seeing to a hunter: the rest stand guard
 			return;
@@ -357,20 +417,72 @@ public final class Bands {
 		RandomSource random = level.getRandom();
 		if (leader.distanceToSqr(Vec3.atCenterOf(band.bound)) < 64.0 || random.nextInt(45) == 0) {
 			BlockPos next = ground(level, leader.getBlockX() + random.nextInt(81) - 40, leader.getBlockZ() + random.nextInt(81) - 40);
-			if (next != null && !home(level, next)) {
+			if (next != null && !keepsOff(level, next, band.faction)) {
 				band.bound = next;
 			}
 		}
 	}
 
-	/** A dozen blocks on toward the place, over the ground. */
+	/**
+	 * A band that gets no nearer to where it is bound, with nobody to fight, cannot reach it (water in the way, or a cliff):
+	 * it is bound for somewhere near that it can stand on instead, and a band fighting for a square for the ground it stands on.
+	 */
+	private static void halted(final ServerLevel level, final Band band, final Mob leader) {
+		// all of them together: the one in front waits for the rest, and is not halted by that
+		Vec3 bound = Vec3.atCenterOf(band.bound);
+		double off = band.people.stream().mapToDouble(mob -> Math.sqrt(mob.distanceToSqr(bound))).average().orElse(0.0);
+		if (off < band.nearest - 1.5 || off < 8.0 || band.people.stream().anyMatch(mob -> mob.getTarget() != null)) {
+			band.nearest = Math.min(band.nearest, off);
+			band.halted = 0;
+			return;
+		}
+		if (++band.halted < HALTED) {
+			return;
+		}
+		band.halted = 0;
+		band.nearest = Double.MAX_VALUE;
+		RandomSource random = level.getRandom();
+		for (int i = 0; i < 8; i++) {
+			BlockPos next = ground(level, leader.getBlockX() + random.nextInt(49) - 24, leader.getBlockZ() + random.nextInt(49) - 24);
+			if (next != null && Math.abs(next.getY() - leader.getBlockY()) < 8 && !keepsOff(level, next, band.faction)) {
+				band.bound = next;
+				return;
+			}
+		}
+		band.bound = leader.blockPosition();
+	}
+
+	/**
+	 * A band that fights hunters calls out when one of them first has a hunter in their eye: the same call as when they came,
+	 * higher and nearer, so that a hunter knows the moment they have been seen.
+	 */
+	private static void sighted(final ServerLevel level, final Band band) {
+		Mob hunting = band.faction.kind() ? null : band.people.stream().filter(mob -> mob.getTarget() instanceof ServerPlayer).findFirst().orElse(null);
+		if (hunting == null) {
+			band.unseen = Math.min(QUIET, band.unseen + 1);
+			return;
+		}
+		if (band.unseen >= QUIET) {
+			level.playSound(null, hunting.blockPosition(), call(band.faction), SoundSource.HOSTILE, 2.5F, 1.3F);
+		}
+		band.unseen = 0;
+	}
+
+	/** A dozen blocks on toward the place, over the ground: straight if there is ground that way, else round by whichever side has. */
 	private static void walk(final ServerLevel level, final Mob mob, final BlockPos bound) {
 		double dx = bound.getX() + 0.5 - mob.getX();
 		double dz = bound.getZ() + 0.5 - mob.getZ();
-		double step = Math.min(1.0, 12.0 / Math.max(1.0, Math.hypot(dx, dz)));
-		BlockPos next = ground(level, Mth.floor(mob.getX() + dx * step), Mth.floor(mob.getZ() + dz * step));
-		if (next != null) {
-			mob.getNavigation().moveTo(next.getX() + 0.5, next.getY(), next.getZ() + 0.5, 0.95);
+		double far = Math.max(1.0, Math.hypot(dx, dz));
+		double step = Math.min(far, 12.0);
+		for (int turn : ROUND) {
+			double angle = Math.toRadians(turn);
+			double x = (dx * Math.cos(angle) - dz * Math.sin(angle)) / far * step;
+			double z = (dx * Math.sin(angle) + dz * Math.cos(angle)) / far * step;
+			BlockPos next = ground(level, Mth.floor(mob.getX() + x), Mth.floor(mob.getZ() + z));
+			if (next != null && Math.abs(next.getY() - mob.getBlockY()) < 12) {
+				mob.getNavigation().moveTo(next.getX() + 0.5, next.getY(), next.getZ() + 0.5, 0.95);
+				return;
+			}
 		}
 	}
 }
