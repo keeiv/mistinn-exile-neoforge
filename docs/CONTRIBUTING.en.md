@@ -58,16 +58,6 @@ A few things that differ from Fabric and are already handled:
 - **Data kept over death but not saved**: NeoForge carries over only what it can save; the bridge carries the rest when a player's body is copied, by the same rule as Fabric.
 - **Loot and biomes**: wired through `DropsModifier` (a global loot modifier) and `FeaturesModifier` (a biome modifier), with their data under `data/neoforge` and `data/mistinn/neoforge`.
 
-## Checking mixins
-
-NeoForge patches the game, and now and then a mixin of the Fabric version no longer fits. When Minecraft or NeoForge is upgraded, run first:
-
-```
-python scripts/check_mixin_targets.py <vanilla jar> <NeoForge patched jar>
-```
-
-It lists every method a mixin names and every field it shadows that differ between the two. Not everything listed breaks (an added overload is often harmless), and not everything that breaks is listed (a changed method body moves what an `@At` finds), but it is the first place to look.
-
 ## Setting up
 
 Java 25 and Python 3. On Windows, run Gradle through `build.ps1`: when the folder sits under a Chinese OneDrive path it maps the folder to a drive letter, and puts build output and the game's run folders outside it: under the `MISTINN_NEOFORGE_BUILD` environment variable if set (a roomier drive, say), under `~/.gradle/mistinn-neoforge` otherwise.

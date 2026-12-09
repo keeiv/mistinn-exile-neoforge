@@ -193,7 +193,6 @@ src/main/java/life/shizune/mistinn/
 scripts/
   sync_from_fabric.py     同步原始碼、資源與 README
   readme_from_fabric.py   從鎏金的 README 產生這份
-  check_mixin_targets.py  檢查 mixin 的目標在 NeoForge 上都還在
 fabric.ref                上次同步的鎏金提交
 ```
 
@@ -310,7 +309,6 @@ src/main/java/life/shizune/mistinn/
 scripts/
   sync_from_fabric.py     syncs sources, resources and the README
   readme_from_fabric.py   writes this README from Gilded's
-  check_mixin_targets.py  checks every mixin's target is still there on NeoForge
 fabric.ref                the Gilded commit last synced from
 ```
 

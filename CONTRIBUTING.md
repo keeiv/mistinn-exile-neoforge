@@ -58,16 +58,6 @@ platform 層的類別名稱與用法都對齊 Fabric API，讓同步過來的程
 - **死後保留但不存檔的附加資料**：NeoForge 只會搬能存檔的資料，其餘的由橋接層在玩家複製身體時手動搬過去，規則和 Fabric 一樣。
 - **戰利品與生態域**：分別由 `DropsModifier`（全域戰利品修改器）和 `FeaturesModifier`（生態域修改器）接上，資料檔在 `data/neoforge` 與 `data/mistinn/neoforge`。
 
-## 檢查 mixin
-
-NeoForge 會修改遊戲本體，Fabric 版的 mixin 偶爾會因此對不上。升級 Minecraft 或 NeoForge 時先跑：
-
-```
-python scripts/check_mixin_targets.py <原版 JAR> <NeoForge 修補後的 JAR>
-```
-
-它會列出每個 mixin 指名的方法與 `@Shadow` 欄位，在兩邊不一樣的地方。列出來的不一定會壞（多一個多載通常無害），沒列出來的也可能壞（方法內容變了，`@At` 找的東西就跟著變），但這是第一個該看的地方。
-
 ## 開發環境
 
 需要 Java 25 與 Python 3。在 Windows 上用 `build.ps1` 執行 Gradle：資料夾在 OneDrive 的中文路徑下時，它會先把資料夾對應成磁碟機代號，並把建置輸出與遊戲的執行資料夾放到 OneDrive 之外：有設定環境變數 `MISTINN_NEOFORGE_BUILD` 時放在那裡（例如空間較大的磁碟），否則放在 `~/.gradle/mistinn-neoforge`。
