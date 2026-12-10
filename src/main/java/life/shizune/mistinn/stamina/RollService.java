@@ -94,7 +94,8 @@ public final class RollService {
 
 	/** Ticks of dodge a roll gives: ten on whole legs, four on legs nearly gone; speed adds to it. */
 	public static int dodgeTicks(final Player player, final Body body) {
-		return Math.round(4.0F + 6.0F * legShare(player, body)) + life.shizune.mistinn.skill.SkillService.rollDodgeBonus(player);
+		return Math.round(4.0F + 6.0F * legShare(player, body)) + life.shizune.mistinn.skill.SkillService.rollDodgeBonus(player)
+			+ life.shizune.mistinn.skill.SpeedPerks.dodgeTicks(player);
 	}
 
 	/** Horizontal speed the roll starts with; speed adds to it. */
@@ -104,6 +105,11 @@ public final class RollService {
 
 	public static float cost(final Kind kind) {
 		return kind == Kind.DIVE ? StaminaService.DIVE : StaminaService.ROLL;
+	}
+
+	/** What a roll of this kind costs this hunter: 輕身 makes it lighter. */
+	public static float cost(final Player player, final Kind kind) {
+		return life.shizune.mistinn.skill.SpeedPerks.rollCost(player, cost(kind));
 	}
 
 	// ── Server ────────────────────────────────────────────────────
@@ -124,13 +130,13 @@ public final class RollService {
 		Body body = BodyService.get(player);
 		boolean numb = TreatmentService.numb(player);
 		Kind kind = kind(player);
-		if (!StaminaService.has(player, cost(kind))) {
+		if (!StaminaService.has(player, cost(player, kind))) {
 			return;
 		}
-		StaminaService.spend(player, cost(kind));
+		StaminaService.spend(player, cost(player, kind));
 		LAST.put(player.getUUID(), now);
 		// a roll breaks off any treatment in hand, and a heavy blow being charged
-		TreatmentService.interrupt(player);
+		TreatmentService.moved(player);
 		life.shizune.mistinn.weapon.HeavyService.breakCharge(player);
 		life.shizune.mistinn.enemy.NoiseService.emit(player, life.shizune.mistinn.enemy.NoiseService.Noise.ROLL);
 		if (kind == Kind.ROLL) {
@@ -193,7 +199,7 @@ public final class RollService {
 		ServerPlayNetworking.registerGlobalReceiver(SwingPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
 			if (StaminaService.applies(player) && !player.isDeadOrDying()) {
-				StaminaService.spend(player, StaminaService.swingCost(player.getMainHandItem()));
+				StaminaService.spend(player, life.shizune.mistinn.skill.StrengthPerks.swingCost(player, StaminaService.swingCost(player.getMainHandItem())));
 				life.shizune.mistinn.enemy.NoiseService.emit(player, life.shizune.mistinn.enemy.NoiseService.Noise.SWING);
 			}
 		});
