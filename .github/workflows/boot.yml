@@ -14,8 +14,8 @@ permissions:
 jobs:
   boot:
     name: Server and client boot
-    # pinned: the 26.04 images from 2026-12-07 ship without the Ubuntu archive in apt, so Mesa cannot be installed
-    runs-on: ubuntu-24.04
+    # pinned: the 26.04 images from 2026-12-07 ship without the Ubuntu archive in apt, so Mesa cannot be installed
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
@@ -83,8 +83,8 @@ jobs:
     # the same stretch of play with Sodium drawing the world, as many players have it: a Sodium or NeoForge release that
     # no longer fits the mod shows here. It runs beside the boot above, and is not required to merge.
     name: Client boot with Sodium
-    # pinned: the 26.04 images from 2026-12-07 ship without the Ubuntu archive in apt, so Mesa cannot be installed
-    runs-on: ubuntu-24.04
+    # pinned: the 26.04 images from 2026-12-07 ship without the Ubuntu archive in apt, so Mesa cannot be installed
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
