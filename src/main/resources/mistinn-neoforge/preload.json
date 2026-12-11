@@ -1,6 +1,10 @@
 {
   "common": [
     "life.shizune.mistinn.achievement.ApostleService",
+    "life.shizune.mistinn.board.BoardOrders",
+    "life.shizune.mistinn.board.BoardService",
+    "life.shizune.mistinn.board.BoardTable",
+    "life.shizune.mistinn.board.Seat",
     "life.shizune.mistinn.body.LostLimbs",
     "life.shizune.mistinn.bounty.BountyService",
     "life.shizune.mistinn.cunning.Arming",
