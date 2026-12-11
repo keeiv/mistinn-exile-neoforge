@@ -36,6 +36,7 @@ src/main/java/life/shizune/mistinn/body/BodyPart.java
 src/main/java/life/shizune/mistinn/body/BodyService.java
 src/main/java/life/shizune/mistinn/body/HitPlace.java
 src/main/java/life/shizune/mistinn/body/LostLimbs.java
+src/main/java/life/shizune/mistinn/body/TotemCatch.java
 src/main/java/life/shizune/mistinn/body/WoundService.java
 src/main/java/life/shizune/mistinn/body/Wounds.java
 src/main/java/life/shizune/mistinn/boss/BossBrain.java
@@ -260,6 +261,7 @@ src/main/java/life/shizune/mistinn/client/mixin/ScreenSwapMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/ShoreMistFogMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/ShorePanoramaMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/SoundEngineAccessor.java
+src/main/java/life/shizune/mistinn/client/mixin/SoundLimitMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/SoundManagerAccessor.java
 src/main/java/life/shizune/mistinn/client/mixin/StaminaInputMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/StaminaSprintMixin.java
@@ -544,7 +546,9 @@ src/main/java/life/shizune/mistinn/faction/StationAid.java
 src/main/java/life/shizune/mistinn/faction/TerraTruce.java
 src/main/java/life/shizune/mistinn/faction/Territory.java
 src/main/java/life/shizune/mistinn/fix/DeathSnapshot.java
+src/main/java/life/shizune/mistinn/fix/HeldSwap.java
 src/main/java/life/shizune/mistinn/fix/HolderCycles.java
+src/main/java/life/shizune/mistinn/fix/VanillaFixes.java
 src/main/java/life/shizune/mistinn/food/DampFoodItem.java
 src/main/java/life/shizune/mistinn/food/HungerCap.java
 src/main/java/life/shizune/mistinn/food/RustAnchorFood.java
@@ -601,6 +605,7 @@ src/main/java/life/shizune/mistinn/medical/TourniquetItem.java
 src/main/java/life/shizune/mistinn/medical/Treatment.java
 src/main/java/life/shizune/mistinn/medical/TreatmentItem.java
 src/main/java/life/shizune/mistinn/medical/TreatmentService.java
+src/main/java/life/shizune/mistinn/mixin/AttributeSwapMixin.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/ChunkSendMixin.java
 src/main/java/life/shizune/mistinn/mixin/CodeOfConductThreadMixin.java
@@ -613,8 +618,10 @@ src/main/java/life/shizune/mistinn/mixin/EditionCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/EntityStorageAccessor.java
 src/main/java/life/shizune/mistinn/mixin/FoodDataMixin.java
 src/main/java/life/shizune/mistinn/mixin/FurnaceRecipesMixin.java
+src/main/java/life/shizune/mistinn/mixin/GhostItemMixin.java
 src/main/java/life/shizune/mistinn/mixin/GiantSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/GreatDeathMixin.java
+src/main/java/life/shizune/mistinn/mixin/HealthReloadMixin.java
 src/main/java/life/shizune/mistinn/mixin/HoglinWindupMixin.java
 src/main/java/life/shizune/mistinn/mixin/InventoryCraftingMixin.java
 src/main/java/life/shizune/mistinn/mixin/InventoryMixin.java
@@ -639,6 +646,7 @@ src/main/java/life/shizune/mistinn/mixin/PlayerDodgeMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerEatMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerFileSavedMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerGroundMixin.java
+src/main/java/life/shizune/mistinn/mixin/PlayerHeldAccessor.java
 src/main/java/life/shizune/mistinn/mixin/PlayerHungerMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerListCapMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerProjectileMixin.java
@@ -659,10 +667,13 @@ src/main/java/life/shizune/mistinn/mixin/SlotAccessor.java
 src/main/java/life/shizune/mistinn/mixin/SlotMixin.java
 src/main/java/life/shizune/mistinn/mixin/SmokeSightMixin.java
 src/main/java/life/shizune/mistinn/mixin/SpawnPlacementsInvoker.java
+src/main/java/life/shizune/mistinn/mixin/SpearContactMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkStepMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkStrikeMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkUnseenMixin.java
 src/main/java/life/shizune/mistinn/mixin/StrengthBlowMixin.java
+src/main/java/life/shizune/mistinn/mixin/TotemBodyMixin.java
+src/main/java/life/shizune/mistinn/mixin/TotemTickMixin.java
 src/main/java/life/shizune/mistinn/naval/CannonShot.java
 src/main/java/life/shizune/mistinn/naval/FlintlockItem.java
 src/main/java/life/shizune/mistinn/naval/GunShot.java
