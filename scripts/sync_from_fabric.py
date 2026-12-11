@@ -44,6 +44,8 @@ VANILLA = [("net.minecraft.client.gui.screens.MenuScreens.register(", "life.shiz
 # (file, what the Fabric side has, what it becomes here, why). A line the Fabric side no longer has stops the sync,
 # so a patch never silently stops applying.
 PATCHES = [
+    ("life/shizune/mistinn/fix/VanillaFixes.java", "SOUND_LIMIT, ATOMIC_SAVE, TOTEM_TICK);", "SOUND_LIMIT, TOTEM_TICK);",
+     "MC-312008 is dropped here (DROP), so its switch is not offered"),
     ("life/shizune/mistinn/mixin/SkeletonDrawMixin.java", "import net.minecraft.world.entity.monster.Monster;", "import net.minecraft.world.entity.Mob;",
      "NeoForge widens RangedBowAttackGoal's mob from a Monster to any Mob"),
     ("life/shizune/mistinn/mixin/SkeletonDrawMixin.java", "private Monster mob;", "private Mob mob;", "the same"),
@@ -68,6 +70,13 @@ PATCHES = [
     ("life/shizune/mistinn/client/mixin/HeldNameMixin.java", "@ModifyVariable(method = \"extractSelectedItemName\", at = @At(\"STORE\"), ordinal = 0)",
      "@ModifyVariable(method = \"extractSelectedItemName(Lnet/minecraft/client/gui/GuiGraphicsExtractor;I)V\", at = @At(\"STORE\"), ordinal = 0)", "the same"),
 ]
+# the Gilded edition's own mends for faults NeoForge has already mended: (mixin class, mixin list, why). The class is not
+# copied and its name is taken out of the list, so it never looks for a call NeoForge has changed. A name the list no
+# longer has stops the sync, as a patch does.
+DROP = [
+    ("life/shizune/mistinn/mixin/AtomicSaveMixin.java", "mistinn.mixins.json",
+     "MC-312008: NeoForge already writes saved data beside its file and moves it into place (IOUtilities.writeNbtCompressed)"),
+]
 REGISTERS = re.compile(r"\b(AttachmentRegistry\.|Registry\.register(?:ForHolder)?\(|PayloadTypeRegistry\.)")
 
 
@@ -86,6 +95,9 @@ def own(relative, roots):
     return any(relative == root or relative.startswith(root + os.sep) for root in roots)
 
 
+DROPPED = {mixin for mixin, _, _ in DROP}
+
+
 def copy_tree(source, target, roots, rename):
     copied = []
     for folder, _, files in os.walk(source):
@@ -94,7 +106,7 @@ def copy_tree(source, target, roots, rename):
                 continue
             path = os.path.join(folder, name)
             relative = os.path.relpath(path, source)
-            if own(relative, roots):
+            if own(relative, roots) or relative.replace(os.sep, "/") in DROPPED:
                 continue
             destination = os.path.join(target, relative)
             os.makedirs(os.path.dirname(destination), exist_ok=True)
@@ -130,6 +142,16 @@ def main():
             sys.exit("The NeoForge patch for %s (%s) no longer applies: %r is not there. Look at the Fabric side's change." % (relative, why, old))
         with open(path, "w", encoding="utf-8", newline="\n") as write:
             write.write(text.replace(old, new))
+    for mixin, listed, why in DROP:
+        path = os.path.join(RESOURCES, listed)
+        with open(path, encoding="utf-8") as read:
+            text = read.read()
+        name = '"%s"' % os.path.basename(mixin)[:-len(".java")]
+        kept = re.sub(r'\s*' + re.escape(name) + r'\s*,|,\s*' + re.escape(name), "", text, count=1)
+        if kept == text:
+            sys.exit("The drop of %s from %s (%s) no longer applies: %s is not listed. Look at the Fabric side's change." % (mixin, listed, why, name))
+        with open(path, "w", encoding="utf-8", newline="\n") as write:
+            write.write(kept)
     gone = sorted(set(before) - set(copied))
     if before and len(gone) > len(before) // 2:
         sys.exit("The sync would delete %d of the %d files it brought last time. That is a wrong path or a broken list, not a change on "
