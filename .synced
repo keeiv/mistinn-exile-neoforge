@@ -541,6 +541,7 @@ src/main/java/life/shizune/mistinn/faction/FactionLook.java
 src/main/java/life/shizune/mistinn/faction/Hold.java
 src/main/java/life/shizune/mistinn/faction/Rivals.java
 src/main/java/life/shizune/mistinn/faction/StationAid.java
+src/main/java/life/shizune/mistinn/faction/TerraTruce.java
 src/main/java/life/shizune/mistinn/faction/Territory.java
 src/main/java/life/shizune/mistinn/fix/DeathSnapshot.java
 src/main/java/life/shizune/mistinn/fix/HolderCycles.java
