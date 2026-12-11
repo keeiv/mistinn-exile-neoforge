@@ -112,7 +112,7 @@ public final class BodyService {
 		// a lost limb stays at nothing, whatever tried to mend it
 		Body body = life.shizune.mistinn.path.Thirteenth.held(player, LostLimbs.hold(player, mended));
 		Body before = get(player);
-		if (body.lethal() && life.shizune.mistinn.duel.DuelService.spares(player)) {
+		if (body.lethal() && (life.shizune.mistinn.duel.DuelService.spares(player) || life.shizune.mistinn.board.BoardService.spares(player))) {
 			// a practice fight is lost, not died in: the hunter is whole again on the quay
 			return;
 		}
@@ -304,7 +304,7 @@ public final class BodyService {
 			return;
 		}
 		// the world's hardship: softer blows when easy, harder ones at Rust Anchor; in a practice fight, the level picked for it
-		damage *= Hardship.of(player).damageTaken * life.shizune.mistinn.duel.DuelService.taken(player);
+		damage *= Hardship.of(player).damageTaken * life.shizune.mistinn.duel.DuelService.taken(player) * life.shizune.mistinn.board.BoardService.taken(player);
 		// a creature's blow lands twice as hard on a hunter in the night-vision goggles' stalking mode
 		if (source.getEntity() instanceof net.minecraft.world.entity.monster.Enemy && life.shizune.mistinn.gear.NightVision.stalking(player)) {
 			damage *= life.shizune.mistinn.gear.NightVision.STALK_DAMAGE;

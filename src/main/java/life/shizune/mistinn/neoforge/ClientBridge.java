@@ -9,6 +9,7 @@ import life.shizune.mistinn.client.platform.ClientChunkEvents;
 import life.shizune.mistinn.client.platform.ClientLifecycleEvents;
 import life.shizune.mistinn.client.platform.ClientPlayConnectionEvents;
 import life.shizune.mistinn.client.platform.ClientPlayNetworking;
+import life.shizune.mistinn.client.platform.ClientReceiveMessageEvents;
 import life.shizune.mistinn.client.platform.ClientTickEvents;
 import life.shizune.mistinn.client.platform.EntityRendererRegistry;
 import life.shizune.mistinn.client.platform.HudElement;
@@ -43,6 +44,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -114,6 +116,7 @@ public final class ClientBridge {
 		} else if (roomInvite != null && !roomInvite.isBlank()) {
 			CrossRoom.register(game, null, roomInvite.trim());
 		}
+		game.addListener((ClientChatReceivedEvent.System event) -> ClientReceiveMessageEvents.GAME.listeners().forEach(l -> l.onReceiveGameMessage(event.getMessage(), event.isOverlay())));
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
 		game.addListener((GameShuttingDownEvent event) -> ClientLifecycleEvents.CLIENT_STOPPING.listeners().forEach(l -> l.onClientStopping(Minecraft.getInstance())));
