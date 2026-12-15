@@ -112,6 +112,11 @@ public class BoardPawn extends PathfinderMob implements BoardUnit {
 		return this.road;
 	}
 
+	/** For tests: its road walked to the end, as a pawn that has just come through the other side's gate. */
+	void walked() {
+		this.bend = BoardGround.ROADS.get(this.road).from(this.side()).size() - 1;
+	}
+
 	// ── Each tick ────────────────────────────────────────────────
 
 	@Override
@@ -127,7 +132,8 @@ public class BoardPawn extends PathfinderMob implements BoardUnit {
 		if (--this.looked <= 0 || this.foe == null || !this.foe.isAlive()) {
 			this.looked = 8;
 			this.foe = BoardPlay.nearest(this, this.side().other(), SIGHT, other -> !(other instanceof BoardPost post) || BoardPlay.open(post));
-			if (this.foe != null && BoardRoutes.off(BoardGround.ROADS.get(this.road), this.foe.position()) > LEASH) {
+			// held to its road while it walks one; past the last bend it is in their court, where the road has ended
+			if (this.foe != null && this.bend < bends.size() - 1 && BoardRoutes.off(BoardGround.ROADS.get(this.road), this.foe.position()) > LEASH) {
 				this.foe = null;
 			}
 		}
@@ -153,6 +159,12 @@ public class BoardPawn extends PathfinderMob implements BoardUnit {
 		}
 		Vec3 next = this.bend >= bends.size() - 1 ? Vec3.atBottomCenterOf(BoardGround.heart(this.side().other())) : bends.get(this.bend);
 		this.getMoveControl().setWantedPosition(next.x, next.y, next.z, 1.0);
+	}
+
+	/** A game does not outlast the world it is played in, so nothing of it is kept with the board's ground. */
+	@Override
+	public boolean shouldBeSaved() {
+		return false;
 	}
 
 	@Override
