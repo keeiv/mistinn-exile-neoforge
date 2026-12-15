@@ -31,6 +31,7 @@ src/main/java/life/shizune/mistinn/block/WorkbenchBlock.java
 src/main/java/life/shizune/mistinn/block/WorkshopWallBlock.java
 src/main/java/life/shizune/mistinn/board/Board.java
 src/main/java/life/shizune/mistinn/board/BoardDirector.java
+src/main/java/life/shizune/mistinn/board/BoardFeats.java
 src/main/java/life/shizune/mistinn/board/BoardGame.java
 src/main/java/life/shizune/mistinn/board/BoardGround.java
 src/main/java/life/shizune/mistinn/board/BoardKind.java
@@ -646,6 +647,7 @@ src/main/java/life/shizune/mistinn/mixin/AttributeSwapMixin.java
 src/main/java/life/shizune/mistinn/mixin/CaveSpiderSoundMixin.java
 src/main/java/life/shizune/mistinn/mixin/ChunkSendMixin.java
 src/main/java/life/shizune/mistinn/mixin/CodeOfConductThreadMixin.java
+src/main/java/life/shizune/mistinn/mixin/CreakingHeartLogsMixin.java
 src/main/java/life/shizune/mistinn/mixin/DarkHidesMixin.java
 src/main/java/life/shizune/mistinn/mixin/DeathSaveMixin.java
 src/main/java/life/shizune/mistinn/mixin/DeathSaveTickMixin.java
@@ -691,6 +693,7 @@ src/main/java/life/shizune/mistinn/mixin/PlayerResidueMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerVoiceMixin.java
 src/main/java/life/shizune/mistinn/mixin/ProjectileDrawMixin.java
 src/main/java/life/shizune/mistinn/mixin/PunchSoundMixin.java
+src/main/java/life/shizune/mistinn/mixin/RandomizedIntRangeMixin.java
 src/main/java/life/shizune/mistinn/mixin/RegistrySyncPassMixin.java
 src/main/java/life/shizune/mistinn/mixin/RiposteMixin.java
 src/main/java/life/shizune/mistinn/mixin/SeizedBlowMixin.java
@@ -705,12 +708,16 @@ src/main/java/life/shizune/mistinn/mixin/SlotMixin.java
 src/main/java/life/shizune/mistinn/mixin/SmokeSightMixin.java
 src/main/java/life/shizune/mistinn/mixin/SpawnPlacementsInvoker.java
 src/main/java/life/shizune/mistinn/mixin/SpearContactMixin.java
+src/main/java/life/shizune/mistinn/mixin/SpeleothemTagMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkStepMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkStrikeMixin.java
 src/main/java/life/shizune/mistinn/mixin/StalkUnseenMixin.java
 src/main/java/life/shizune/mistinn/mixin/StrengthBlowMixin.java
 src/main/java/life/shizune/mistinn/mixin/TotemBodyMixin.java
 src/main/java/life/shizune/mistinn/mixin/TotemTickMixin.java
+src/main/java/life/shizune/mistinn/mixin/VillagerBedClaimMixin.java
+src/main/java/life/shizune/mistinn/mixin/VillagerBedPoiMixin.java
+src/main/java/life/shizune/mistinn/mixin/VillagerBedSleepMixin.java
 src/main/java/life/shizune/mistinn/naval/CannonShot.java
 src/main/java/life/shizune/mistinn/naval/FlintlockItem.java
 src/main/java/life/shizune/mistinn/naval/GunShot.java
@@ -5016,6 +5023,10 @@ src/main/resources/data/mistinn/advancement/hunt/apostle.json
 src/main/resources/data/mistinn/advancement/hunt/bell.json
 src/main/resources/data/mistinn/advancement/hunt/bell_behind.json
 src/main/resources/data/mistinn/advancement/hunt/bestiary_full.json
+src/main/resources/data/mistinn/advancement/hunt/board_across.json
+src/main/resources/data/mistinn/advancement/hunt/board_game.json
+src/main/resources/data/mistinn/advancement/hunt/board_lamp.json
+src/main/resources/data/mistinn/advancement/hunt/board_whole.json
 src/main/resources/data/mistinn/advancement/hunt/bounty.json
 src/main/resources/data/mistinn/advancement/hunt/break_windup.json
 src/main/resources/data/mistinn/advancement/hunt/camp_barrel.json

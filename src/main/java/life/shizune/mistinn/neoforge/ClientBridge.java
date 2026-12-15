@@ -117,6 +117,15 @@ public final class ClientBridge {
 			CrossRoom.register(game, null, roomInvite.trim());
 		}
 		game.addListener((ClientChatReceivedEvent.System event) -> ClientReceiveMessageEvents.GAME.listeners().forEach(l -> l.onReceiveGameMessage(event.getMessage(), event.isOverlay())));
+		game.addListener((ClientChatReceivedEvent.Player event) -> {
+			// the sender as the client knows them from the tab list, if it does
+			net.minecraft.client.multiplayer.ClientPacketListener connection = Minecraft.getInstance().getConnection();
+			net.minecraft.client.multiplayer.PlayerInfo info = connection == null ? null : connection.getPlayerInfo(event.getSender());
+			com.mojang.authlib.GameProfile sender = info == null ? null : info.getProfile();
+			java.time.Instant now = java.time.Instant.now();
+			ClientReceiveMessageEvents.CHAT.listeners().forEach(l -> l.onReceiveChatMessage(event.getMessage(), event.getPlayerChatMessage(), sender,
+				event.getBoundChatType(), now));
+		});
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
 		game.addListener((GameShuttingDownEvent event) -> ClientLifecycleEvents.CLIENT_STOPPING.listeners().forEach(l -> l.onClientStopping(Minecraft.getInstance())));
