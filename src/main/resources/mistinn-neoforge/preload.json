@@ -61,6 +61,7 @@
     "life.shizune.mistinn.registry.HuntEntities",
     "life.shizune.mistinn.registry.HuntItems",
     "life.shizune.mistinn.registry.HuntSounds",
+    "life.shizune.mistinn.registry.HuntTools",
     "life.shizune.mistinn.registry.MistinnAttachments",
     "life.shizune.mistinn.registry.MistinnBlockEntities",
     "life.shizune.mistinn.registry.MistinnBlocks",
