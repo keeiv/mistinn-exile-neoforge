@@ -258,6 +258,8 @@ public final class BoardService {
 			return BoardResult.BUSY;
 		}
 		if (game.seats.containsKey(player.getUUID())) {
+			// already sat: told again where they sit, in case their own view of it was lost
+			show(player);
 			return BoardResult.SEATED;
 		}
 		BoardResult fit = fit(player);
@@ -512,8 +514,8 @@ public final class BoardService {
 			ServerPlayer player = server.getPlayerList().getPlayer(seat.getKey());
 			if (player != null) {
 				show(player);
-				player.sendSystemMessage(Component.translatable(seat.getValue() == won ? "message.mistinn.board.won" : "message.mistinn.board.lost",
-					won.title()).withStyle(seat.getValue() == won ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+				String end = (seat.getValue() == won ? "message.mistinn.board.won" : "message.mistinn.board.lost") + (BoardPlay.outOfTime() ? ".time" : "");
+				player.sendSystemMessage(Component.translatable(end, won.title()).withStyle(seat.getValue() == won ? ChatFormatting.GOLD : ChatFormatting.GRAY));
 			}
 		}
 	}
