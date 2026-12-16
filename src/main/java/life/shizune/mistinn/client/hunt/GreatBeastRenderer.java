@@ -3,6 +3,8 @@ package life.shizune.mistinn.client.hunt;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import life.shizune.mistinn.Mistinn;
+import life.shizune.mistinn.hunt.BeastKind;
+import life.shizune.mistinn.hunt.HuntBeast;
 import life.shizune.mistinn.hunt.GreatBeast;
 import life.shizune.mistinn.hunt.Grindmaw;
 import net.minecraft.client.model.EntityModel;
@@ -13,6 +15,7 @@ import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Draws a great beast at half again its model's size (its boxes are drawn at 1.5x), with a layer that glows in the dark:
@@ -24,12 +27,22 @@ public final class GreatBeastRenderer<T extends GreatBeast> extends MobRenderer<
 	/** Where a curled grindmaw's middle is, in blocks above its feet at its ordinary size, and how fast it turns. */
 	private static final float BALL_MIDDLE = 1.0F;
 	private static final float ROLL_TURN = 28.0F;
+	/** How a mistbitten beast is tinted. */
+	private static final int MISTBITTEN_TINT = 0xFF7E7890;
 
 	private final Identifier texture;
+	/** How large each unit of its model is drawn, against a sixteenth of a block. */
+	private final float drawn;
 
 	private GreatBeastRenderer(final EntityRendererProvider.Context context, final EntityModel<GreatBeastRenderState> model, final String kind,
 		final float shadow) {
+		this(context, model, kind, shadow, DRAWN);
+	}
+
+	private GreatBeastRenderer(final EntityRendererProvider.Context context, final EntityModel<GreatBeastRenderState> model, final String kind,
+		final float shadow, final float drawn) {
 		super(context, model, shadow);
+		this.drawn = drawn;
 		this.texture = Mistinn.id("textures/entity/hunt/" + kind + ".png");
 		RenderType glow = RenderTypes.eyes(Mistinn.id("textures/entity/hunt/" + kind + "_glow.png"));
 		this.addLayer(new EyesLayer<>(this) {
@@ -56,6 +69,22 @@ public final class GreatBeastRenderer<T extends GreatBeast> extends MobRenderer<
 		return new GreatBeastRenderer<>(context, new GrindmawModel(context.bakeLayer(GrindmawModel.LAYER)), "grindmaw", 2.0F);
 	}
 
+	/** A beast of the table, drawn on its body's model with its own kind's texture. */
+	public static GreatBeastRenderer<HuntBeast> kind(final EntityRendererProvider.Context context, final BeastKind kind) {
+		return switch (kind.skeleton) {
+			case "heavyfoot" -> new GreatBeastRenderer<>(context, new HeavyfootModel(context.bakeLayer(HeavyfootModel.LAYER)), kind.id, 3.2F, 2.5F);
+			case "furfang" -> new GreatBeastRenderer<>(context, new FurfangModel(context.bakeLayer(FurfangModel.LAYER)), kind.id, 3.0F, 2.5F);
+			case "swiftfang" -> new GreatBeastRenderer<>(context, new SwiftfangModel(context.bakeLayer(SwiftfangModel.LAYER)), kind.id, 2.4F, 2.5F);
+			case "longscale" -> new GreatBeastRenderer<>(context, new LongscaleModel(context.bakeLayer(LongscaleModel.LAYER)), kind.id, 2.6F, 2.5F);
+			case "shellback" -> new GreatBeastRenderer<>(context, new ShellbackModel(context.bakeLayer(ShellbackModel.LAYER)), kind.id, 3.4F, 2.5F);
+			case "jointleg" -> new GreatBeastRenderer<>(context, new JointlegModel(context.bakeLayer(JointlegModel.LAYER)), kind.id, 3.0F, 2.5F);
+			case "leaper" -> new GreatBeastRenderer<>(context, new LeaperModel(context.bakeLayer(LeaperModel.LAYER)), kind.id, 3.4F, 2.5F);
+			case "elder" -> new GreatBeastRenderer<>(context, new ElderModel(context.bakeLayer(ElderModel.LAYER)), kind.id, 5.0F, 2.5F);
+			case "wingclaw" -> new GreatBeastRenderer<>(context, new WingclawModel(context.bakeLayer(WingclawModel.LAYER)), kind.id, 2.6F, 2.5F);
+			default -> throw new IllegalStateException("no model for the body " + kind.skeleton);
+		};
+	}
+
 	@Override
 	public GreatBeastRenderState createRenderState() {
 		return new GreatBeastRenderState();
@@ -72,11 +101,19 @@ public final class GreatBeastRenderer<T extends GreatBeast> extends MobRenderer<
 		state.angry = entity.angry();
 		state.sleeping = entity.sleeping();
 		state.limping = entity.limping();
+		state.mistbitten = entity.mark() == life.shizune.mistinn.hunt.BeastMark.MISTBITTEN;
+	}
+
+	@Override
+	protected AABB getBoundingBoxForCulling(final T entity, final float partialTicks) {
+		// its head, tail and wings reach well past the box it stands in
+		double reach = entity.measured() * 0.6;
+		return super.getBoundingBoxForCulling(entity, partialTicks).inflate(reach, reach * 0.5, reach);
 	}
 
 	@Override
 	protected void scale(final GreatBeastRenderState state, final PoseStack poseStack) {
-		poseStack.scale(DRAWN, DRAWN, DRAWN);
+		poseStack.scale(this.drawn, this.drawn, this.drawn);
 	}
 
 	@Override
@@ -88,6 +125,12 @@ public final class GreatBeastRenderer<T extends GreatBeast> extends MobRenderer<
 			poseStack.rotateDegrees(Axis.XP, state.moveAge * ROLL_TURN);
 			poseStack.translate(0.0F, -BALL_MIDDLE, 0.0F);
 		}
+	}
+
+	@Override
+	protected int getModelTint(final GreatBeastRenderState state) {
+		// the mist that ate it has darkened it through
+		return state.mistbitten ? MISTBITTEN_TINT : super.getModelTint(state);
 	}
 
 	@Override

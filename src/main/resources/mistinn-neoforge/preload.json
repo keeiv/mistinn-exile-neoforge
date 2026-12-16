@@ -44,6 +44,8 @@
     "life.shizune.mistinn.grid.GridActionPayload",
     "life.shizune.mistinn.grid.QuickUse",
     "life.shizune.mistinn.hardship.Hardship",
+    "life.shizune.mistinn.hunt.BeastReach",
+    "life.shizune.mistinn.hunt.HuntKinds",
     "life.shizune.mistinn.ledger.LedgerService",
     "life.shizune.mistinn.medical.StarterKit",
     "life.shizune.mistinn.medical.TreatmentService",

@@ -9,6 +9,7 @@ import life.shizune.mistinn.client.platform.ClientChunkEvents;
 import life.shizune.mistinn.client.platform.ClientLifecycleEvents;
 import life.shizune.mistinn.client.platform.ClientPlayConnectionEvents;
 import life.shizune.mistinn.client.platform.ClientPlayNetworking;
+import life.shizune.mistinn.client.platform.ClientPreAttackCallback;
 import life.shizune.mistinn.client.platform.ClientReceiveMessageEvents;
 import life.shizune.mistinn.client.platform.ClientTickEvents;
 import life.shizune.mistinn.client.platform.EntityRendererRegistry;
@@ -48,6 +49,7 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -70,6 +72,8 @@ public final class ClientBridge {
 	/** How many of each list were handed to NeoForge, and which were handed before the mod had set itself up. */
 	private static final java.util.Map<String, Integer> HANDED = new java.util.concurrent.ConcurrentHashMap<>();
 	private static final java.util.Set<String> LATE = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	/** Whether the attack key was down at the end of the last tick, so a held key is not counted as a click. */
+	private static boolean attackHeld;
 
 	private ClientBridge() {
 	}
@@ -128,6 +132,22 @@ public final class ClientBridge {
 		});
 		game.addListener((ClientTickEvent.Pre event) -> ClientTickEvents.START_CLIENT_TICK.listeners().forEach(l -> l.onStartTick(Minecraft.getInstance())));
 		game.addListener((ClientTickEvent.Post event) -> ClientTickEvents.END_CLIENT_TICK.listeners().forEach(l -> l.onEndTick(Minecraft.getInstance())));
+		game.addListener((ClientTickEvent.Post event) -> attackHeld = Minecraft.getInstance().options.keyAttack.isDown());
+		game.addListener((InputEvent.InteractionKeyMappingTriggered event) -> {
+			Minecraft mc = Minecraft.getInstance();
+			if (!event.isAttack() || mc.player == null) {
+				return;
+			}
+			// Fabric counts the clicks of this tick; held down since the last tick, there are none
+			int clicks = attackHeld ? 0 : 1;
+			for (ClientPreAttackCallback listener : ClientPreAttackCallback.EVENT.listeners()) {
+				if (listener.onClientPlayerPreAttack(mc, mc.player, clicks)) {
+					event.setCanceled(true);
+					event.setSwingHand(false);
+					return;
+				}
+			}
+		});
 		game.addListener((GameShuttingDownEvent event) -> ClientLifecycleEvents.CLIENT_STOPPING.listeners().forEach(l -> l.onClientStopping(Minecraft.getInstance())));
 		game.addListener((ClientPlayerNetworkEvent.LoggingIn event) -> {
 			Minecraft mc = Minecraft.getInstance();
