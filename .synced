@@ -813,6 +813,13 @@ src/main/java/life/shizune/mistinn/path/RustApostle.java
 src/main/java/life/shizune/mistinn/path/Thirteenth.java
 src/main/java/life/shizune/mistinn/path/Thought.java
 src/main/java/life/shizune/mistinn/path/ThoughtPayload.java
+src/main/java/life/shizune/mistinn/reactor/NetherReactor.java
+src/main/java/life/shizune/mistinn/reactor/NetherReactorBlock.java
+src/main/java/life/shizune/mistinn/reactor/NetherReactorBlockEntity.java
+src/main/java/life/shizune/mistinn/reactor/ReactorPattern.java
+src/main/java/life/shizune/mistinn/reactor/ReactorSpire.java
+src/main/java/life/shizune/mistinn/reactor/ReactorStage.java
+src/main/java/life/shizune/mistinn/reactor/ReactorWaves.java
 src/main/java/life/shizune/mistinn/registry/HuntBlocks.java
 src/main/java/life/shizune/mistinn/registry/HuntEntities.java
 src/main/java/life/shizune/mistinn/registry/HuntItems.java
@@ -826,6 +833,7 @@ src/main/java/life/shizune/mistinn/registry/MistinnEntities.java
 src/main/java/life/shizune/mistinn/registry/MistinnItems.java
 src/main/java/life/shizune/mistinn/registry/MistinnSounds.java
 src/main/java/life/shizune/mistinn/registry/MistinnTab.java
+src/main/java/life/shizune/mistinn/registry/ReactorBlocks.java
 src/main/java/life/shizune/mistinn/registry/VanillaCreatureSounds.java
 src/main/java/life/shizune/mistinn/residue/DeathMark.java
 src/main/java/life/shizune/mistinn/residue/Kept.java
@@ -1864,6 +1872,7 @@ src/main/resources/assets/mistinn/blockstates/facility_panel.json
 src/main/resources/assets/mistinn/blockstates/fen_mire.json
 src/main/resources/assets/mistinn/blockstates/fen_peat.json
 src/main/resources/assets/mistinn/blockstates/frost_bell.json
+src/main/resources/assets/mistinn/blockstates/glowing_obsidian.json
 src/main/resources/assets/mistinn/blockstates/goggle_bench.json
 src/main/resources/assets/mistinn/blockstates/golden_bell.json
 src/main/resources/assets/mistinn/blockstates/grass_redstone_soil.json
@@ -1896,6 +1905,7 @@ src/main/resources/assets/mistinn/blockstates/mist_pine_trapdoor.json
 src/main/resources/assets/mistinn/blockstates/mist_pine_wall_hanging_sign.json
 src/main/resources/assets/mistinn/blockstates/mist_pine_wall_sign.json
 src/main/resources/assets/mistinn/blockstates/mist_reed.json
+src/main/resources/assets/mistinn/blockstates/nether_reactor_core.json
 src/main/resources/assets/mistinn/blockstates/ochre_grit.json
 src/main/resources/assets/mistinn/blockstates/ore_bell.json
 src/main/resources/assets/mistinn/blockstates/radio.json
@@ -2164,6 +2174,7 @@ src/main/resources/assets/mistinn/items/gate_cassette.json
 src/main/resources/assets/mistinn/items/gate_gearbox.json
 src/main/resources/assets/mistinn/items/gilt_arrow.json
 src/main/resources/assets/mistinn/items/gilt_dust.json
+src/main/resources/assets/mistinn/items/glowing_obsidian.json
 src/main/resources/assets/mistinn/items/goggle_bench.json
 src/main/resources/assets/mistinn/items/golden_bell.json
 src/main/resources/assets/mistinn/items/grass_redstone_soil.json
@@ -2300,6 +2311,7 @@ src/main/resources/assets/mistinn/items/mistcrown_scale.json
 src/main/resources/assets/mistinn/items/mouth_plate.json
 src/main/resources/assets/mistinn/items/mushroom_mash.json
 src/main/resources/assets/mistinn/items/mutton_fat.json
+src/main/resources/assets/mistinn/items/nether_reactor_core.json
 src/main/resources/assets/mistinn/items/netherite_blade.json
 src/main/resources/assets/mistinn/items/netherite_dagger.json
 src/main/resources/assets/mistinn/items/netherite_greatsword.json
@@ -2494,6 +2506,7 @@ src/main/resources/assets/mistinn/models/block/facility_panel.json
 src/main/resources/assets/mistinn/models/block/fen_mire.json
 src/main/resources/assets/mistinn/models/block/fen_peat.json
 src/main/resources/assets/mistinn/models/block/frost_bell.json
+src/main/resources/assets/mistinn/models/block/glowing_obsidian.json
 src/main/resources/assets/mistinn/models/block/goggle_bench.json
 src/main/resources/assets/mistinn/models/block/golden_bell.json
 src/main/resources/assets/mistinn/models/block/grass_redstone_soil.json
@@ -2565,6 +2578,9 @@ src/main/resources/assets/mistinn/models/block/mist_pine_wall_hanging_sign.json
 src/main/resources/assets/mistinn/models/block/mist_pine_wall_sign.json
 src/main/resources/assets/mistinn/models/block/mist_reed_bottom.json
 src/main/resources/assets/mistinn/models/block/mist_reed_top.json
+src/main/resources/assets/mistinn/models/block/nether_reactor_core.json
+src/main/resources/assets/mistinn/models/block/nether_reactor_core_finished.json
+src/main/resources/assets/mistinn/models/block/nether_reactor_core_initialized.json
 src/main/resources/assets/mistinn/models/block/ochre_grit.json
 src/main/resources/assets/mistinn/models/block/ore_bell.json
 src/main/resources/assets/mistinn/models/block/radio.json
@@ -4634,6 +4650,7 @@ src/main/resources/assets/mistinn/textures/block/facility_panel.png
 src/main/resources/assets/mistinn/textures/block/fen_mire.png
 src/main/resources/assets/mistinn/textures/block/fen_peat.png
 src/main/resources/assets/mistinn/textures/block/frost_bell.png
+src/main/resources/assets/mistinn/textures/block/glowing_obsidian.png
 src/main/resources/assets/mistinn/textures/block/goggle_bench_front.png
 src/main/resources/assets/mistinn/textures/block/goggle_bench_side.png
 src/main/resources/assets/mistinn/textures/block/goggle_bench_top.png
@@ -4673,6 +4690,9 @@ src/main/resources/assets/mistinn/textures/block/mist_pine_sign.png
 src/main/resources/assets/mistinn/textures/block/mist_pine_trapdoor.png
 src/main/resources/assets/mistinn/textures/block/mist_reed_bottom.png
 src/main/resources/assets/mistinn/textures/block/mist_reed_top.png
+src/main/resources/assets/mistinn/textures/block/nether_reactor_core.png
+src/main/resources/assets/mistinn/textures/block/nether_reactor_core_finished.png
+src/main/resources/assets/mistinn/textures/block/nether_reactor_core_initialized.png
 src/main/resources/assets/mistinn/textures/block/ochre_grit.png
 src/main/resources/assets/mistinn/textures/block/ore_bell.png
 src/main/resources/assets/mistinn/textures/block/radio_front.png
@@ -5586,7 +5606,9 @@ src/main/resources/data/minecraft/tags/block/mineable/axe.json
 src/main/resources/data/minecraft/tags/block/mineable/hoe.json
 src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json
 src/main/resources/data/minecraft/tags/block/mineable/shovel.json
+src/main/resources/data/minecraft/tags/block/needs_diamond_tool.json
 src/main/resources/data/minecraft/tags/block/needs_iron_tool.json
+src/main/resources/data/minecraft/tags/block/needs_stone_tool.json
 src/main/resources/data/minecraft/tags/block/planks.json
 src/main/resources/data/minecraft/tags/block/slabs.json
 src/main/resources/data/minecraft/tags/block/stairs.json
@@ -5935,6 +5957,7 @@ src/main/resources/data/mistinn/advancement/recipes/mist_pine_trapdoor.json
 src/main/resources/data/mistinn/advancement/recipes/mist_spear.json
 src/main/resources/data/mistinn/advancement/recipes/mouth_plate.json
 src/main/resources/data/mistinn/advancement/recipes/mushroom_mash.json
+src/main/resources/data/mistinn/advancement/recipes/nether_reactor_core.json
 src/main/resources/data/mistinn/advancement/recipes/netherite_blade_smithing.json
 src/main/resources/data/mistinn/advancement/recipes/netherite_dagger_smithing.json
 src/main/resources/data/mistinn/advancement/recipes/netherite_greatsword_smithing.json
@@ -6060,6 +6083,7 @@ src/main/resources/data/mistinn/loot_table/blocks/deepslate_silver_ore.json
 src/main/resources/data/mistinn/loot_table/blocks/dry_tussock.json
 src/main/resources/data/mistinn/loot_table/blocks/fen_mire.json
 src/main/resources/data/mistinn/loot_table/blocks/fen_peat.json
+src/main/resources/data/mistinn/loot_table/blocks/glowing_obsidian.json
 src/main/resources/data/mistinn/loot_table/blocks/goggle_bench.json
 src/main/resources/data/mistinn/loot_table/blocks/grass_redstone_soil.json
 src/main/resources/data/mistinn/loot_table/blocks/jade_fern.json
@@ -6084,6 +6108,7 @@ src/main/resources/data/mistinn/loot_table/blocks/mist_pine_slab.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_pine_stairs.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_pine_trapdoor.json
 src/main/resources/data/mistinn/loot_table/blocks/mist_reed.json
+src/main/resources/data/mistinn/loot_table/blocks/nether_reactor_core.json
 src/main/resources/data/mistinn/loot_table/blocks/ochre_grit.json
 src/main/resources/data/mistinn/loot_table/blocks/ore_bell.json
 src/main/resources/data/mistinn/loot_table/blocks/raw_silver_block.json
@@ -6373,6 +6398,7 @@ src/main/resources/data/mistinn/recipe/mist_pine_trapdoor.json
 src/main/resources/data/mistinn/recipe/mist_spear.json
 src/main/resources/data/mistinn/recipe/mouth_plate.json
 src/main/resources/data/mistinn/recipe/mushroom_mash.json
+src/main/resources/data/mistinn/recipe/nether_reactor_core.json
 src/main/resources/data/mistinn/recipe/netherite_blade_smithing.json
 src/main/resources/data/mistinn/recipe/netherite_dagger_smithing.json
 src/main/resources/data/mistinn/recipe/netherite_greatsword_smithing.json

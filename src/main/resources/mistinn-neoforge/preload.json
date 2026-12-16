@@ -72,6 +72,7 @@
     "life.shizune.mistinn.registry.MistinnItems",
     "life.shizune.mistinn.registry.MistinnSounds",
     "life.shizune.mistinn.registry.MistinnTab",
+    "life.shizune.mistinn.registry.ReactorBlocks",
     "life.shizune.mistinn.registry.VanillaCreatureSounds",
     "life.shizune.mistinn.residue.ResidueService",
     "life.shizune.mistinn.rift.RiftService",
