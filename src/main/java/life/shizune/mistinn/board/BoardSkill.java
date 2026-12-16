@@ -278,8 +278,9 @@ public final class BoardSkill {
 			if (skill.slow() > 0.0) {
 				quicken(foe, SLOWED, -skill.slow(), skill.lasts());
 			}
-			// the shove moves what it strikes: pieces and pawns shrug off a blow's own push, so this one is its own
-			if (skill.id().equals("shove") && (foe instanceof BoardPiece || foe instanceof BoardPawn)) {
+			// the shove moves what it strikes: pieces, pawns and a hunter of the other side all shrug off a blow's own
+			// push on the board, so this one is its own; a hunter walks by their own hand, and is told of it
+			if (skill.id().equals("shove") && (foe instanceof BoardPiece || foe instanceof BoardPawn || foe instanceof ServerPlayer)) {
 				Vec3 back = foe.position().subtract(from).multiply(1.0, 0.0, 1.0);
 				if (back.lengthSqr() > 1.0E-4) {
 					back = back.normalize().scale(SHOVE);
@@ -323,7 +324,8 @@ public final class BoardSkill {
 		Vec3 unit = line.scale(1.0 / Math.max(length, 0.01));
 		List<LivingEntity> found = new java.util.ArrayList<>();
 		for (LivingEntity foe : BoardPlay.units(side)) {
-			if (!foe.isAlive()) {
+			// a post that cannot be struck yet is passed by, as the pawns pass it: it does not soak up a shot
+			if (!foe.isAlive() || foe instanceof BoardPost post && !BoardPlay.open(post)) {
 				continue;
 			}
 			Vec3 rel = foe.position().subtract(from);
@@ -340,14 +342,23 @@ public final class BoardSkill {
 		return first && found.size() > 1 ? List.of(found.getFirst()) : found;
 	}
 
-	/** Where a leap ends: as far as asked, or as far as the board is open. */
-	private static Vec3 land(final Vec3 from, final Vec3 heading, final double far) {
+	/**
+	 * Where a leap ends: as far as asked, or as far as the board is open. One leaping from where nobody could stand
+	 * (the kerb's edge, hard by a heart it is striking) is not stopped by that: the leap carries on to open ground,
+	 * and only stops once it has reached it and leaves it again.
+	 */
+	public static Vec3 land(final Vec3 from, final Vec3 heading, final double far) {
 		Vec3 best = from;
-		for (double d = 1.0; d <= far + 0.01; d += 0.5) {
+		boolean reached = BoardRoutes.free(from);
+		for (double d = 0.5; d <= far + 0.01; d += 0.5) {
 			Vec3 at = from.add(heading.scale(Math.min(d, far)));
-			if (!BoardGround.open((int) Math.floor(at.x), (int) Math.floor(at.z)) || !BoardRoutes.clear(from, at)) {
-				break;
+			if (!BoardRoutes.free(at)) {
+				if (reached) {
+					break;
+				}
+				continue;
 			}
+			reached = true;
 			best = at;
 		}
 		return best;
