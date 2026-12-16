@@ -161,6 +161,7 @@ src/main/java/life/shizune/mistinn/client/epic/LegacyScreen.java
 src/main/java/life/shizune/mistinn/client/expedition/ExpeditionHud.java
 src/main/java/life/shizune/mistinn/client/expedition/SearchScreen.java
 src/main/java/life/shizune/mistinn/client/faction/FactionRenderer.java
+src/main/java/life/shizune/mistinn/client/faction/MilitiaRenderer.java
 src/main/java/life/shizune/mistinn/client/faction/TerritoryMap.java
 src/main/java/life/shizune/mistinn/client/forge/CarbonFurnaceScreen.java
 src/main/java/life/shizune/mistinn/client/forge/GoggleBenchScreen.java
