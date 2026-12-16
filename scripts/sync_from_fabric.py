@@ -83,7 +83,8 @@ REGISTERS = re.compile(r"\b(AttachmentRegistry\.|Registry\.register(?:ForHolder)
 def rewrite(text):
     """Points every Fabric name at the platform layer's class of the same name."""
     def to_platform(match):
-        client = match.group(1).startswith("client.") or match.group(2) == "ClientModInitializer"
+        # a client package can sit deeper too, as in event.client.player
+        client = ".client." in "." + match.group(1) or match.group(2) == "ClientModInitializer"
         return ("life.shizune.mistinn.client.platform." if client else "life.shizune.mistinn.platform.") + match.group(2)
     text = FABRIC_NAME.sub(to_platform, text)
     for vanilla, stand_in in VANILLA:
