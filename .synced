@@ -729,6 +729,7 @@ src/main/java/life/shizune/mistinn/mixin/MobEliteMixin.java
 src/main/java/life/shizune/mistinn/mixin/MobExecutionMixin.java
 src/main/java/life/shizune/mistinn/mixin/MobTargetsAccessor.java
 src/main/java/life/shizune/mistinn/mixin/MobWindupMixin.java
+src/main/java/life/shizune/mistinn/mixin/NearestTargetAccessor.java
 src/main/java/life/shizune/mistinn/mixin/PersistentEntitySectionManagerAccessor.java
 src/main/java/life/shizune/mistinn/mixin/PlaceRecipeMixin.java
 src/main/java/life/shizune/mistinn/mixin/PlayerBodyMixin.java

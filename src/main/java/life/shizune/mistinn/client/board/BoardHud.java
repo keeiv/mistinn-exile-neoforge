@@ -86,6 +86,15 @@ public final class BoardHud {
 		return mc.level == null ? 0 : (int) Math.max(0L, mc.level.getGameTime() - score.began() - score.get(BoardTable.Score.TOLD));
 	}
 
+	/**
+	 * How many ticks the hunter's place is still pressed for, counted down here: the score is told only once a
+	 * second, and a hunter back on their feet is not kept waiting for the next telling.
+	 */
+	static int pressed(final Minecraft mc) {
+		BoardTable.Score score = score(mc);
+		return Math.max(0, score.get(BoardTable.Score.PRESSED) - since(mc, score));
+	}
+
 	/** How many ticks until one of the three skills may be done again. */
 	static int rests(final Minecraft mc, final int which) {
 		BoardTable.Score score = score(mc);
@@ -357,8 +366,13 @@ public final class BoardHud {
 			boolean self = field.get(at + 6) == mc.player.getId();
 			int px = onMapX(mc, self ? mc.player.getX() : field.get(at + 7), width);
 			int py = onMapY(mc, self ? mc.player.getZ() : field.get(at + 8), height);
-			g.fill(px - 2, py - 2, px + 3, py + 3, self ? 0xFFFFFFFF : 0xFF000000);
-			g.fill(px - 1, py - 1, px + 2, py + 2, 0xFF000000 | Board.Side.byIndex(field.get(at)).colour);
+			// a place is a cross, never a square, so it is not taken for a post: the hunter's own edged in white
+			int edge = self ? 0xFFFFFFFF : 0xFF000000;
+			int colour = 0xFF000000 | Board.Side.byIndex(field.get(at)).colour;
+			g.fill(px - 3, py - 1, px + 4, py + 2, edge);
+			g.fill(px - 1, py - 3, px + 2, py + 4, edge);
+			g.fill(px - 2, py, px + 3, py + 1, colour);
+			g.fill(px, py - 2, px + 1, py + 3, colour);
 		}
 		// the ground the screen sees, corner to corner: wider at the far edge than at the near, so all four are drawn
 		Vec3[] seen = {BoardView.ground(0, 0, width, height, partial), BoardView.ground(width, 0, width, height, partial),
