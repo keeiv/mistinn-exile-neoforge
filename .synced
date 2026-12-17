@@ -3210,6 +3210,10 @@ src/main/resources/assets/mistinn/sounds/ambient/terra_chime_2.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_chime_3.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_chime_4.ogg
 src/main/resources/assets/mistinn/sounds/ambient/terra_loop.ogg
+src/main/resources/assets/mistinn/sounds/ambient/village/drum.ogg
+src/main/resources/assets/mistinn/sounds/ambient/village/drum_rim.ogg
+src/main/resources/assets/mistinn/sounds/ambient/village/drum_roll.ogg
+src/main/resources/assets/mistinn/sounds/ambient/village/gong.ogg
 src/main/resources/assets/mistinn/sounds/ambient/wind.ogg
 src/main/resources/assets/mistinn/sounds/block/golden_bell/rest_1.ogg
 src/main/resources/assets/mistinn/sounds/block/golden_bell/rest_2.ogg
@@ -4446,6 +4450,7 @@ src/main/resources/assets/mistinn/sounds/music/duel/stormhide_mist.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/stormhide_mist_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/stormhide_white.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/stormhide_white_intro.ogg
+src/main/resources/assets/mistinn/sounds/music/duel/village.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/wheel.ogg
 src/main/resources/assets/mistinn/sounds/music/duel/wheel_intro.ogg
 src/main/resources/assets/mistinn/sounds/music/elder.ogg
