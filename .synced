@@ -800,10 +800,12 @@ src/main/java/life/shizune/mistinn/path/ApostleGuile.java
 src/main/java/life/shizune/mistinn/path/ApostleHurt.java
 src/main/java/life/shizune/mistinn/path/ApostleKit.java
 src/main/java/life/shizune/mistinn/path/ApostleMedic.java
+src/main/java/life/shizune/mistinn/path/ApostleMemory.java
 src/main/java/life/shizune/mistinn/path/ApostleMind.java
 src/main/java/life/shizune/mistinn/path/ApostleMove.java
 src/main/java/life/shizune/mistinn/path/ApostleTerms.java
 src/main/java/life/shizune/mistinn/path/ApostleThoughts.java
+src/main/java/life/shizune/mistinn/path/ApostleVeteran.java
 src/main/java/life/shizune/mistinn/path/BladeBind.java
 src/main/java/life/shizune/mistinn/path/Floored.java
 src/main/java/life/shizune/mistinn/path/HelmPost.java
