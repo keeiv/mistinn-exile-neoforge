@@ -5333,6 +5333,7 @@ src/main/resources/assets/mistinn/textures/gui/intro/teahouse_star.png.mcmeta
 src/main/resources/assets/mistinn/textures/gui/intro/teahouse_wordmark.png
 src/main/resources/assets/mistinn/textures/gui/intro/teahouse_wordmark.png.mcmeta
 src/main/resources/assets/mistinn/textures/gui/signs/mist_pine.png
+src/main/resources/assets/mistinn/textures/gui/sprites/hud/fire_tally.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/food_lost.png
 src/main/resources/assets/mistinn/textures/gui/station/talk_box.png
 src/main/resources/assets/mistinn/textures/gui/story/anchor.png
