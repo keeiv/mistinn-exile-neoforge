@@ -251,7 +251,7 @@ public class DuelSelectScreen extends Screen {
 
 	/** Whether a level can be chosen for this fight by this hunter: allowed by the fight, and earned. */
 	private boolean open(final DuelLevel each, final Duel duel) {
-		return each.allows(duel) && (this.minecraft == null || this.minecraft.player == null || each.earned(this.minecraft.player));
+		return each.allows(duel) && (this.minecraft == null || this.minecraft.player == null || each.earned(this.minecraft.player, duel));
 	}
 
 	private void harder(final int by) {
@@ -329,8 +329,7 @@ public class DuelSelectScreen extends Screen {
 		// a fight asked for below what it allows says so, and is fought at the lowest it does
 		boolean barred = !this.open(this.level, duel);
 		// 歷戰 asked for before 3412 knows the hunter well enough says what it waits for
-		String why = this.level.allows(duel) ? "duel.mistinn.level." + this.level.id + ".locked"
-			: this.level == DuelLevel.VETERAN ? "duel.mistinn.level.veteran.barred" : "duel.mistinn.level.barred";
+		String why = this.level.allows(duel) ? "duel.mistinn.level." + this.level.id + ".locked" : "duel.mistinn.level.barred";
 		Component under = Component.translatable(barred ? why : "duel.mistinn.level." + chosen.id + ".under");
 		int line = y + 15;
 		for (FormattedCharSequence row : this.font.split(under, this.listWidth() + 6)) {
@@ -514,9 +513,9 @@ public class DuelSelectScreen extends Screen {
 		return this.font.split(Component.translatable("duel.mistinn." + duel.id + ".desc"), this.width - this.width * 2 / 5 - 20);
 	}
 
-	/** Where the floor's line lies: high enough that every row of the telling fits under it, clear of the keys. */
+	/** Where the floor's line lies: high enough that every row of the telling, and the record under it, fit under it, clear of the keys. */
 	private int floor(final Duel duel) {
-		return this.height - 32 - 10 * this.described(duel).size();
+		return this.height - 44 - 10 * this.described(duel).size();
 	}
 
 	/** The chosen one's name, large, and what the fight is, at the lower right: the name over the floor's line, the telling under it. */
@@ -538,6 +537,12 @@ public class DuelSelectScreen extends Screen {
 			g.text(this.font, row, x, line, alpha(turned * 0.85F) | ASH, false);
 			line += 10;
 		}
+		// and what this one remembers of the hunter, under the telling
+		int[] record = this.minecraft == null || this.minecraft.player == null ? new int[3]
+			: life.shizune.mistinn.path.ApostleMemory.record(this.minecraft.player, duel);
+		Component kept = record[0] == 0 ? Component.translatable("duel.mistinn.record.none") : record[2] == 0
+			? Component.translatable("duel.mistinn.record.plain", record[0], record[1]) : Component.translatable("duel.mistinn.record", record[0], record[1], record[2]);
+		this.fitted(g, kept, x, line + 2, this.width - x - 14, alpha(turned * 0.85F) | metal(duel), false);
 		Component enter = Component.translatable("duel.mistinn.begin");
 		float beat = 0.6F + 0.4F * Mth.sin(this.seconds() * 3.2F);
 		g.text(this.font, enter, this.width - this.font.width(enter) - 14, this.height - 20, alpha(turned * beat) | metal(duel), true);
