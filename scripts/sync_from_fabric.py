@@ -39,7 +39,8 @@ SKIP = ["fabric.mod.json"]
 
 FABRIC_NAME = re.compile(r"\bnet\.fabricmc\.(?:fabric\.api\.|loader\.api\.|api\.)((?:[a-z0-9_]+\.)*)([A-Z]\w*)")
 # the game's own methods that Fabric API's access wideners open to mods, and the platform's stand-ins for them
-VANILLA = [("net.minecraft.client.gui.screens.MenuScreens.register(", "life.shizune.mistinn.client.platform.MenuScreens.register(")]
+VANILLA = [("net.minecraft.client.gui.screens.MenuScreens.register(", "life.shizune.mistinn.client.platform.MenuScreens.register("),
+    ("net.minecraft.client.renderer.entity.EntityRenderers.register(", "life.shizune.mistinn.client.platform.EntityRendererRegistry.register(")]
 # where NeoForge's patched game differs from the one Fabric runs, the few lines of the mod that must differ with it:
 # (file, what the Fabric side has, what it becomes here, why). A line the Fabric side no longer has stops the sync,
 # so a patch never silently stops applying.

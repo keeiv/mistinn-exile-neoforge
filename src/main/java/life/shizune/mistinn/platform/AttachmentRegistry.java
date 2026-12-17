@@ -3,6 +3,7 @@ package life.shizune.mistinn.platform;
 import com.mojang.serialization.Codec;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -30,6 +31,18 @@ public final class AttachmentRegistry {
 	/** A builder for one kind. */
 	public static <A> Builder<A> builder() {
 		return new Builder<>();
+	}
+
+	/** A kind made as the consumer sets up its builder, and registered under a name. */
+	public static <A> AttachmentType<A> create(final Identifier id, final Consumer<Builder<A>> setup) {
+		Builder<A> builder = new Builder<>();
+		setup.accept(builder);
+		return builder.buildAndRegister(id);
+	}
+
+	/** A kind neither saved nor told to anyone, registered under a name. */
+	public static <A> AttachmentType<A> create(final Identifier id) {
+		return AttachmentRegistry.<A>builder().buildAndRegister(id);
 	}
 
 	/** A kind saved with what it is kept on, told to nobody. */
