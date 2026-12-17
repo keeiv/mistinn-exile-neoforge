@@ -17,14 +17,22 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 對戰的音樂: in the duel ground the music is the duel's alone. Each fight has a short lead-in, cut to end on the
- * tick its opening hands the fight over, and a loop that takes up from it; on the quay the list has a quiet tune of
- * its own. An opening skipped drops the lead-in where it is and the loop starts at once.
+ * tick its opening hands the fight over, and a loop that takes up from it; the village has its evening tune, and the
+ * board's list a quieter one of its own. The drum that sends a hunter out is heard with no music under it. An opening skipped drops the lead-in where it is and the loop starts at once.
  */
 public final class DuelMusic {
 	private static final Map<Duel, Music> LOOPS = new EnumMap<>(Duel.class);
 	private static final Music LIST = loop("music.duel.list");
+	/**
+	 * How long the list's tune is kept after its screens close. A fight picked closes them a moment before the drum
+	 * begins: the village's tune must not be started in that moment, to be stopped while it is still loading.
+	 */
+	private static final int LINGER = 20;
+	private static final Music VILLAGE = loop("music.duel.village");
 	private static @Nullable SoundInstance leadIn;
 	private static int lastPhase = -1;
+	/** Ticks since a list of fights or what is carried was last up. */
+	private static int sinceList = LINGER;
 
 	private DuelMusic() {
 	}
@@ -53,10 +61,17 @@ public final class DuelMusic {
 		DuelService.State state = mc.player.getAttachedOrElse(DuelService.STATE, DuelService.State.WAITING);
 		Duel duel = Duel.byIndex(state.duel());
 		return switch (state.phase()) {
-			case DuelService.SELECT -> LIST;
+			// the village's own tune while the hunter walks it; the board's quiet one while its list is up
+			case DuelService.SELECT, DuelService.ARRIVE -> sinceList < LINGER ? LIST : VILLAGE;
 			case DuelService.FIGHT -> duel == null ? null : LOOPS.computeIfAbsent(duel, each -> loop("music.duel." + each.music()));
 			default -> null;
 		};
+	}
+
+	/** Which tune the duel ground wants now, by name: the village's, the list's, a fight's, or none. */
+	public static @Nullable String wanted() {
+		Music now = current();
+		return now == null ? null : now == VILLAGE ? "village" : now == LIST ? "list" : "fight";
 	}
 
 	/** Follows the phase: the lead-in starts with the opening and stops if it is skipped; a change to a phase without a tune stops the last one. */
@@ -68,6 +83,7 @@ public final class DuelMusic {
 			}
 			return;
 		}
+		sinceList = mc.gui.screen() instanceof DuelSelectScreen || mc.gui.screen() instanceof DuelLoadoutScreen ? 0 : Math.min(LINGER, sinceList + 1);
 		DuelService.State state = mc.player.getAttachedOrElse(DuelService.STATE, DuelService.State.WAITING);
 		if (state.phase() == lastPhase) {
 			return;
