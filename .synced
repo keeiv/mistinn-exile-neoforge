@@ -577,6 +577,7 @@ src/main/java/life/shizune/mistinn/enemy/StaggerService.java
 src/main/java/life/shizune/mistinn/enemy/StalkGoal.java
 src/main/java/life/shizune/mistinn/enemy/Voiced.java
 src/main/java/life/shizune/mistinn/enemy/WindupService.java
+src/main/java/life/shizune/mistinn/epic/EpicArrival.java
 src/main/java/life/shizune/mistinn/epic/EpicBeasts.java
 src/main/java/life/shizune/mistinn/epic/EpicGoals.java
 src/main/java/life/shizune/mistinn/epic/EpicHunts.java
@@ -949,12 +950,15 @@ src/main/java/life/shizune/mistinn/terra/CrystalLizard.java
 src/main/java/life/shizune/mistinn/terra/CrystalSheep.java
 src/main/java/life/shizune/mistinn/terra/Elders.java
 src/main/java/life/shizune/mistinn/terra/GateSentry.java
+src/main/java/life/shizune/mistinn/terra/GateSentryFight.java
 src/main/java/life/shizune/mistinn/terra/HomesteadDefence.java
 src/main/java/life/shizune/mistinn/terra/HomesteadTravel.java
 src/main/java/life/shizune/mistinn/terra/HomesteadUpgrades.java
 src/main/java/life/shizune/mistinn/terra/HomesteadWorks.java
 src/main/java/life/shizune/mistinn/terra/JadeAntelope.java
 src/main/java/life/shizune/mistinn/terra/LandShark.java
+src/main/java/life/shizune/mistinn/terra/LizardFollowGoal.java
+src/main/java/life/shizune/mistinn/terra/LizardGuardGoal.java
 src/main/java/life/shizune/mistinn/terra/ResearchShip.java
 src/main/java/life/shizune/mistinn/terra/Settlements.java
 src/main/java/life/shizune/mistinn/terra/Siege.java
@@ -978,11 +982,13 @@ src/main/java/life/shizune/mistinn/tool/ThrownTool.java
 src/main/java/life/shizune/mistinn/training/GreatAnchor.java
 src/main/java/life/shizune/mistinn/training/StationArrival.java
 src/main/java/life/shizune/mistinn/training/StationCeremony.java
+src/main/java/life/shizune/mistinn/training/StationHeights.java
 src/main/java/life/shizune/mistinn/training/StationMap.java
 src/main/java/life/shizune/mistinn/training/StationParts.java
 src/main/java/life/shizune/mistinn/training/TrainingGround.java
 src/main/java/life/shizune/mistinn/training/TrainingKit.java
 src/main/java/life/shizune/mistinn/training/TrainingLesson.java
+src/main/java/life/shizune/mistinn/training/TrainingLessons.java
 src/main/java/life/shizune/mistinn/training/TrainingPod.java
 src/main/java/life/shizune/mistinn/training/TrainingService.java
 src/main/java/life/shizune/mistinn/training/TrainingTargets.java
@@ -996,6 +1002,7 @@ src/main/java/life/shizune/mistinn/udasru/UdasruField.java
 src/main/java/life/shizune/mistinn/udasru/UdasruHalls.java
 src/main/java/life/shizune/mistinn/udasru/UdasruInn.java
 src/main/java/life/shizune/mistinn/udasru/UdasruLandmarks.java
+src/main/java/life/shizune/mistinn/udasru/UdasruLibrary.java
 src/main/java/life/shizune/mistinn/udasru/UdasruMap.java
 src/main/java/life/shizune/mistinn/udasru/UdasruPlaces.java
 src/main/java/life/shizune/mistinn/udasru/UdasruRegion.java
