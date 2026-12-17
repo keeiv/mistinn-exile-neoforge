@@ -54,6 +54,7 @@
     "life.shizune.mistinn.naval.NavalService",
     "life.shizune.mistinn.naval.RaidService",
     "life.shizune.mistinn.net.Mirror",
+    "life.shizune.mistinn.path.ApostleMemory",
     "life.shizune.mistinn.path.ApostleThoughts",
     "life.shizune.mistinn.path.BladeBind",
     "life.shizune.mistinn.path.Floored",
