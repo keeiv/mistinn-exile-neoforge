@@ -145,6 +145,7 @@ src/main/java/life/shizune/mistinn/client/duel/DuelSelectScreen.java
 src/main/java/life/shizune/mistinn/client/duel/DuelStage.java
 src/main/java/life/shizune/mistinn/client/duel/DuelSteps.java
 src/main/java/life/shizune/mistinn/client/duel/SheathLayer.java
+src/main/java/life/shizune/mistinn/client/duel/VillageShopScreen.java
 src/main/java/life/shizune/mistinn/client/enemy/Dying.java
 src/main/java/life/shizune/mistinn/client/enemy/EnemyMotion.java
 src/main/java/life/shizune/mistinn/client/enemy/ExecutionView.java
@@ -549,7 +550,9 @@ src/main/java/life/shizune/mistinn/duel/DuelVillage.java
 src/main/java/life/shizune/mistinn/duel/VillageBustle.java
 src/main/java/life/shizune/mistinn/duel/VillageKit.java
 src/main/java/life/shizune/mistinn/duel/VillageNooks.java
+src/main/java/life/shizune/mistinn/duel/VillageParcels.java
 src/main/java/life/shizune/mistinn/duel/VillagePeople.java
+src/main/java/life/shizune/mistinn/duel/VillagePurse.java
 src/main/java/life/shizune/mistinn/duel/VillageRites.java
 src/main/java/life/shizune/mistinn/duel/VillageValley.java
 src/main/java/life/shizune/mistinn/edition/Edition.java
