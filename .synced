@@ -652,6 +652,7 @@ src/main/java/life/shizune/mistinn/hunt/BeastBlasts.java
 src/main/java/life/shizune/mistinn/hunt/BeastElement.java
 src/main/java/life/shizune/mistinn/hunt/BeastKind.java
 src/main/java/life/shizune/mistinn/hunt/BeastMark.java
+src/main/java/life/shizune/mistinn/hunt/BeastMind.java
 src/main/java/life/shizune/mistinn/hunt/BeastPart.java
 src/main/java/life/shizune/mistinn/hunt/BeastReach.java
 src/main/java/life/shizune/mistinn/hunt/Boulder.java
