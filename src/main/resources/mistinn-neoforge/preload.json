@@ -15,6 +15,7 @@
     "life.shizune.mistinn.domain.DomainService",
     "life.shizune.mistinn.duel.DuelLoadout",
     "life.shizune.mistinn.duel.DuelService",
+    "life.shizune.mistinn.duel.VillagePeople",
     "life.shizune.mistinn.edition.Edition",
     "life.shizune.mistinn.elite.EliteService",
     "life.shizune.mistinn.enemy.ExecutionService",
