@@ -35,11 +35,11 @@ final class ApostleMind {
 	/** A sighting after smoke must last long enough for the hunter to be read again. */
 	private static final int READ_AGAIN = 5;
 	private static final int AFTER_SMOKE = 38;
-	private static final double FLASH_PACE = 1.65;
 
 	private final RustApostle self;
 	private final ApostleApproach approach;
 	private final ApostleFeet feet;
+	private final ApostleGaps gaps;
 	private final ApostleGuile guile = new ApostleGuile();
 	private final ApostleThoughts thoughts;
 	private Study study = new Study();
@@ -78,11 +78,16 @@ final class ApostleMind {
 	private int inside;
 	/** 歷戰: the one who remembers this hunter ({@link ApostleVeteran}). */
 	private boolean veteran;
+	/** Ticks left of standing open to draw a blow, every answer ready ({@link ApostleVeteran#STARE}). */
+	private int bait;
+	/** When the last habit was named aloud. */
+	private long calledAt = -ApostleVeteran.CALL_EVERY;
 
 	ApostleMind(final RustApostle self) {
 		this.self = self;
 		this.approach = new ApostleApproach(self);
 		this.feet = new ApostleFeet(self);
+		this.gaps = new ApostleGaps(self, this.approach, this.feet);
 		this.thoughts = new ApostleThoughts(self);
 		Arrays.fill(this.rate, 0.5);
 	}
@@ -131,6 +136,7 @@ final class ApostleMind {
 			ApostleMemory.recall(target, this.study.model());
 			if (this.veteran) {
 				this.self.say(ApostleVeteran.greeting(this.study.model()));
+				this.calledAt = level.getGameTime();
 			}
 			this.swingSeen = -1;
 			this.beat = 0.0;
@@ -138,6 +144,13 @@ final class ApostleMind {
 			this.self.eyes.changedQuarry();
 		}
 		long now = level.getGameTime();
+		if (this.veteran) {
+			this.named(level.getGameTime());
+		}
+		if (this.bait > 0) {
+			// standing open on purpose: whatever they send is met at once
+			this.reactCooldown = 0;
+		}
 		if (this.reactCooldown > 0) {
 			this.reactCooldown--;
 		}
@@ -255,23 +268,23 @@ final class ApostleMind {
 		long now = this.self.level().getGameTime();
 		long visible = this.self.eyes.reacquired();
 		if (flashed) {
-			return this.thoughts.at(Thought.AFTER_FLASH, this.afterFlash(target, s, gap));
+			return this.thoughts.at(Thought.AFTER_FLASH, this.gaps.afterFlash(target, s, gap, this.closing));
 		}
 		if (visible >= 0 && now - visible < AFTER_SMOKE) {
-			ApostleMove press = now - visible >= READ_AGAIN && this.sawAt >= visible ? this.afterSmoke(s, gap) : null;
+			ApostleMove press = now - visible >= READ_AGAIN && this.sawAt >= visible ? this.gaps.afterSmoke(s, gap, this.closing) : null;
 			if (press != null) {
 				this.self.eyes.readAgain();
 				this.pressing = press;
 				return this.thoughts.at(Thought.AFTER_SMOKE, press);
 			}
-			this.watchFromHere(target, s, gap);
+			this.gaps.watchFromHere(target, s, gap);
 			return this.thoughts.at(Thought.AFTER_SMOKE, null);
 		}
 		if (Math.abs(rise) > ApostleActs.HIGH) {
 			// above or below where any blow of theirs goes: nothing is cut at the air. One below is leapt down on; else the way round is walked
 			if (this.pause > 0) {
 				this.pause--;
-			} else if (ApostleChoice.fit(ApostleMove.LEAP_CLEAVE, s.distance()) > 0.0 && this.willing(ApostleMove.LEAP_CLEAVE, gap)) {
+			} else if (ApostleChoice.fit(ApostleMove.LEAP_CLEAVE, s.distance()) > 0.0 && this.gaps.willing(ApostleMove.LEAP_CLEAVE, gap, this.closing)) {
 				return this.thoughts.at(Thought.BLOW, ApostleMove.LEAP_CLEAVE);
 			}
 			this.self.getNavigation().moveTo(target, 1.2);
@@ -289,7 +302,7 @@ final class ApostleMind {
 			this.inside = s.cooldown() - s.sinceSwing() + 3;
 		}
 		if (this.inside > 0) {
-			ApostleMove quick = this.inHand(this.self.distanceTo(target));
+			ApostleMove quick = this.gaps.inHand(this.self.distanceTo(target));
 			if (quick != null) {
 				this.inside = 0;
 				this.opening = 0;
@@ -301,13 +314,21 @@ final class ApostleMind {
 		}
 		// their arm out for nothing, their eyes gone to the flash, a wound being tended, no breath left to roll with: no waiting
 		boolean chance = this.opening > 0 || s.action() == PlayerAction.TREAT || s.stamina() < ApostleChoice.WINDED && s.action() != PlayerAction.ROLL;
+		if (this.pause == 0 || chance) {
+			this.bait = 0;
+		}
 		if (this.pause > 0 && !chance) {
 			this.pause--;
+			if (this.bait > 0) {
+				this.bait--;
+				this.feet.stand();
+				return this.thoughts.at(Thought.WAIT, null);
+			}
 			this.feet.walk(target, s);
 			return this.thoughts.at(lapsed ? Thought.LAPSE : Thought.WAIT, null);
 		}
 		ApostleMove blow = ApostleChoice.blow(s, move -> this.study.model().responses(move.id, s.distance()), move -> this.rate[move.ordinal()] * this.inTime(move, s),
-			this.recent, this.self.onGround(), this.self.flesh.hurt(), random, move -> !ApostleApproach.crosses(move) || this.willing(move, gap),
+			this.recent, this.self.onGround(), this.self.flesh.hurt(), random, move -> !ApostleApproach.crosses(move) || this.gaps.willing(move, gap, this.closing),
 			(moves, worth) -> this.thoughts.blows(moves, worth, s.sharp()));
 		if (blow == null) {
 			// nothing fits today: the feet, not the same wind-up again
@@ -322,64 +343,6 @@ final class ApostleMind {
 	/** What changing arms costs a blow: much of it while the other's arm is out, since that is over by the time the new one is up. */
 	private double inTime(final ApostleMove move, final ApostleChoice.Situation s) {
 		return move.style == null || move.style == this.self.held() ? 1.0 : s.open() ? 0.5 : 0.85;
-	}
-
-	/** Fills the gap on foot while the flash lasts, then cuts with the weapon already in hand. */
-	private @Nullable ApostleMove afterFlash(final ServerPlayer target, final ApostleChoice.Situation s, final Vec3 gap) {
-		double distance = gap.horizontalDistance();
-		if (Math.abs(gap.y) <= 1.2 && s.action() != PlayerAction.ROLL && this.approach.feet(gap, Math.clamp(distance - 1.0, 0.5, 2.5))) {
-			ApostleMove quick = this.inHand(distance);
-			if (quick != null && this.self.eyes.flashLeft() > ApostleChoice.first(quick)) {
-				return quick;
-			}
-			if (distance <= 12.0 && this.self.eyes.flashLeft() > 9.0 + Math.max(0.0, distance - 2.6) / 0.25) {
-				this.self.getNavigation().moveTo(target, FLASH_PACE);
-				return null;
-			}
-		}
-		this.watchFromHere(target, s, gap);
-		return null;
-	}
-
-	/** Keep reading the opening, staying on this footing if the way ahead has no safe step. */
-	private void watchFromHere(final ServerPlayer target, final ApostleChoice.Situation s, final Vec3 gap) {
-		if (this.approach.feet(gap, 1.0)) {
-			this.feet.walk(target, s);
-		} else {
-			this.self.getNavigation().stop();
-			this.self.getMoveControl().strafe(0.0F, 0.0F);
-		}
-	}
-
-	/** After a fresh read, take a gap only if the other is open or the strike is quick enough to beat their answer. */
-	private @Nullable ApostleMove afterSmoke(final ApostleChoice.Situation s, final Vec3 gap) {
-		if (!safeOpening(s)) {
-			return null;
-		}
-		double distance = gap.horizontalDistance();
-		boolean exposed = !s.facing() || s.open() || s.action() == PlayerAction.TREAT || s.stamina() < ApostleChoice.WINDED;
-		if (exposed && distance >= 2.8 && distance <= 4.4 && Math.abs(gap.y) <= 0.75 && this.approach.feet(gap, 2.8)) {
-			return ApostleMove.BARGE;
-		}
-		if (distance >= 4.5 && this.willing(ApostleMove.SPEAR_LUNGE, gap)) {
-			if (exposed || distance > s.reach() + 2.0 && this.self.held() == WeaponStyle.THRUST) {
-				return ApostleMove.SPEAR_LUNGE;
-			}
-		}
-		if (exposed && distance >= 6.0 && this.willing(ApostleMove.LEAP_CLEAVE, gap)) {
-			return ApostleMove.LEAP_CLEAVE;
-		}
-		return exposed && Math.abs(gap.y) <= 1.2 && this.approach.feet(gap, 0.5) ? this.inHand(distance) : null;
-	}
-
-	private static boolean safeOpening(final ApostleChoice.Situation s) {
-		return !s.ready() && ApostleChoice.threat(s) < ApostleChoice.ALARM && s.action() != PlayerAction.ROLL;
-	}
-
-	/** Takes the time to get a different weapon out into account before starting its wind-up. */
-	private boolean willing(final ApostleMove move, final Vec3 gap) {
-		int delay = move.lock + (this.self.held() == move.style ? 0 : ApostleMove.SWAP.length);
-		return this.approach.willing(move, gap, this.closing, delay);
 	}
 
 	/**
@@ -402,7 +365,7 @@ final class ApostleMind {
 		if (!crossing && !barge) {
 			return false;
 		}
-		boolean unsafe = move == this.pressing && (this.seen == null || !safeOpening(this.seen));
+		boolean unsafe = move == this.pressing && (this.seen == null || !ApostleGaps.safeOpening(this.seen));
 		boolean fails = barge ? gap.horizontalDistance() > 4.6 || Math.abs(gap.y) > 0.75 || !this.approach.feet(gap, 2.8)
 			: !this.approach.crossing(move, gap, forward, leapTravel);
 		this.letGo = this.self.eyes.blind() || unsafe || fails;
@@ -426,7 +389,7 @@ final class ApostleMind {
 		}
 		Vec3 gap = target.position().subtract(this.self.position());
 		if (ApostleApproach.crosses(move)) {
-			boolean ready = !this.self.eyes.blind() && ApostleChoice.fit(move, gap.horizontalDistance()) > 0.0 && this.willing(move, gap);
+			boolean ready = !this.self.eyes.blind() && ApostleChoice.fit(move, gap.horizontalDistance()) > 0.0 && this.gaps.willing(move, gap, this.closing);
 			if (!ready) {
 				this.approach.refused(move);
 			}
@@ -437,22 +400,6 @@ final class ApostleMind {
 			this.pause = 2;
 		}
 		return fits;
-	}
-
-	/**
-	 * Gone in under a weapon that is out: the quick blow that needs no change of arms and reaches from here, or null
-	 * while there is still ground to cover. The blade's own cross, the short blades' dance, or the butt of whatever
-	 * is in hand.
-	 */
-	private @Nullable ApostleMove inHand(final double distance) {
-		WeaponStyle held = this.self.held();
-		if (held == WeaponStyle.SLASH && distance <= 3.8) {
-			return ApostleMove.CROSS_CUT;
-		}
-		if (held == WeaponStyle.FLURRY && distance <= 3.4) {
-			return ApostleMove.DAGGER_DANCE;
-		}
-		return distance <= ApostleChoice.INSIDE ? ApostleMove.HILT_CHECK : null;
 	}
 
 	/** The move that carries out an answer, by where there is room to go; null for none. */
@@ -497,6 +444,8 @@ final class ApostleMind {
 	/** A move begins: a blow is remembered and what the other does about it watched; a guard waits for its blow. */
 	void began(final ApostleMove move, final long now) {
 		this.letGo = false;
+		// whatever was begun, the look that invited it is over
+		this.bait = 0;
 		if (move != this.pressing && move != ApostleMove.SWAP) {
 			this.pressing = null;
 		}
@@ -592,9 +541,24 @@ final class ApostleMind {
 		return null;
 	}
 
-	/** A chest that has been struck takes longer over each breath; how the fight goes, and no habit, settles the rest. */
+	/**
+	 * A chest that has been struck takes longer over each breath; how the fight goes, and no habit, settles the rest. The
+	 * one who remembers breathes on no beat at all: often not at all, sometimes long and standing open ({@link ApostleVeteran#beat}).
+	 */
 	private int breath(final int ticks) {
-		return (int) Math.round(ticks * this.self.flesh.hurt().breath() * (this.veteran ? ApostleVeteran.BREATH : 1.0)
+		float roll = this.veteran ? this.self.getRandom().nextFloat() : 1.0F;
+		int breath = (int) Math.round(ticks * this.self.flesh.hurt().breath() * (this.veteran ? ApostleVeteran.beat(roll) : 1.0)
 			* ApostleGuile.breath(this.self.getHealth() / this.self.getMaxHealth(), this.theirs) * ApostleGuile.uneven(this.self.getRandom()));
+		this.bait = this.veteran && ApostleVeteran.stares(roll) ? breath : 0;
+		return breath;
+	}
+
+	/** The one who remembers names a habit aloud when the hunter falls back on it again and again. */
+	private void named(final long now) {
+		String line = ApostleVeteran.callOut(this.study.model(), now - this.calledAt);
+		if (line != null) {
+			this.calledAt = now;
+			this.self.say(line);
+		}
 	}
 }

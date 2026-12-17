@@ -796,6 +796,7 @@ src/main/java/life/shizune/mistinn/path/ApostleBody.java
 src/main/java/life/shizune/mistinn/path/ApostleChoice.java
 src/main/java/life/shizune/mistinn/path/ApostleEyes.java
 src/main/java/life/shizune/mistinn/path/ApostleFeet.java
+src/main/java/life/shizune/mistinn/path/ApostleGaps.java
 src/main/java/life/shizune/mistinn/path/ApostleGuile.java
 src/main/java/life/shizune/mistinn/path/ApostleHurt.java
 src/main/java/life/shizune/mistinn/path/ApostleKit.java
@@ -844,6 +845,7 @@ src/main/java/life/shizune/mistinn/residue/Kept.java
 src/main/java/life/shizune/mistinn/residue/ResidueService.java
 src/main/java/life/shizune/mistinn/rift/Aftershock.java
 src/main/java/life/shizune/mistinn/rift/BloodPools.java
+src/main/java/life/shizune/mistinn/rift/HeraldMind.java
 src/main/java/life/shizune/mistinn/rift/RiftBeaconItem.java
 src/main/java/life/shizune/mistinn/rift/RiftChild.java
 src/main/java/life/shizune/mistinn/rift/RiftHerald.java
