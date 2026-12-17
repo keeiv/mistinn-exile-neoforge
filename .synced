@@ -189,6 +189,7 @@ src/main/java/life/shizune/mistinn/client/guide/GuideBestiaryPage.java
 src/main/java/life/shizune/mistinn/client/guide/GuideContents.java
 src/main/java/life/shizune/mistinn/client/guide/GuideRecipePages.java
 src/main/java/life/shizune/mistinn/client/guide/GuideRecipes.java
+src/main/java/life/shizune/mistinn/client/guide/GuideStatsPage.java
 src/main/java/life/shizune/mistinn/client/guide/GuideSupplyPage.java
 src/main/java/life/shizune/mistinn/client/guide/HunterGuideScreen.java
 src/main/java/life/shizune/mistinn/client/guide/SkillChartScreen.java
@@ -597,6 +598,7 @@ src/main/java/life/shizune/mistinn/expedition/DamStone.java
 src/main/java/life/shizune/mistinn/expedition/DamWorks.java
 src/main/java/life/shizune/mistinn/expedition/Expedition.java
 src/main/java/life/shizune/mistinn/expedition/ExpeditionBuilds.java
+src/main/java/life/shizune/mistinn/expedition/ExpeditionDeparture.java
 src/main/java/life/shizune/mistinn/expedition/Grounds.java
 src/main/java/life/shizune/mistinn/expedition/Layout.java
 src/main/java/life/shizune/mistinn/expedition/Relics.java
@@ -943,6 +945,7 @@ src/main/java/life/shizune/mistinn/team/TeamPayload.java
 src/main/java/life/shizune/mistinn/team/TeamService.java
 src/main/java/life/shizune/mistinn/team/TeamSkills.java
 src/main/java/life/shizune/mistinn/team/UpdateNotice.java
+src/main/java/life/shizune/mistinn/terra/CommissionProgress.java
 src/main/java/life/shizune/mistinn/terra/Commissions.java
 src/main/java/life/shizune/mistinn/terra/CrystalDrake.java
 src/main/java/life/shizune/mistinn/terra/CrystalElder.java
