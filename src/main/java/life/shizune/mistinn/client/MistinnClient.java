@@ -53,6 +53,7 @@ public class MistinnClient implements ClientModInitializer {
 		life.shizune.mistinn.client.grid.QuickWheel.register(CATEGORY);
 		life.shizune.mistinn.client.team.PingClient.register(CATEGORY);
 		life.shizune.mistinn.client.guide.SkillChartScreen.register(CATEGORY);
+		life.shizune.mistinn.client.skytow.SkytowClient.register(CATEGORY);
 		KeyMapping guide = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.mistinn.guide", InputConstants.KEY_B, CATEGORY)
 		);
@@ -72,7 +73,10 @@ public class MistinnClient implements ClientModInitializer {
 			new KeyMapping("key.mistinn.roll", InputConstants.KEY_LALT, CATEGORY)
 		);
 		// the guide opens its own screen, and hears back from the server about skills it bought
-		life.shizune.mistinn.story.HunterGuideItem.opener = () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new life.shizune.mistinn.client.guide.HunterGuideScreen());
+		life.shizune.mistinn.story.HunterGuideItem.opener = () -> {
+			net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+			mc.gui.setScreen(life.shizune.mistinn.client.guide.GuideLeaf.open(mc));
+		};
 		life.shizune.mistinn.client.platform.ClientPlayNetworking.registerGlobalReceiver(life.shizune.mistinn.skill.SkillService.UnlockResultPayload.TYPE,
 			(payload, context) -> {
 				if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof life.shizune.mistinn.client.guide.SkillChartScreen) {
@@ -450,11 +454,12 @@ public class MistinnClient implements ClientModInitializer {
 			TrainingClient.tick(minecraft);
 			life.shizune.mistinn.client.duel.DuelClient.tick(minecraft);
 			life.shizune.mistinn.client.grid.QuickWheel.tick(minecraft);
+			life.shizune.mistinn.client.guide.GuideLeaf.tick(minecraft);
 			life.shizune.mistinn.client.team.PingClient.tick(minecraft);
 			while (guide.consumeClick()) {
 				// the guide opens from a key as well as from the book in hand
 				if (minecraft.gui.screen() == null && minecraft.player != null) {
-					minecraft.gui.setScreen(new life.shizune.mistinn.client.guide.HunterGuideScreen());
+					minecraft.gui.setScreen(life.shizune.mistinn.client.guide.GuideLeaf.open(minecraft));
 				}
 			}
 			while (journal.consumeClick()) {

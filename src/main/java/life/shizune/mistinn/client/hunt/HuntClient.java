@@ -15,7 +15,6 @@ import life.shizune.mistinn.client.platform.ClientPlayNetworking;
 import life.shizune.mistinn.client.platform.ClientPreAttackCallback;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.HitResult;
-import life.shizune.mistinn.client.platform.EntityRendererRegistry;
 import life.shizune.mistinn.client.platform.ModelLayerRegistry;
 import life.shizune.mistinn.hunt.BeastKind;
 import life.shizune.mistinn.hunt.HuntBeast;
@@ -31,14 +30,14 @@ public final class HuntClient {
 	}
 
 	private static <T extends HuntBeast> void drawn(final EntityType<T> type, final BeastKind kind) {
-		EntityRendererRegistry.register(type, context -> GreatBeastRenderer.kind(context, kind));
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(type, context -> GreatBeastRenderer.kind(context, kind));
 	}
 
 	public static void init() {
 		ModelLayerRegistry.registerModelLayer(CinderbackModel.LAYER, CinderbackModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(GrindmawModel.LAYER, GrindmawModel::createBodyLayer);
-		EntityRendererRegistry.register(HuntEntities.CINDERBACK, GreatBeastRenderer::cinderback);
-		EntityRendererRegistry.register(HuntEntities.GRINDMAW, GreatBeastRenderer::grindmaw);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(HuntEntities.CINDERBACK, GreatBeastRenderer::cinderback);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(HuntEntities.GRINDMAW, GreatBeastRenderer::grindmaw);
 		ModelLayerRegistry.registerModelLayer(HeavyfootModel.LAYER, HeavyfootModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(WingclawModel.LAYER, WingclawModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(FurfangModel.LAYER, FurfangModel::createBodyLayer);
@@ -51,7 +50,7 @@ public final class HuntClient {
 		for (BeastKind kind : HuntKinds.all()) {
 			drawn(kind.type(), kind);
 		}
-		EntityRendererRegistry.register(HuntEntities.BOULDER, BoulderRenderer::new);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(HuntEntities.BOULDER, BoulderRenderer::new);
 		// written out in full, as MistinnClient does, so the frostsilver build points it at its own registry
 		life.shizune.mistinn.client.platform.MenuScreens.register(HuntBlocks.CARBON_FURNACE_MENU, CarbonFurnaceScreen::new);
 		life.shizune.mistinn.client.platform.MenuScreens.register(HuntBlocks.GOGGLE_BENCH_MENU, GoggleBenchScreen::new);

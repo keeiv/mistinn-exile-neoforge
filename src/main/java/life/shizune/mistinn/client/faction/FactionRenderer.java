@@ -7,7 +7,6 @@ import life.shizune.mistinn.client.team.AidPose;
 import life.shizune.mistinn.faction.FactionFighter;
 import life.shizune.mistinn.faction.FactionLook;
 import life.shizune.mistinn.registry.MistinnEntities;
-import life.shizune.mistinn.client.platform.EntityRendererRegistry;
 import life.shizune.mistinn.client.platform.ModelLayerRegistry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -40,10 +39,10 @@ public class FactionRenderer extends HumanoidMobRenderer<FactionFighter, AvatarR
 	}
 
 	public static void register() {
-		EntityRendererRegistry.register(MistinnEntities.BANDIT, FactionRenderer::new);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(MistinnEntities.BANDIT, FactionRenderer::new);
 		ModelLayerRegistry.registerModelLayer(MilitiaRenderer.LAYER, MilitiaRenderer::createBodyLayer);
-		EntityRendererRegistry.register(MistinnEntities.MILITIA, MilitiaRenderer::new);
-		EntityRendererRegistry.register(MistinnEntities.STATION_PATROL, FactionRenderer::new);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(MistinnEntities.MILITIA, MilitiaRenderer::new);
+		life.shizune.mistinn.client.platform.EntityRendererRegistry.register(MistinnEntities.STATION_PATROL, FactionRenderer::new);
 	}
 
 	@Override
