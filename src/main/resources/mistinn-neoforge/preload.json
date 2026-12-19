@@ -83,6 +83,8 @@
     "life.shizune.mistinn.skill.SkillService",
     "life.shizune.mistinn.skill.SlideService",
     "life.shizune.mistinn.skin.SkinSync",
+    "life.shizune.mistinn.skytow.Skytow",
+    "life.shizune.mistinn.skytow.SkytowService",
     "life.shizune.mistinn.stamina.RollService",
     "life.shizune.mistinn.station.StationBroadcast",
     "life.shizune.mistinn.station.StationTalk",

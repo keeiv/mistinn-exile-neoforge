@@ -187,6 +187,8 @@ src/main/java/life/shizune/mistinn/client/grid/HunterScreen.java
 src/main/java/life/shizune/mistinn/client/grid/QuickWheel.java
 src/main/java/life/shizune/mistinn/client/guide/GuideBestiaryPage.java
 src/main/java/life/shizune/mistinn/client/guide/GuideContents.java
+src/main/java/life/shizune/mistinn/client/guide/GuideLeaf.java
+src/main/java/life/shizune/mistinn/client/guide/GuideLeafScreen.java
 src/main/java/life/shizune/mistinn/client/guide/GuideRecipePages.java
 src/main/java/life/shizune/mistinn/client/guide/GuideRecipes.java
 src/main/java/life/shizune/mistinn/client/guide/GuideStatsPage.java
@@ -243,6 +245,7 @@ src/main/java/life/shizune/mistinn/client/mixin/AdvancementTitleLookMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/AvatarHeavyMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/AvatarLostLimbsMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/AvatarRollMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/AvatarSkytowMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/AvatarThrowMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/AvatarTreatmentMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/BlastDeafensMixin.java
@@ -283,6 +286,7 @@ src/main/java/life/shizune/mistinn/client/mixin/HumanoidLanternMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidParryMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidRollMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidRunMixin.java
+src/main/java/life/shizune/mistinn/client/mixin/HumanoidSkytowMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidThrowMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HumanoidTreatmentMixin.java
 src/main/java/life/shizune/mistinn/client/mixin/HurtDirectionMixin.java
@@ -403,6 +407,10 @@ src/main/java/life/shizune/mistinn/client/shore/RimeHermitRenderer.java
 src/main/java/life/shizune/mistinn/client/shore/SaltCorpseModel.java
 src/main/java/life/shizune/mistinn/client/shore/SaltCorpseRenderer.java
 src/main/java/life/shizune/mistinn/client/skin/SyncedSkins.java
+src/main/java/life/shizune/mistinn/client/skytow/SkytowClient.java
+src/main/java/life/shizune/mistinn/client/skytow/SkytowHud.java
+src/main/java/life/shizune/mistinn/client/skytow/SkytowLine.java
+src/main/java/life/shizune/mistinn/client/skytow/SkytowPose.java
 src/main/java/life/shizune/mistinn/client/sound/Acoustics.java
 src/main/java/life/shizune/mistinn/client/sound/Deafness.java
 src/main/java/life/shizune/mistinn/client/sound/Efx.java
@@ -901,6 +909,8 @@ src/main/java/life/shizune/mistinn/skill/SpeedPerks.java
 src/main/java/life/shizune/mistinn/skill/Stat.java
 src/main/java/life/shizune/mistinn/skill/StrengthPerks.java
 src/main/java/life/shizune/mistinn/skin/SkinSync.java
+src/main/java/life/shizune/mistinn/skytow/Skytow.java
+src/main/java/life/shizune/mistinn/skytow/SkytowService.java
 src/main/java/life/shizune/mistinn/sound/LoadedBlocks.java
 src/main/java/life/shizune/mistinn/sound/SoundRays.java
 src/main/java/life/shizune/mistinn/sound/Surfaces.java
@@ -2083,6 +2093,7 @@ src/main/resources/assets/mistinn/geometry/rig/rig_heavy_5.json
 src/main/resources/assets/mistinn/geometry/rig/rig_heavy_6.json
 src/main/resources/assets/mistinn/geometry/rig/rig_heavy_n.json
 src/main/resources/assets/mistinn/geometry/rig/rig_n.json
+src/main/resources/assets/mistinn/guide/leaf.dat
 src/main/resources/assets/mistinn/icon.png
 src/main/resources/assets/mistinn/items/anchor_blade.json
 src/main/resources/assets/mistinn/items/anchor_iron.json
@@ -2504,6 +2515,7 @@ src/main/resources/assets/mistinn/items/silver_ingot.json
 src/main/resources/assets/mistinn/items/silver_nugget.json
 src/main/resources/assets/mistinn/items/silver_ore.json
 src/main/resources/assets/mistinn/items/sky_gauge_part.json
+src/main/resources/assets/mistinn/items/skytow_case.json
 src/main/resources/assets/mistinn/items/snuffer_hook.json
 src/main/resources/assets/mistinn/items/splint.json
 src/main/resources/assets/mistinn/items/star_chart_plate.json
@@ -3153,6 +3165,7 @@ src/main/resources/assets/mistinn/models/item/shock_arrow.json
 src/main/resources/assets/mistinn/models/item/silver_ingot.json
 src/main/resources/assets/mistinn/models/item/silver_nugget.json
 src/main/resources/assets/mistinn/models/item/sky_gauge_part.json
+src/main/resources/assets/mistinn/models/item/skytow_case.json
 src/main/resources/assets/mistinn/models/item/snuffer_hook.json
 src/main/resources/assets/mistinn/models/item/snuffer_hook_in_hand.json
 src/main/resources/assets/mistinn/models/item/splint.json
@@ -5140,6 +5153,7 @@ src/main/resources/assets/mistinn/textures/entity/rust_wheel.png
 src/main/resources/assets/mistinn/textures/entity/salt_corpse.png
 src/main/resources/assets/mistinn/textures/entity/salt_mimic.png
 src/main/resources/assets/mistinn/textures/entity/salt_mimic_glow.png
+src/main/resources/assets/mistinn/textures/entity/skytow_bug.png
 src/main/resources/assets/mistinn/textures/entity/snuffer.png
 src/main/resources/assets/mistinn/textures/entity/snuffer_glow.png
 src/main/resources/assets/mistinn/textures/entity/snuffer_glow_soul.png
@@ -5311,6 +5325,9 @@ src/main/resources/assets/mistinn/textures/gui/grid/surgery_kit.png
 src/main/resources/assets/mistinn/textures/gui/guide/arrows.png
 src/main/resources/assets/mistinn/textures/gui/guide/glow.png
 src/main/resources/assets/mistinn/textures/gui/guide/icons.png
+src/main/resources/assets/mistinn/textures/gui/guide/leaf_now.png
+src/main/resources/assets/mistinn/textures/gui/guide/leaf_sheet.png
+src/main/resources/assets/mistinn/textures/gui/guide/leaf_then.png
 src/main/resources/assets/mistinn/textures/gui/guide/node_major.png
 src/main/resources/assets/mistinn/textures/gui/guide/node_minor.png
 src/main/resources/assets/mistinn/textures/gui/guide/spread.png
@@ -5345,6 +5362,8 @@ src/main/resources/assets/mistinn/textures/gui/intro/teahouse_wordmark.png.mcmet
 src/main/resources/assets/mistinn/textures/gui/signs/mist_pine.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/fire_tally.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/food_lost.png
+src/main/resources/assets/mistinn/textures/gui/sprites/hud/skytow_bug_empty.png
+src/main/resources/assets/mistinn/textures/gui/sprites/hud/skytow_bug_full.png
 src/main/resources/assets/mistinn/textures/gui/station/talk_box.png
 src/main/resources/assets/mistinn/textures/gui/story/anchor.png
 src/main/resources/assets/mistinn/textures/gui/story/answer.png
@@ -5766,6 +5785,7 @@ src/main/resources/assets/mistinn/textures/item/shock_arrow.png
 src/main/resources/assets/mistinn/textures/item/silver_ingot.png
 src/main/resources/assets/mistinn/textures/item/silver_nugget.png
 src/main/resources/assets/mistinn/textures/item/sky_gauge_part.png
+src/main/resources/assets/mistinn/textures/item/skytow_case.png
 src/main/resources/assets/mistinn/textures/item/snuffer_hook.png
 src/main/resources/assets/mistinn/textures/item/splint.png
 src/main/resources/assets/mistinn/textures/item/star_chart_plate.png
@@ -6692,6 +6712,7 @@ src/main/resources/data/mistinn/recipe/silver_ingot_from_smelting_deepslate_silv
 src/main/resources/data/mistinn/recipe/silver_ingot_from_smelting_raw_silver.json
 src/main/resources/data/mistinn/recipe/silver_ingot_from_smelting_silver_ore.json
 src/main/resources/data/mistinn/recipe/silver_nugget.json
+src/main/resources/data/mistinn/recipe/skytow_case.json
 src/main/resources/data/mistinn/recipe/splint.json
 src/main/resources/data/mistinn/recipe/stone_blade.json
 src/main/resources/data/mistinn/recipe/stone_dagger.json

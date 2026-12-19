@@ -7,6 +7,7 @@ import life.shizune.mistinn.hunt.BeastMark;
 import life.shizune.mistinn.hunt.GreatBeast;
 import life.shizune.mistinn.keeper.Keeper;
 import life.shizune.mistinn.net.Synced;
+import life.shizune.mistinn.station.StationBarks;
 import life.shizune.mistinn.story.WorldMode;
 import life.shizune.mistinn.platform.AttachmentRegistry;
 import life.shizune.mistinn.platform.AttachmentSyncPredicate;
@@ -90,9 +91,8 @@ public final class DuelService {
 	}
 
 	/** Kept in memory only: a world closed mid-fight opens in the village. */
-	public static final AttachmentType<State> STATE = Synced.of(AttachmentRegistry.<State>builder()
-		.syncWith(State.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
-		.buildAndRegister(Mistinn.id("duel_state")), State.STREAM_CODEC, Synced.Reach.SELF);
+	public static final AttachmentType<State> STATE = Synced.of(AttachmentRegistry.<State>create(Mistinn.id("duel_state"), builder -> builder
+		.syncWith(State.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())), State.STREAM_CODEC, Synced.Reach.SELF);
 
 	/** The hunter picks a fight from the list, and how hard it is to be fought. */
 	public record PickPayload(int duel, int level) implements CustomPacketPayload {
@@ -213,6 +213,14 @@ public final class DuelService {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (server.isSingleplayerOwner(player.nameAndId())) {
 				run(player, ground);
+			}
+		}
+		// the village's people call out as the hunter passes, as the station's do
+		if (server.getTickCount() % 5 == 2) {
+			for (ServerPlayer player : ground.players()) {
+				if (DuelVillage.holds(player.position())) {
+					StationBarks.tick(ground, player);
+				}
 			}
 		}
 	}

@@ -107,13 +107,11 @@ public final class Settlements {
 		).apply(i, Ledger::new));
 	}
 
-	public static final AttachmentType<Ledger> LEDGER = AttachmentRegistry.<Ledger>builder()
-		.persistent(Ledger.CODEC)
-		.buildAndRegister(Mistinn.id("settlements"));
+	public static final AttachmentType<Ledger> LEDGER = AttachmentRegistry.<Ledger>create(Mistinn.id("settlements"), builder -> builder
+		.persistent(Ledger.CODEC));
 	/** The settlements as every client sees them: for the maps. */
-	public static final AttachmentType<List<Settlement>> VIEW = Synced.of(AttachmentRegistry.<List<Settlement>>builder()
-		.syncWith(Settlement.STREAM_CODEC.apply(ByteBufCodecs.list()), AttachmentSyncPredicate.all())
-		.buildAndRegister(Mistinn.id("settlement_view")), Settlement.STREAM_CODEC.apply(ByteBufCodecs.list()), Synced.Reach.ALL);
+	public static final AttachmentType<List<Settlement>> VIEW = Synced.of(AttachmentRegistry.<List<Settlement>>create(Mistinn.id("settlement_view"), builder -> builder
+		.syncWith(Settlement.STREAM_CODEC.apply(ByteBufCodecs.list()), AttachmentSyncPredicate.all())), Settlement.STREAM_CODEC.apply(ByteBufCodecs.list()), Synced.Reach.ALL);
 
 	private Settlements() {
 	}
@@ -363,6 +361,11 @@ public final class Settlements {
 			MistinnBlocks.WORKBENCH.defaultBlockState().setValue(WorkbenchBlock.FACING, door), FLAGS);
 		level.setBlock(middle.atY(deck + 3), MistinnBlocks.FACILITY_LAMP.defaultBlockState(), FLAGS);
 		level.setBlock(middle.offset(-door.getStepX(), 0, -door.getStepZ()).atY(deck + 5), MistinnBlocks.ROOF_VENT.defaultBlockState(), FLAGS);
+		// an edged hood marks the workshop from the hub without narrowing the three-wide approach
+		BlockPos eave = middle.relative(door, 3).atY(deck + 4);
+		for (int i = -1; i <= 1; i++) {
+			level.setBlock(eave.relative(door.getClockWise(), i), (i == 0 ? MistinnBlocks.FACILITY_LAMP : MistinnBlocks.FACILITY_DECK_EDGE).defaultBlockState(), FLAGS);
+		}
 		// hazard plates on the deck before the doorway
 		BlockPos step = middle.offset(door.getStepX() * 3, 0, door.getStepZ() * 3);
 		Direction side = door.getClockWise();

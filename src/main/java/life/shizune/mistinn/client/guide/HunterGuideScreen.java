@@ -200,6 +200,11 @@ public class HunterGuideScreen extends Screen {
 		return GuideBestiaryPage.rowCentre(this.left(), this.top(), index);
 	}
 
+	/** Centre of the mark that turns the chosen creature's page, in GUI pixels. */
+	public double[] bestiaryLeaf() {
+		return GuideBestiaryPage.leafCentre(this.left(), this.top());
+	}
+
 	/** Centre of the next-page arrow, in GUI pixels. */
 	public double[] nextPage() {
 		return new double[] {this.left() + W - 34 + 9.0, this.top() + 176 + 6.0};
@@ -428,7 +433,6 @@ public class HunterGuideScreen extends Screen {
 
 	@Override
 	public void extractRenderState(final GuiGraphicsExtractor g, final int mouseX, final int mouseY, final float a) {
-		super.extractRenderState(g, mouseX, mouseY, a);
 		int x = this.left();
 		int y = this.top();
 		for (Tab each : Tab.values()) {
@@ -454,6 +458,7 @@ public class HunterGuideScreen extends Screen {
 			case ACHIEVEMENTS -> {
 			}
 		}
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	private static int spreads() {
