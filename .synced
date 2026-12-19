@@ -682,6 +682,7 @@ src/main/java/life/shizune/mistinn/hunt/BeastMind.java
 src/main/java/life/shizune/mistinn/hunt/BeastPart.java
 src/main/java/life/shizune/mistinn/hunt/BeastReach.java
 src/main/java/life/shizune/mistinn/hunt/BeastRead.java
+src/main/java/life/shizune/mistinn/hunt/BeastTrips.java
 src/main/java/life/shizune/mistinn/hunt/Boulder.java
 src/main/java/life/shizune/mistinn/hunt/Cinderback.java
 src/main/java/life/shizune/mistinn/hunt/Elder.java
@@ -910,7 +911,10 @@ src/main/java/life/shizune/mistinn/skill/Stat.java
 src/main/java/life/shizune/mistinn/skill/StrengthPerks.java
 src/main/java/life/shizune/mistinn/skin/SkinSync.java
 src/main/java/life/shizune/mistinn/skytow/Skytow.java
+src/main/java/life/shizune/mistinn/skytow/SkytowRescue.java
 src/main/java/life/shizune/mistinn/skytow/SkytowService.java
+src/main/java/life/shizune/mistinn/skytow/SkytowSnares.java
+src/main/java/life/shizune/mistinn/skytow/WildBugs.java
 src/main/java/life/shizune/mistinn/sound/LoadedBlocks.java
 src/main/java/life/shizune/mistinn/sound/SoundRays.java
 src/main/java/life/shizune/mistinn/sound/Surfaces.java
@@ -5364,6 +5368,7 @@ src/main/resources/assets/mistinn/textures/gui/sprites/hud/fire_tally.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/food_lost.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/skytow_bug_empty.png
 src/main/resources/assets/mistinn/textures/gui/sprites/hud/skytow_bug_full.png
+src/main/resources/assets/mistinn/textures/gui/sprites/hud/skytow_bug_wild_full.png
 src/main/resources/assets/mistinn/textures/gui/station/talk_box.png
 src/main/resources/assets/mistinn/textures/gui/story/anchor.png
 src/main/resources/assets/mistinn/textures/gui/story/answer.png
